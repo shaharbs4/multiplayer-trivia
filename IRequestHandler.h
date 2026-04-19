@@ -3,7 +3,8 @@
 class IRequestHandler
 {
 public:
-	virtual bool isRequestRelevant(RequestInfo requestInfo) = 0;
-	virtual RequestResult handleRequest(RequestInfo requstInfo) = 0;
+	virtual ~IRequestHandler() = default;
+	virtual bool isRequestRelevant(const RequestInfo requestInfo) = 0;
+	virtual RequestResult handleRequest(const RequestInfo requstInfo) = 0;
 
 };

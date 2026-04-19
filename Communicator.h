@@ -4,14 +4,9 @@
 #include <Windows.h>
 #include <string>
 #include <iostream>
-#include <queue>
-#include <map>
-#include <array>
-#include <sstream> 
 #include <thread>
-#include <format>
-#include <fstream>
-#include <mutex>
+#include <map>
+#include "LoginRequestHandler.h"
 
 #define PORT 6767
 class Communicator
@@ -24,8 +19,9 @@ private:
 
 	void bindAndListen();
 	void handleNewClient(SOCKET clientSocket);
-	SOCKET _serverSocket;
 
+	SOCKET m_serverSocket;
+	std::map<SOCKET, IRequestHandler*> m_clients;
 
 };
 
