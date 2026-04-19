@@ -63,58 +63,6 @@ void Server::serve(int port)
 
 }
 
-/*
-Get reference to the message queue.
-input: none
-output: reference to internal message queue
-*/
-std::queue < std::array <std::string, 3> >& Server::getMessageQueue()
-{
-	return _messageQueue;
-}
-
-/*
-Get reference to the message queue mutex.
-input: none
-output: reference to mutex protecting message queue
-*/
-std::mutex& Server::getMessageQueueLock()
-{
-	return _messageQueueLock;
-}
-
-/*
-Get reference to the message queue condition variable.
-input: none
-output: reference to condition variable
-*/
-std::condition_variable& Server::getMessageQueueCV()
-{
-	return _messageQueueCV;
-}
-
-/*
-Get reference to connected users map.
-input: none
-output: reference to map of username -> socket
-*/
-std::map<std::string, SOCKET>& Server::getConnectedUsers()
-{
-	return _connectedUsers;
-}
-
-/*
-Get reference to the connected users mutex.
-input: none
-output: reference to mutex protecting connected users
-*/
-std::mutex& Server::getConnectedUsersLock()
-{
-	return _connectedUsersLock;
-}
-
-
-
 
 /*
 Accept incoming client connections in a loop.
@@ -154,37 +102,6 @@ void Server::clientHandler(SOCKET clientSocket)
 		int code;
 		try
 		{
-			code = Helper::getMessageTypeCode(clientSocket);
-
-			switch (code)
-			{
-			case MT_CLIENT_LOG_IN:
-
-				currentUserName = logIn(clientSocket);
-				_connectedUsersLock.lock();
-				for (auto it = _connectedUsers.begin(); it != _connectedUsers.end(); ++it)
-				{
-					allUserString += it->first;
-					if (std::next(it) != _connectedUsers.end())
-					{
-						allUserString += "&"; 
-					}
-				}
-				_connectedUsersLock.unlock();
-				Helper::send_update_message_to_client(clientSocket, "", "", allUserString);	
-				break;
-
-			case MT_CLIENT_UPDATE:
-				clientUpdate(clientSocket, currentUserName);
-				break;
-			
-			case MT_CLIENT_FINISH:
-				break;
-
-
-			default:
-				std::cout << "unknown command" << std::endl;
-			}
 		}
 		catch (const std::exception& e)
 		{
@@ -194,33 +111,3 @@ void Server::clientHandler(SOCKET clientSocket)
 
 }
 
-/*
-Log in a user and add to connected users map.
-input: client socket
-output: username string
-*/
-std::string Server::logIn(SOCKET sc)
-{
-	int userNameLen = Helper::getIntPartFromSocket(sc, 2);
-	std::string userName = Helper::getStringPartFromSocket(sc, userNameLen);
-	std::lock_guard<std::mutex> lgU(_connectedUsersLock);
-	_connectedUsers[userName] = sc;
-	return userName;	
-}
-
-/*
-Read update message from client and push it to queue.
-input: client socket, sender username
-output: none
-*/
-void Server::clientUpdate(SOCKET sc, std::string firstUserName)
-{
-	int lenSecondUser = Helper::getIntPartFromSocket(sc, 2);
-	std::string secondUsername = Helper::getStringPartFromSocket(sc, lenSecondUser);
-	int lenNewMesssage = Helper::getIntPartFromSocket(sc, 5);
-	std::string newMessage = Helper::getStringPartFromSocket(sc, lenNewMesssage);
-	
-	std::lock_guard<std::mutex> lg(_messageQueueLock);
-	_messageQueue.push({ firstUserName, secondUsername, newMessage });
-	_messageQueueCV.notify_one(); // everytime i write i notify
-}

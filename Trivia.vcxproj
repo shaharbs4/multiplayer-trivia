@@ -126,12 +126,15 @@
     <ClCompile Include="..\main.cpp" />
     <ClCompile Include="..\Server.cpp" />
     <ClCompile Include="..\WSAInitializer.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Server.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Server.h" />
     <ClInclude Include="..\WSAInitializer.h" />
     <ClInclude Include="IRequestHandler.h" />
     <ClInclude Include="LoginRequestHandler.h" />
+    <ClInclude Include="Server.h" />
     <ClInclude Include="structs.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
