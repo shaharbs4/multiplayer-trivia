@@ -1,6 +1,8 @@
 #pragma once
 #include <ctime>
 #include <vector>
+
+class IRequestHandler;
 struct RequestInfo
 {
 	char id;
@@ -11,6 +13,6 @@ struct RequestInfo
 struct RequestResult
 {
 	std::vector<char> respone;
-
+	IRequestHandler* newHandler;
 
 };
