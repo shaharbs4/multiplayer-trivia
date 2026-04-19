@@ -1,8 +1,10 @@
 #pragma once
 #include <ctime>
 #include <vector>
+#include "IRequestHandler.h"
 
 class IRequestHandler;
+
 struct RequestInfo
 {
 	char id;
