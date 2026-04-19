@@ -11,7 +11,7 @@ int main()
 	try
 	{
 		
-		myServer.serve();
+		myServer.startHandleRequests();
 	}
 	catch (std::exception& e)
 	{

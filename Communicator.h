@@ -19,11 +19,11 @@ class Communicator
 public:
 	Communicator();
 	~Communicator();
-	void serve();
+	void startHandleRequests();
 private:
 
-	void acceptClient();
-	void clientHandler(SOCKET clientSocket);
+	void bindAndListen();
+	void handleNewClient(SOCKET clientSocket);
 	SOCKET _serverSocket;
 
 

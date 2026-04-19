@@ -38,7 +38,7 @@ Start serving clients on given port.
 input: port number
 output: none
 */
-void Communicator::serve()
+void Communicator::startHandleRequests()
 {
 	
 	struct sockaddr_in sa = { 0 };
@@ -58,7 +58,7 @@ void Communicator::serve()
 
 
 	std::cout << "Waiting for client connection request" << std::endl;
-	std::thread listener(&Communicator::acceptClient, this); //  thread that will forevr isten and accept
+	std::thread listener(&Communicator::bindAndListen, this); //  thread that will forevr isten and accept
 	listener.join();
 
 }
@@ -69,7 +69,7 @@ Accept incoming client connections in a loop.
 input: none
 output: none
 */
-void Communicator::acceptClient()
+void Communicator::bindAndListen()
 {
 	while (true)
 	{
@@ -81,7 +81,7 @@ void Communicator::acceptClient()
 
 		std::cout << "Client accepted. Server and client can speak" << std::endl;
 		// the function that handle the conversation with the client
-		std::thread User(&Communicator::clientHandler, this, client_socket);
+		std::thread User(&Communicator::handleNewClient, this, client_socket);
 		User.detach(); // fprgetiing him. let him live on his own
 	}
 }
@@ -91,7 +91,7 @@ Handle communication with a single client.
 input: client socket
 output: none
 */
-void Communicator::clientHandler(SOCKET clientSocket)
+void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	std::cout << "client accepted" << std::endl;
 
