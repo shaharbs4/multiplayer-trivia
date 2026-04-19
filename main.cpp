@@ -1,18 +1,17 @@
 #pragma comment (lib, "ws2_32.lib")
 
-#include "Server.h"
+#include "Communicator.h"
 #include "WSAInitializer.h"
 #include <format>
 
-#define PORT 6767
 int main()
 {
 	WSAInitializer wsaInit;
-	Server myServer;
+	Communicator myServer;
 	try
 	{
 		
-		myServer.serve(PORT);
+		myServer.serve();
 	}
 	catch (std::exception& e)
 	{

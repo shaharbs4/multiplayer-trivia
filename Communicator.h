@@ -13,22 +13,17 @@
 #include <fstream>
 #include <mutex>
 
-class Server
+#define PORT 6767
+class Communicator
 {
 public:
-	Server();
-	~Server();
-	void serve(int port);
-	// getters
-	std::map<std::string, SOCKET>& getConnectedUsers();
-	std::mutex& getConnectedUsersLock();
+	Communicator();
+	~Communicator();
+	void serve();
 private:
 
 	void acceptClient();
 	void clientHandler(SOCKET clientSocket);
-	//my functions
-	void clientUpdate(SOCKET sc, std::string firstUserName);
-	//end of my functions
 	SOCKET _serverSocket;
 
 
