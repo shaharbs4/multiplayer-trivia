@@ -96,7 +96,9 @@ output: none
 */
 void Communicator::handleNewClient(SOCKET clientSocket)
 {
-	std::cout << "client accepted" << std::endl;
+	//sending hello to a new client
+	const char* msg = "Hello";
+	send(clientSocket, msg, strlen(msg), 0);
 
 	std::string currentUserName;
 	std::string allUserString;
