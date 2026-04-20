@@ -10,8 +10,8 @@ void Server::run()
 
 	try
 	{
-
-		m_communicator.startHandleRequests();
+		std::thread server(&Communicator::startHandleRequests, &m_communicator);
+		server.detach();
 	}
 	catch (std::exception& e)
 	{
@@ -19,7 +19,7 @@ void Server::run()
 	}
 	while (true) // main thread
 	{
-		std::cout << "main thread started " << std::endl;
+		std::cout << "main thread ;) " << std::endl;
 		std::string console;
 		std::cin >> console;
 		if (console == "EXIT")

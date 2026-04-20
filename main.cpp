@@ -5,5 +5,6 @@ int main()
     WSAInitializer wsaInit;
     Server trivia;
     trivia.run();
+
     return 0;
 }
