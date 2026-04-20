@@ -124,8 +124,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="LoginRequestHandler.cpp" />
-    <ClCompile Include="main.cpp" />
     <ClCompile Include="Communicator.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Server.cpp" />
     <ClCompile Include="WSAInitializer.cpp" />
   </ItemGroup>
   <ItemGroup>

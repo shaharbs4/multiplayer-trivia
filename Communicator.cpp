@@ -54,6 +54,7 @@ void Communicator::startHandleRequests()
 	// Start listening for incoming requests of clients
 	if (listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
 		throw std::exception(__FUNCTION__ " - listen");
+
 	std::cout << "Listening on port " << PORT << std::endl;
 
 
@@ -101,13 +102,28 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 	std::string allUserString;
 	while (true)
 	{
-		try
+
+
+		char* data = new char[5 + 1];
+		int res = recv(clientSocket, data, 5, 0);
+		if (res == INVALID_SOCKET)
 		{
-		}
-		catch (const std::exception& e)
-		{
+			std::string s = "Error while recieving from socket: ";
+			s += std::to_string(clientSocket);
+			delete[] data;
+			throw std::exception(s.c_str());
 			closesocket(clientSocket);
 		}
+		else if (res == 0)
+		{
+			std::cout << "client disconnected" << std::endl;
+			break;
+		}
+		data[5] = 0;
+		std::string received(data);
+		std::cout << "client sent: " << received << std::endl;
+		delete[] data;
+
 	}
 
 }
