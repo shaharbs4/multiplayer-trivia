@@ -57,10 +57,9 @@ struct ErrorResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message)
 
-enum code
+enum CODES
 {
 	LOGIN_RESPONSE = 1,
 	SIGNUP_RESPONSE,
 	ERROR_RESPONSE
-
 };
