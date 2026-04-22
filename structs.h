@@ -43,19 +43,19 @@ struct LoginResponse
 {
 	unsigned int status;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status) // this automatically generates to_json and from_json functions for custom types
 
 struct SignupResponse
 {
 	unsigned int status;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupResponse, status)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupResponse, status) // this automatically generates to_json and from_json functions for custom types
 
 struct ErrorResponse
 {
 	std::string message;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message) // this automatically generates to_json and from_json functions for custom types
 
 enum CODES
 {
