@@ -2,6 +2,7 @@
 #include <ctime>
 #include <vector>
 #include <string>
+#include "json.hpp"
 
 class IRequestHandler;
 
@@ -42,13 +43,24 @@ struct LoginResponse
 {
 	unsigned int status;
 };
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status)
 
 struct SignupResponse
 {
 	unsigned int status;
 };
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupResponse, status)
 
 struct ErrorResponse
 {
 	std::string message;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message)
+
+enum code
+{
+	LOGIN_RESPONSE = 91,
+	SIGNUP_RESPONSE = 92,
+	ERROR_RESPONSE = 93
+
 };
