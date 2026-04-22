@@ -1,5 +1,6 @@
 #pragma once
 #include "structs.h"
+#include <cstring>
 
 class JsonResponsePacketSerializer
 {
