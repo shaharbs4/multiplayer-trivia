@@ -100,33 +100,59 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 	const char* msg = "Hello";
 	send(clientSocket, msg, strlen(msg), 0);
 
-	std::string currentUserName;
-	std::string allUserString;
 	while (true)
 	{
+		std::vector<char> header(5);
+		int bytesRead = recv(clientSocket, header.data(), 5, 0);// 5 bytes for header: 1 byte for request ID and 4 bytes for data length
 
-
-		char* data = new char[5 + 1];
-		int res = recv(clientSocket, data, 5, 0);
-		if (res == INVALID_SOCKET)
-		{
-			std::string s = "Error while recieving from socket: ";
-			s += std::to_string(clientSocket);
-			delete[] data;
-			throw std::exception(s.c_str());
-			closesocket(clientSocket);
-		}
-		else if (res == 0)
+		if (bytesRead == 0)
 		{
 			std::cout << "client disconnected" << std::endl;
 			break;
 		}
-		data[5] = 0;
-		std::string received(data);
-		std::cout << "client sent: " << received << std::endl;
-		delete[] data;
 
+		//data length
+		int length =
+			((unsigned char)header[1] << 24) |
+			((unsigned char)header[2] << 16) |
+			((unsigned char)header[3] << 8) |
+			((unsigned char)header[4]);
+
+		// read the json data from the client
+		std::vector<char> jsonBuffer(length);
+		int res = recv(clientSocket, jsonBuffer.data(), length, 0);
+		if (res == 0)
+		{
+			std::cout << "client disconnected" << std::endl;
+			return;
+		}
+
+		// create request info for the handler
+		RequestInfo requestInfo;
+		requestInfo.id = (unsigned char)header[0];
+		requestInfo.receivalTime = time(nullptr);
+		requestInfo.buffer = jsonBuffer;
+
+		try
+		{
+			IRequestHandler* handler = m_clients[clientSocket];
+			if (!handler->isRequestRelevant(requestInfo))
+				throw std::runtime_error("wrong request code");
+
+			RequestResult result = handler->handleRequest(requestInfo);// handle the request and get the result
+
+			// send the response back to the client and update the handler for this client
+			send(clientSocket, result.response.data(), result.response.size(), 0);
+			m_clients[clientSocket] = result.newHandler;
+		}
+		catch (std::exception& e)
+		{
+			std::cout << "Error: " << e.what() << std::endl;
+		}
 	}
-
+	// when the client disconnects, free the resources of this client
+	delete m_clients[clientSocket];
+	m_clients.erase(clientSocket);
+	closesocket(clientSocket);
 }
 
