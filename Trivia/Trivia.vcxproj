@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{04b2404d-739f-42ac-abff-c03233e07979}</ProjectGuid>
+    <ProjectGuid>{f785a972-d36c-48be-a175-4fb3dd57d32d}</ProjectGuid>
     <RootNamespace>Trivia</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
@@ -123,23 +123,21 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="JsonRequestPacketDeserializer.cpp" />
-    <ClCompile Include="LoginRequestHandler.cpp" />
     <ClCompile Include="Communicator.cpp" />
+    <ClCompile Include="JsonRequestPacketDeserializer.cpp" />
+    <ClCompile Include="JsonResponsePacketSerializer.cpp" />
+    <ClCompile Include="LoginRequestHandler.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Server.cpp" />
     <ClCompile Include="WSAInitializer.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Communicator.h" />
     <ClInclude Include="IRequestHandler.h" />
-<<<<<<< HEAD
     <ClInclude Include="json.hpp" />
     <ClInclude Include="JsonRequestPacketDeserializer.h" />
-=======
     <ClInclude Include="JsonResponsePacketSerializer.h" />
->>>>>>> dccf380 (chore: defined structs for issue)
     <ClInclude Include="LoginRequestHandler.h" />
-    <ClInclude Include="Communicator.h" />
     <ClInclude Include="Server.h" />
     <ClInclude Include="structs.h" />
     <ClInclude Include="WSAInitializer.h" />
