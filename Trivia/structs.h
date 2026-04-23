@@ -38,6 +38,7 @@ struct LoginResponse
 	unsigned int status;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status) // this automatically generates to_json and from_json functions for custom types
+ 
 
 struct SignupResponse
 {
