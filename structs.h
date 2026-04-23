@@ -36,4 +36,19 @@ enum CODES
 {
 	SIGNUP = 100,
 	LOGIN
+}
+
+struct LoginResponse
+{
+	unsigned int status;
+};
+
+struct SignupResponse
+{
+	unsigned int status;
+};
+
+struct ErrorResponse
+{
+	std::string message;
 };

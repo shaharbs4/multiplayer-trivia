@@ -50,6 +50,7 @@
     <ClInclude Include="Server.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+<<<<<<< HEAD
     <ClInclude Include="WSAInitializer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -57,6 +58,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="json.hpp">
+=======
+    <ClInclude Include="JsonResponsePacketSerializer.h">
+>>>>>>> dccf380 (chore: defined structs for issue)
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
