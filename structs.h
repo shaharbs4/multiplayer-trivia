@@ -1,6 +1,7 @@
 #pragma once
 #include <ctime>
 #include <vector>
+#include <string>
 
 class IRequestHandler;
 
@@ -13,7 +14,26 @@ struct RequestInfo
 
 struct RequestResult
 {
-	std::vector<char> respone;
+	std::vector<char> response;
 	IRequestHandler* newHandler;
 
+};
+
+struct loginRequest
+{
+	std::string username;
+	std::string password;
+};
+
+struct signupRequest
+{
+	std::string username;
+	std::string password;
+	std::string email;
+};
+
+enum CODES
+{
+	SIGNUP = 100,
+	LOGIN
 };
