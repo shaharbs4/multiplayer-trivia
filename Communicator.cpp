@@ -112,7 +112,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		}
 
 		//data length
-		int length =
+		uint32_t length =
 			((unsigned char)header[1] << 24) |
 			((unsigned char)header[2] << 16) |
 			((unsigned char)header[3] << 8) |
