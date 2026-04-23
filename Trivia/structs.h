@@ -33,12 +33,6 @@ struct signupRequest
 	std::string email;
 };
 
-enum CODES
-{
-	SIGNUP = 100,
-	LOGIN
-}
-
 struct LoginResponse
 {
 	unsigned int status;
@@ -61,5 +55,7 @@ enum CODES
 {
 	LOGIN_RESPONSE = 1,
 	SIGNUP_RESPONSE,
-	ERROR_RESPONSE
+	ERROR_RESPONSE,
+	SIGNUP = 100,
+	LOGIN
 };
