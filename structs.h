@@ -2,6 +2,7 @@
 #include <ctime>
 #include <vector>
 #include <string>
+#include "json.hpp"
 
 class IRequestHandler;
 
@@ -36,4 +37,29 @@ enum CODES
 {
 	SIGNUP = 100,
 	LOGIN
+}
+
+struct LoginResponse
+{
+	unsigned int status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status) // this automatically generates to_json and from_json functions for custom types
+
+struct SignupResponse
+{
+	unsigned int status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupResponse, status) // this automatically generates to_json and from_json functions for custom types
+
+struct ErrorResponse
+{
+	std::string message;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message) // this automatically generates to_json and from_json functions for custom types
+
+enum CODES
+{
+	LOGIN_RESPONSE = 1,
+	SIGNUP_RESPONSE,
+	ERROR_RESPONSE
 };
