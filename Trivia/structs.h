@@ -41,7 +41,8 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status) // this automatically 
  
 enum class LoginStatus
 {
-	FAIL=0,
+	USER_NOT_EXIST = 0,
+	WRONG_PASSWORD,
 	SUCCESS
 };
 struct SignupResponse
@@ -52,7 +53,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupResponse, status) // this automatically
 
 enum class SignUpStatus
 {
-	FAIL = 0,
+	FAIL=0,
 	SUCCESS
 };
 
