@@ -3,7 +3,7 @@
 #include "LoggedUser.h"
 #include "structs.h"
 
-class loginManager : public IDatabse
+class LoginManager : public IDatabse
 {
 public:
 	SignUpStatus signup(const std::string& username, const std::string& password, const std::string& email);
