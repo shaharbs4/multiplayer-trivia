@@ -30,4 +30,14 @@ LoginStatus LoginManager::login(const std::string& username, const std::string& 
 	return LoginStatus::SUCCESS;
 }
 
-
+void LoginManager::logout(const std::string& username)
+{
+	for (auto it = m_loggedUsers.begin(); it != m_loggedUsers.end(); it++)
+	{
+		if (it->getUsername() == username)
+		{
+			m_loggedUsers.erase(it);
+			break;
+		}
+	}
+}
