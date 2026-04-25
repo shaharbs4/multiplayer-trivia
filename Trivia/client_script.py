@@ -1,36 +1,100 @@
 import socket
+import json
 
-SERVER_PORT = 2000
-SERVER_IP = '127.0.0.1'
+SERVER_IP = "127.0.0.1"
+SERVER_PORT = 6767
+
+SIGNUP = 100
+LOGIN = 101
+
+
+def show_menu():
+    print("1. Login")
+    print("2. Signup")
+    print("99. Exit")
+    return input("Choose option: ")
+
+
+def send_request(sock, code, data_dict):
+    json_bytes = json.dumps(data_dict).encode('utf-8')  # turn json to bytes
+
+    length = len(json_bytes)
+
+    # create byte msg
+    packet = bytearray()
+    packet.append(code)
+    packet += length.to_bytes(4, byteorder='big')
+    packet += json_bytes
+
+    sock.sendall(packet)
+
+
+def receive_response(sock):
+    data = sock.recv(1024)
+
+    if not data:
+        print("No response from server")
+        return
+
+    print(data.decode())
+
+
+def handle_login(sock):
+    username = input("Enter username: ")
+    password = input("Enter password: ")
+
+    data = {
+        "username": username,
+        "password": password
+    }
+
+    send_request(sock, LOGIN, data)
+    receive_response(sock)
+
+
+def handle_signup(sock):
+    username = input("Enter username: ")
+    password = input("Enter password: ")
+    email = input("Enter email: ")
+
+    data = {
+        "username": username,
+        "password": password,
+        "email": email
+    }
+
+    send_request(sock, SIGNUP, data)
+    receive_response(sock)
 
 
 def client():
     try:
-        client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.connect((SERVER_IP, SERVER_PORT))
 
-        # connect to server
-        server_address = (SERVER_IP, SERVER_PORT)
-        client_socket.connect(server_address)
+        receive_response(sock)  # hello msg
 
-        # receive data
-        data = client_socket.recv(1024)
-        data = data.decode()
-        print(data)
+        while True:
+            choice = show_menu()
 
-        # send message
-        msg = "Hello"
-        if data == "Hello":
-            client_socket.sendall(msg.encode())
+            if choice == "1":
+                handle_login(sock)
 
-        client_socket.close()
+            elif choice == "2":
+                handle_signup(sock)
+
+            elif choice == "99":
+                print("Exiting...")
+                break
+
+            else:
+                print("Invalid choice\n")
+
+        sock.close()
 
     except Exception as e:
-        print("Error: ", e)
+        print("Error:", e)
 
 
-def main():
+if __name__ == "__main__":
     client()
-
-
-if __name__ == '__main__':
-    main()
