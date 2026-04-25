@@ -39,12 +39,23 @@ struct LoginResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status) // this automatically generates to_json and from_json functions for custom types
  
-
+enum class LoginStatus
+{
+	USER_NOT_EXIST = 0,
+	WRONG_PASSWORD,
+	SUCCESS
+};
 struct SignupResponse
 {
 	unsigned int status;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupResponse, status) // this automatically generates to_json and from_json functions for custom types
+
+enum class SignUpStatus
+{
+	FAIL=0,
+	SUCCESS
+};
 
 struct ErrorResponse
 {
