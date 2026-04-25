@@ -31,6 +31,15 @@ RequestResult LoginRequestHandler::login(RequestInfo requestInfo)
 {
     RequestResult out;
     out.newHandler = nullptr; // TODO
+    LoginResponse success = { static_cast<unsigned int>(LoginStatus::SUCCESS) }; // no sure about this
+    out.response = JsonResponsePacketSerializer::serializeResponse(success);
+    return out;
+}
+
+RequestResult LoginRequestHandler::signup(RequestInfo requestInfo)
+{
+    RequestResult out;
+    out.newHandler = nullptr; // TODO
     SignupResponse success = { static_cast<unsigned int>(SignUpStatus::SUCCESS) }; // no sure about this
     out.response = JsonResponsePacketSerializer::serializeResponse(success);
     return out;
