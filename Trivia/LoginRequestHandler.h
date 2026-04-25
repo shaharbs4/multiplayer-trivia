@@ -11,7 +11,7 @@ public:
 	RequestResult handleRequest(const RequestInfo requestInfo) override;
 
 private:
-	LoginManager& m_loginManager;
+	//LoginManager& m_loginManager;
 	RequestResult login(RequestInfo requestInfo);
 	RequestResult signup(RequestInfo requestInfo);
 };

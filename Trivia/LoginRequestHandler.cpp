@@ -12,16 +12,12 @@ RequestResult LoginRequestHandler::handleRequest(const RequestInfo requestInfo)
 
     if (requestInfo.id == LOGIN)
     {
-        loginRequest loginReq = JsonRequestPacketDeserializer::deserializeLoginRequest(requestInfo.buffer);
-
-		//need to create result for login request using serializer
+        res = login(requestInfo);
 
     }
     else if (requestInfo.id == SIGNUP)
     {
-        signupRequest signReq = JsonRequestPacketDeserializer::deserializeSignupRequest(requestInfo.buffer);
-
-		//need to create result for signup request using serializer
+        res = signup(requestInfo);
     }
 
     return res;
@@ -31,6 +27,9 @@ RequestResult LoginRequestHandler::login(RequestInfo requestInfo)
 {
     RequestResult out;
     out.newHandler = nullptr; // TODO
+
+    // this function will deserialize request info. execute the commands and return the result with s serialized buffer and a pointer to the next handle
+    
     LoginResponse success = { static_cast<unsigned int>(LoginStatus::SUCCESS) }; // no sure about this
     out.response = JsonResponsePacketSerializer::serializeResponse(success);
     return out;
@@ -40,6 +39,9 @@ RequestResult LoginRequestHandler::signup(RequestInfo requestInfo)
 {
     RequestResult out;
     out.newHandler = nullptr; // TODO
+
+    // this function will deserialize request info. execute the commands and return the result with s serialized buffer and a pointer to the next handle
+
     SignupResponse success = { static_cast<unsigned int>(SignUpStatus::SUCCESS) }; // no sure about this
     out.response = JsonResponsePacketSerializer::serializeResponse(success);
     return out;
