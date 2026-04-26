@@ -43,4 +43,16 @@ RequestResult LoginRequestHandler::login(RequestInfo requestInfo)
     return out;
 }
 
+RequestResult LoginRequestHandler::signup(RequestInfo requestInfo)
+{
+    RequestResult out;
+    out.newHandler = nullptr; // TODO
 
+    signupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestInfo.buffer);
+
+    SignUpStatus signUpStatus = { m_loginManager.signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
+
+    SignupResponse response = { static_cast<unsigned int>(signUpStatus) };
+    out.response = JsonResponsePacketSerializer::serializeResponse(response);
+    return out;
+}
