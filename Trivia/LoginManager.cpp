@@ -1,5 +1,10 @@
 #include "LoginManager.h"
 
+LoginManager::LoginManager(IDatabse* db)
+	: m_database(db)
+{
+}
+
 SignUpStatus LoginManager::signup(const std::string& username, const std::string& password, const std::string& email)
 {
 	m_database->addNewUser(username, password, email);
