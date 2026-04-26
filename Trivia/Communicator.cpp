@@ -82,7 +82,7 @@ void Communicator::bindAndListen()
 
 		std::cout << "Client accepted. Server and client can speak" << std::endl;
 		//Each client that connects (accept) will be registered in map::std on the server.
-		m_clients[client_socket] = new LoginRequestHandler(LoginManager());
+		m_clients[client_socket] = new LoginRequestHandler();
 		// the function that handle the conversation with the client
 		std::thread User(&Communicator::handleNewClient, this, client_socket);
 		User.detach(); // fprgetiing him. let him live on his own
