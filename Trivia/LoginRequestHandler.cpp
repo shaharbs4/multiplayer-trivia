@@ -34,21 +34,13 @@ RequestResult LoginRequestHandler::login(RequestInfo requestInfo)
     RequestResult out;
     out.newHandler = nullptr; // TODO
 
-    // this function will deserialize request info. execute the commands and return the result with s serialized buffer and a pointer to the next handle
-    
-    LoginResponse success = { static_cast<unsigned int>(LoginStatus::SUCCESS) }; // no sure about this
-    out.response = JsonResponsePacketSerializer::serializeResponse(success);
+    loginRequest loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestInfo.buffer);
+
+    LoginStatus loginStatus = { m_loginManager.login(loginRequest.username, loginRequest.password) };
+
+    LoginResponse response = { static_cast<unsigned int>(loginStatus) };
+    out.response = JsonResponsePacketSerializer::serializeResponse(response);
     return out;
 }
 
-RequestResult LoginRequestHandler::signup(RequestInfo requestInfo)
-{
-    RequestResult out;
-    out.newHandler = nullptr; // TODO
 
-    // this function will deserialize request info. execute the commands and return the result with s serialized buffer and a pointer to the next handle
-
-    SignupResponse success = { static_cast<unsigned int>(SignUpStatus::SUCCESS) }; // no sure about this
-    out.response = JsonResponsePacketSerializer::serializeResponse(success);
-    return out;
-}

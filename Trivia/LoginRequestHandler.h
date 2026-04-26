@@ -2,6 +2,7 @@
 #include "IRequestHandler.h"
 #include "LoginManager.h"
 #include "JsonResponsePacketSerializer.h"
+#include "JsonRequestPacketDeserializer.h"
 
 class LoginRequestHandler : public IRequestHandler
 {
