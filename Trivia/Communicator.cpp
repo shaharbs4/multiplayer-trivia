@@ -136,10 +136,16 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		try
 		{
 			IRequestHandler* handler = m_clients[clientSocket];
+			RequestResult result;
 			if (!handler->isRequestRelevant(requestInfo))
-				throw std::runtime_error("wrong request code");
-
-			RequestResult result = handler->handleRequest(requestInfo);// handle the request and get the result
+			{
+				result.newHandler = handler; // stay the same handle
+				result.response = JsonResponsePacketSerializer::serializeResponse(ErrorResponse{ "Request is no relevant!" });
+			}
+			else
+			{
+				result = handler->handleRequest(requestInfo);// handle the request and get the result
+			}
 
 			// send the response back to the client and update the handler for this client
 			send(clientSocket, result.response.data(), result.response.size(), 0);

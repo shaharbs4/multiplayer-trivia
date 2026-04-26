@@ -7,6 +7,8 @@
 #include <thread>
 #include <map>
 #include "LoginRequestHandler.h"
+#include "structs.h"
+#include "JsonResponsePacketSerializer.h"
 
 #define PORT 6767
 class Communicator
