@@ -1,6 +1,12 @@
 #include "LoginRequestHandler.h"
 #include "JsonRequestPacketDeserializer.h"
 
+
+LoginRequestHandler::LoginRequestHandler(LoginManager& loginManager)
+    : m_loginManager(loginManager)
+{
+}
+
 bool LoginRequestHandler::isRequestRelevant(const RequestInfo requestInfo)
 {
 	return requestInfo.id == LOGIN || requestInfo.id == SIGNUP;
