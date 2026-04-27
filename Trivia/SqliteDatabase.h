@@ -4,11 +4,14 @@ extern "C" {
 #include "sqlite3.h"
 }
 #include <string>
+#include <vector>
+
+typedef std::vector<std::vector<std::string>> table;
 
 class SqliteDatabase : public IDatabse
 {
 public:
-    SqliteDatabase(const std::string& dbFile);
+	SqliteDatabase(const std::string& dbFile);
     virtual ~SqliteDatabase();
 
 	bool open() override;
@@ -20,4 +23,7 @@ public:
 private:
 	sqlite3* m_db;
 	std::string m_dbFile;
+
+    table sqlGet(const char* sqlStatement);
+	void sqlSet(const char* sqlStatement);
 };

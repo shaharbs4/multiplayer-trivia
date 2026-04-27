@@ -8,7 +8,7 @@ LoginManager::LoginManager(IDatabse* db)
 SignUpStatus LoginManager::signup(const std::string& username, const std::string& password, const std::string& email)
 {
 	m_database->addNewUser(username, password, email);
-	int userCreated = m_database->doesUserExist(username); //checking it worked
+	bool userCreated = m_database->doesUserExist(username); //checking it worked
 	if (userCreated)
 	{
 		return SignUpStatus::SUCCESS;
@@ -21,12 +21,12 @@ SignUpStatus LoginManager::signup(const std::string& username, const std::string
 
 LoginStatus LoginManager::login(const std::string& username, const std::string& password)
 {
-	int userExist = m_database->doesUserExist(username);
+	bool userExist = m_database->doesUserExist(username);
 	if (!userExist)
 	{
 		return LoginStatus::USER_NOT_EXIST;
 	}
-	int correctPassword = m_database->doesPasswordMatch(username, password);
+	bool correctPassword = m_database->doesPasswordMatch(username, password);
 	if (!correctPassword)
 	{
 		return LoginStatus::WRONG_PASSWORD;
