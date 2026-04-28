@@ -9,12 +9,13 @@
 #include "LoginRequestHandler.h"
 #include "structs.h"
 #include "JsonResponsePacketSerializer.h"
+#include "RequestHandlerFactory.h"
 
 #define PORT 6767
 class Communicator
 {
 public:
-	Communicator();
+	Communicator(RequestHandlerFactory& handlerfactory);
 	~Communicator();
 	void startHandleRequests();
 private:
@@ -22,6 +23,7 @@ private:
 	void bindAndListen();
 	void handleNewClient(SOCKET clientSocket);
 
+	RequestHandlerFactory& m_handlerfactory;
 	SOCKET m_serverSocket;
 	std::map<SOCKET, IRequestHandler*> m_clients;
 

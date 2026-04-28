@@ -5,6 +5,11 @@
 
 
 
+Server::Server(IDatabase* database):
+	m_database(database), m_handlerfactory(database), m_communicator(m_handlerfactory)
+{
+}
+
 void Server::run()
 {
 

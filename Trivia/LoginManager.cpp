@@ -1,6 +1,6 @@
 #include "LoginManager.h"
 
-LoginManager::LoginManager(IDatabse* db)
+LoginManager::LoginManager(IDatabase* db)
 	: m_database(db)
 {
 }

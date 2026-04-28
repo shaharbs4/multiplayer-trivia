@@ -8,7 +8,7 @@ extern "C" {
 
 typedef std::vector<std::vector<std::string>> table;
 
-class SqliteDatabase : public IDatabse
+class SqliteDatabase : public IDatabase
 {
 public:
 	SqliteDatabase(const std::string& dbFile);

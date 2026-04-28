@@ -6,7 +6,8 @@ Create server socket.
 input: none
 output: none
 */
-Communicator::Communicator()
+Communicator::Communicator(RequestHandlerFactory& handlerfactory):
+	m_handlerfactory(handlerfactory)
 {
 
 	// this server use TCP. that why SOCK_STREAM & IPPROTO_TCP
@@ -82,7 +83,7 @@ void Communicator::bindAndListen()
 
 		std::cout << "Client accepted. Server and client can speak" << std::endl;
 		//Each client that connects (accept) will be registered in map::std on the server.
-		m_clients[client_socket] = new LoginRequestHandler(); // TODO
+		m_clients[client_socket] = m_handlerfactory.createLoginRequestHandler();// the first handler for each client will be the login handler
 		// the function that handle the conversation with the client
 		std::thread User(&Communicator::handleNewClient, this, client_socket);
 		User.detach(); // fprgetiing him. let him live on his own
@@ -149,7 +150,8 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 
 			// send the response back to the client and update the handler for this client
 			send(clientSocket, result.response.data(), result.response.size(), 0);
-			m_clients[clientSocket] = result.newHandler;
+			if (result.newHandler != nullptr)// if the handler is not null, update the handler for this client
+				m_clients[clientSocket] = result.newHandler;
 		}
 		catch (std::exception& e)
 		{
