@@ -2,10 +2,10 @@
 #include <string>
 #include <vector>
 
-class IDatabse
+class IDatabase
 {
 public:
-	virtual ~IDatabse() = default;
+	virtual ~IDatabase() = default;
 	virtual bool open() = 0;
 	virtual bool close() = 0;
 	virtual bool doesUserExist(const std::string& userName) = 0;

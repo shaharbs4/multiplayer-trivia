@@ -1,10 +1,15 @@
 #pragma once
 #include "Communicator.h"
+#include "RequestHandlerFactory.h"
+#include "IDatabase.h"
 class Server
 {
 public:
-	void run();
+    Server(IDatabase* database);
+    void run();
 
 private:
-	Communicator m_communicator;
+    Communicator m_communicator;
+    RequestHandlerFactory m_handlerfactory;
+    IDatabase* m_database;
 };

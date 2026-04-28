@@ -1,8 +1,5 @@
 #include "SqliteDatabase.h"
 #include <iostream>
-#include <vector>
-
-typedef std::vector<std::vector<std::string>> table;
 
 int callback(void* data, int argc, char** argv, char**)
 {
@@ -14,6 +11,36 @@ int callback(void* data, int argc, char** argv, char**)
 
     tableData->push_back(row);
     return 0;
+}
+
+//Execute a SQL SELECT and return rows as strings
+//input: sqlStatement - SQL query string
+//output: vector of rows (each row is vector<string>); throws on error
+table SqliteDatabase::sqlGet(const char* sqlStatement)
+{
+    table results;
+    char* errMessage = nullptr;
+
+    int res = sqlite3_exec(m_db, sqlStatement, callback, &results, &errMessage);
+    if (res != SQLITE_OK)
+    {
+        throw std::runtime_error(errMessage);
+    }
+
+    return results;
+}
+
+//Execute a non query SQL command
+//input: sqlStatement - SQL command string
+//output: none; throws on error
+void SqliteDatabase::sqlSet(const char* sqlStatement)
+{
+    char* errMessage = nullptr;
+    int res = sqlite3_exec(m_db, sqlStatement, nullptr, nullptr, &errMessage);
+    if (res != SQLITE_OK)
+    {
+        throw std::runtime_error(errMessage);
+    }
 }
 
 SqliteDatabase::SqliteDatabase(const std::string& dbFile)
@@ -34,22 +61,13 @@ bool SqliteDatabase::open()
         return false;
     }
 
-    char* errMsg = nullptr;
-
-    sqlite3_exec(m_db, "PRAGMA foreign_keys = ON;", nullptr, nullptr, &errMsg);// Enable foreign keys support
-
-    int res;
-
-    // Create tables if not exist
-    res = sqlite3_exec(m_db,
+    std::string sql =
         "CREATE TABLE IF NOT EXISTS USERS ("
         "USERNAME TEXT PRIMARY KEY NOT NULL,"
         "PASSWORD TEXT NOT NULL,"
-        "EMAIL TEXT NOT NULL);",
-        nullptr, nullptr, &errMsg);
-    if (res != SQLITE_OK)
-        return false;
+        "EMAIL TEXT NOT NULL);";
 
+    sqlSet(sql.c_str());
     return true;
 }
 
@@ -69,12 +87,7 @@ bool SqliteDatabase::doesUserExist(const std::string& userName)
     std::string sql =
         "SELECT 1 FROM USERS WHERE USERNAME = '" + userName + "';";
 
-    char* errMsg = nullptr;
-
-    int res = sqlite3_exec(m_db, sql.c_str(), callback, &t, &errMsg);
-
-    if (res != SQLITE_OK)
-        throw std::runtime_error(errMsg);
+    t = sqlGet(sql.c_str());
 
     return !t.empty();
 }
@@ -87,12 +100,7 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& userName, const std::s
         "SELECT 1 FROM USERS WHERE USERNAME = '" + userName +
         "' AND PASSWORD = '" + password + "';";
 
-    char* errMsg = nullptr;
-
-    int res = sqlite3_exec(m_db, sql.c_str(), callback, &t, &errMsg);
-
-    if (res != SQLITE_OK)
-        throw std::runtime_error(errMsg);
+    t = sqlGet(sql.c_str());
 
     return !t.empty();
 }
@@ -103,15 +111,7 @@ bool SqliteDatabase::addNewUser(const std::string& userName, const std::string& 
         "INSERT INTO USERS (USERNAME, PASSWORD, EMAIL) VALUES ('" +
         userName + "', '" + password + "', '" + email + "');";
 
-    char* errMsg = nullptr;
-
-    int res = sqlite3_exec(m_db, sql.c_str(), nullptr, nullptr, &errMsg);
-
-    if (res != SQLITE_OK)
-    {
-        std::cout << "Error: " << errMsg << std::endl;
-        return false;
-    }
+    sqlSet(sql.c_str());
 
     return true;
 }
