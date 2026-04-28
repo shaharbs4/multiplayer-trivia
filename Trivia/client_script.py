@@ -36,8 +36,8 @@ def receive_response(sock):
         print("No response from server")
         return
 
-    data.decode()
-    start = data.find(" ") + 1
+    data = data.decode()
+    start = data.find(":") + 1
     end = data.find("}")
 
     result = data[start:end]
@@ -77,7 +77,6 @@ def handle_signup(sock):
     }
 
     send_request(sock, SIGNUP, data)
-    receive_response(sock)
     code = receive_response(sock)
     if code == '0':
         print("failed to signup")
