@@ -36,7 +36,12 @@ def receive_response(sock):
         print("No response from server")
         return
 
-    print(data.decode())
+    data.decode()
+    start = data.find(" ") + 1
+    end = data.find("}")
+
+    result = data[start:end]
+    return result
 
 
 def handle_login(sock):
@@ -49,7 +54,15 @@ def handle_login(sock):
     }
 
     send_request(sock, LOGIN, data)
-    receive_response(sock)
+    code = receive_response(sock)
+    if code == '0':
+        print("user doesn't exist!")
+    elif code == '1':
+        print("wrong password!")
+    elif code == '2':
+        print("logged in!")
+    else:
+        print(code)
 
 
 def handle_signup(sock):
@@ -65,6 +78,13 @@ def handle_signup(sock):
 
     send_request(sock, SIGNUP, data)
     receive_response(sock)
+    code = receive_response(sock)
+    if code == '0':
+        print("failed to signup")
+    elif code == '1':
+        print("signed up successfully!")
+    else:
+        print(code)
 
 
 def client():
