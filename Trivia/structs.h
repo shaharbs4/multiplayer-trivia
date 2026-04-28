@@ -16,7 +16,7 @@ struct RequestInfo
 struct RequestResult
 {
 	std::vector<char> response;
-	IRequestHandler* newHandler;
+	IRequestHandler* newHandler = nullptr;
 
 };
 

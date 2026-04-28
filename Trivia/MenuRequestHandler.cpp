@@ -8,6 +8,6 @@ bool MenuRequestHandler::isRequestRelevant(const RequestInfo requestInfo)
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo requestInfo)
 {
-    RequestResult res;
+    RequestResult res{};
     return res;
 }
