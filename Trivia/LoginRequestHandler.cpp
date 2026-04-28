@@ -31,14 +31,15 @@ RequestResult LoginRequestHandler::handleRequest(const RequestInfo requestInfo)
 RequestResult LoginRequestHandler::login(RequestInfo requestInfo)
 {
     RequestResult out;
+    out.newHandler = nullptr;//default to nullptr
 
     loginRequest loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestInfo.buffer);
 
     LoginStatus loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
 
     LoginResponse response = { static_cast<unsigned int>(loginStatus) };
-    // If sign up succeeded, create a new handler for the user, otherwise keep nullptr
-    out.newHandler = (loginStatus == LoginStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler() : nullptr;
+    //create a new handler for the user
+    out.newHandler = (loginStatus == LoginStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler() : static_cast<IRequestHandler*>(this);
     out.response = JsonResponsePacketSerializer::serializeResponse(response);
     return out;
 }
@@ -46,14 +47,15 @@ RequestResult LoginRequestHandler::login(RequestInfo requestInfo)
 RequestResult LoginRequestHandler::signup(RequestInfo requestInfo)
 {
     RequestResult out;
+	out.newHandler = nullptr;//default to nullptr
 
     signupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestInfo.buffer);
 
     SignUpStatus signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
 
     SignupResponse response = { static_cast<unsigned int>(signUpStatus) };
-    // If sign up succeeded, create a new handler for the user, otherwise keep nullptr
-    out.newHandler = (signUpStatus == SignUpStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler() : nullptr;
+    //create a new handler for the user
+    out.newHandler = (signUpStatus == SignUpStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler() : static_cast<IRequestHandler*>(this);
     out.response = JsonResponsePacketSerializer::serializeResponse(response);
     return out;
 }

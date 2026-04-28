@@ -150,8 +150,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 
 			// send the response back to the client and update the handler for this client
 			send(clientSocket, result.response.data(), result.response.size(), 0);
-			if (result.newHandler != nullptr)// if the handler is not null, update the handler for this client
-				m_clients[clientSocket] = result.newHandler;
+			m_clients[clientSocket] = result.newHandler;
 		}
 		catch (std::exception& e)
 		{
