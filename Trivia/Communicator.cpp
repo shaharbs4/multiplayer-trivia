@@ -141,7 +141,6 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		try
 		{
 			std::unique_lock<std::mutex> ulClients(m_lockClients);
-			ulClients.lock();
 			IRequestHandler* handler = m_clients[clientSocket];
 			ulClients.unlock();
 
