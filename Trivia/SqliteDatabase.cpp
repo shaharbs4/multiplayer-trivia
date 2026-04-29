@@ -20,7 +20,7 @@ table SqliteDatabase::sqlGet(const char* sqlStatement)
 {
     table results;
     char* errMessage = nullptr;
-
+    std::lock_guard<std::mutex> lgDB(m_lockDB);
     int res = sqlite3_exec(m_db, sqlStatement, callback, &results, &errMessage);
     if (res != SQLITE_OK)
     {
@@ -36,6 +36,7 @@ table SqliteDatabase::sqlGet(const char* sqlStatement)
 void SqliteDatabase::sqlSet(const char* sqlStatement)
 {
     char* errMessage = nullptr;
+    std::lock_guard<std::mutex> lgDB(m_lockDB);
     int res = sqlite3_exec(m_db, sqlStatement, nullptr, nullptr, &errMessage);
     if (res != SQLITE_OK)
     {
@@ -55,10 +56,13 @@ SqliteDatabase::~SqliteDatabase()
 
 bool SqliteDatabase::open()
 {
-    if (sqlite3_open(m_dbFile.c_str(), &m_db) != SQLITE_OK)
     {
-        std::cout << "Failed to open database!" << std::endl;
-        return false;
+        std::lock_guard<std::mutex> lgDB(m_lockDB);
+        if (sqlite3_open(m_dbFile.c_str(), &m_db) != SQLITE_OK)
+        {
+            std::cout << "Failed to open database!" << std::endl;
+            return false;
+        }
     }
 
     std::string sql =
@@ -75,6 +79,7 @@ bool SqliteDatabase::close()
 {
     if (m_db)
     {
+        std::lock_guard<std::mutex> lgDB(m_lockDB);
         sqlite3_close(m_db);
         m_db = nullptr;
     }

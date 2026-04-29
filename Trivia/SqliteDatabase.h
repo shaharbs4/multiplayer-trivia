@@ -5,7 +5,7 @@ extern "C" {
 }
 #include <string>
 #include <vector>
-
+#include <mutex>
 typedef std::vector<std::vector<std::string>> table;
 
 class SqliteDatabase : public IDatabase
@@ -23,7 +23,7 @@ public:
 private:
 	sqlite3* m_db;
 	std::string m_dbFile;
-
+	std::mutex m_lockDB;
     table sqlGet(const char* sqlStatement);
 	void sqlSet(const char* sqlStatement);
 };

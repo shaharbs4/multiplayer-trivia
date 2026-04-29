@@ -10,7 +10,7 @@
 #include "structs.h"
 #include "JsonResponsePacketSerializer.h"
 #include "RequestHandlerFactory.h"
-
+#include <mutex>
 #define PORT 6767
 class Communicator
 {
@@ -26,6 +26,7 @@ private:
 	RequestHandlerFactory& m_handlerfactory;
 	SOCKET m_serverSocket;
 	std::map<SOCKET, IRequestHandler*> m_clients;
+	std::mutex m_lockClients;
 
 };
 

@@ -11,6 +11,8 @@ SignUpStatus LoginManager::signup(const std::string& username, const std::string
 	if (!userCreated)
 	{
 		m_database->addNewUser(username, password, email);
+		std::lock_guard<std::mutex> lgUsers(m_lockUsers);
+		m_loggedUsers.push_back(LoggedUser(username));
 		return SignUpStatus::SUCCESS;
 	}
 	else
@@ -32,6 +34,8 @@ LoginStatus LoginManager::login(const std::string& username, const std::string& 
 		return LoginStatus::WRONG_PASSWORD;
 	}
 	// no problem
+	std::lock_guard<std::mutex> lgUsers(m_lockUsers);
+	m_loggedUsers.push_back(LoggedUser(username));
 	return LoginStatus::SUCCESS;
 }
 
@@ -41,6 +45,7 @@ void LoginManager::logout(const std::string& username)
 	{
 		if (it->getUsername() == username)
 		{
+			std::lock_guard<std::mutex> lgUsers(m_lockUsers);
 			m_loggedUsers.erase(it);
 			break;
 		}
