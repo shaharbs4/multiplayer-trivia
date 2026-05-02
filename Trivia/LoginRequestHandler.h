@@ -11,11 +11,11 @@ class LoginRequestHandler : public IRequestHandler
 public:
 	LoginRequestHandler(RequestHandlerFactory& handlerfactory);
 	~LoginRequestHandler() override = default;
-	bool isRequestRelevant(const RequestInfo requestInfo) override;
-	RequestResult handleRequest(const RequestInfo requestInfo) override;
+	bool isRequestRelevant(const RequestInfo& requestInfo) override;
+	RequestResult handleRequest(const RequestInfo& requestInfo) override;
 
 private:
 	RequestHandlerFactory& m_handlerfactory;
-	RequestResult login(RequestInfo requestInfo);
-	RequestResult signup(RequestInfo requestInfo);
+	RequestResult login(const RequestInfo& requestInfo);
+	RequestResult signup(const RequestInfo& requestInfo);
 };

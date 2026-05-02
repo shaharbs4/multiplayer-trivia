@@ -3,7 +3,7 @@
 
 class JsonRequestPacketDeserializer
 {
-	public:
-	static loginRequest deserializeLoginRequest(const std::vector<char>& buffer);
-	static signupRequest deserializeSignupRequest(const std::vector<char>& buffer);
+public:
+	static LoginRequest deserializeLoginRequest(const std::vector<char>& buffer);
+	static SignupRequest deserializeSignupRequest(const std::vector<char>& buffer);
 };

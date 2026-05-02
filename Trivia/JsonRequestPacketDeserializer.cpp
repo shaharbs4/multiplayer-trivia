@@ -4,7 +4,7 @@
 using json = nlohmann::json;
 
 // Deserialize a login request from a byte buffer to json.
-loginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::vector<char>& buffer)
+LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::vector<char>& buffer)
 {
     //bytes to string
     std::string jsonStr(buffer.begin(), buffer.end());
@@ -12,15 +12,16 @@ loginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::v
     //string to json
     json j = json::parse(jsonStr);
 
-    loginRequest req;
-    req.username = j["username"];
-    req.password = j["password"];
+    LoginRequest req {
+        j.at("username"),
+		j.at("password")
+    };
 
     return req;
 }
 
 // Deserialize a signup request from a byte buffer to json.
-signupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std::vector<char>& buffer)
+SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std::vector<char>& buffer)
 {
     //bytes to string
     std::string jsonStr(buffer.begin(), buffer.end());
@@ -28,10 +29,11 @@ signupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std:
     //string to json
     json j = json::parse(jsonStr);
 
-    signupRequest req;
-    req.username = j["username"];
-    req.password = j["password"];
-    req.email = j["email"];
+    SignupRequest req {
+		j.at("username"),
+		j.at("password"),
+        j.at("email")
+	};
 
     return req;
 }

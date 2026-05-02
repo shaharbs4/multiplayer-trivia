@@ -7,12 +7,12 @@ LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& handlerfactory)
 {
 }
 
-bool LoginRequestHandler::isRequestRelevant(const RequestInfo requestInfo)
+bool LoginRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 {
     return requestInfo.id == LOGIN || requestInfo.id == SIGNUP;
 }
 
-RequestResult LoginRequestHandler::handleRequest(const RequestInfo requestInfo)
+RequestResult LoginRequestHandler::handleRequest(const RequestInfo& requestInfo)
 {
     RequestResult res;
 
@@ -28,12 +28,12 @@ RequestResult LoginRequestHandler::handleRequest(const RequestInfo requestInfo)
     return res;
 }
 
-RequestResult LoginRequestHandler::login(RequestInfo requestInfo)
+RequestResult LoginRequestHandler::login(const RequestInfo& requestInfo)
 {
     RequestResult out;
     out.newHandler = nullptr;//default to nullptr
 
-    loginRequest loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestInfo.buffer);
+    LoginRequest loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestInfo.buffer);
 
     LoginStatus loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
 
@@ -44,12 +44,12 @@ RequestResult LoginRequestHandler::login(RequestInfo requestInfo)
     return out;
 }
 
-RequestResult LoginRequestHandler::signup(RequestInfo requestInfo)
+RequestResult LoginRequestHandler::signup(const RequestInfo& requestInfo)
 {
     RequestResult out;
 	out.newHandler = nullptr;//default to nullptr
 
-    signupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestInfo.buffer);
+    SignupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestInfo.buffer);
 
     SignUpStatus signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
 

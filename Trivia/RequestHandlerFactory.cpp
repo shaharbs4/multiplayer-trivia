@@ -1,6 +1,6 @@
 #include "RequestHandlerFactory.h"
 
-RequestHandlerFactory::RequestHandlerFactory(IDatabase* database)
+RequestHandlerFactory::RequestHandlerFactory(IDatabase& database)
 	: m_loginManager(database), m_database(database)
 {
 }
