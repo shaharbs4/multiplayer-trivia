@@ -86,11 +86,11 @@ void Communicator::bindAndListen()
 
 		{
 			std::lock_guard<std::mutex> lgCLients(m_lockClients);
-			m_clients[client_socket] = m_handlerfactory.createLoginRequestHandler();// the first handler for each client will be the login handler
+			m_clients.insert({ client_socket, m_handlerfactory.createLoginRequestHandler() });//the first handler for each client will be the login handler
 		}
 		// the function that handle the conversation with the client
-		std::thread User(&Communicator::handleNewClient, this, client_socket);
-		User.detach(); // fprgetiing him. let him live on his own
+		std::thread user(&Communicator::handleNewClient, this, client_socket);
+		user.detach(); // fprgetiing him. let him live on his own
 	}
 }
 
@@ -101,10 +101,6 @@ output: none
 */
 void Communicator::handleNewClient(SOCKET clientSocket)
 {
-	//sending hello to a new client
-	const char* msg = "Hello";
-	send(clientSocket, msg, strlen(msg), 0);
-
 	while (true)
 	{
 		std::vector<char> header(5);
@@ -133,18 +129,23 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		}
 
 		// create request info for the handler
-		RequestInfo requestInfo;
-		requestInfo.id = (unsigned char)header[0];
-		requestInfo.receivalTime = time(nullptr);
-		requestInfo.buffer = jsonBuffer;
+		RequestInfo requestInfo = {
+			(unsigned char)header[0],//id
+			time(nullptr),//receivalTime
+			jsonBuffer//buffer
+		};
 
 		try
 		{
-			std::unique_lock<std::mutex> ulClients(m_lockClients);
-			IRequestHandler* handler = m_clients[clientSocket];
-			ulClients.unlock();
+			IRequestHandler* handler;
+			{
+				std::lock_guard<std::mutex> lgCLients(m_lockClients);
+				handler = m_clients.at(clientSocket);
+			}
 
 			RequestResult result;
+			result.newHandler = nullptr;
+
 			if (!handler->isRequestRelevant(requestInfo))
 			{
 				result.newHandler = handler; // stay the same handle
@@ -159,7 +160,10 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			send(clientSocket, result.response.data(), result.response.size(), 0);
 			{
 				std::lock_guard<std::mutex> lgCLients(m_lockClients);
-				m_clients[clientSocket] = result.newHandler;
+				//delete old handler
+				delete m_clients[clientSocket];
+				m_clients.erase(clientSocket);
+				m_clients.insert({ clientSocket, result.newHandler });//insert new one
 			}
 		}
 		catch (std::exception& e)

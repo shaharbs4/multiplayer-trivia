@@ -91,8 +91,6 @@ def client():
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         sock.connect((SERVER_IP, SERVER_PORT))
 
-        receive_response(sock)  # hello msg
-
         while True:
             choice = show_menu()
 

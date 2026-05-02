@@ -20,13 +20,13 @@ struct RequestResult
 
 };
 
-struct loginRequest
+struct LoginRequest
 {
 	std::string username;
 	std::string password;
 };
 
-struct signupRequest
+struct SignupRequest
 {
 	std::string username;
 	std::string password;

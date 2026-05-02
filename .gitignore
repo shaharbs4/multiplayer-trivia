@@ -437,3 +437,15 @@ FodyWeavers.xsd
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio,c++
 
 *.db
+*.sqlite
+*.sqlite3
+
+.idea/
+*.iml
+
+pycache/
+*.pyc
+*.pyo
+*.pyd
+.pyc.
+*.py,cover

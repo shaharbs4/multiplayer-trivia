@@ -7,7 +7,7 @@
 class RequestHandlerFactory
 {
 public:
-	RequestHandlerFactory(IDatabase* database);
+	RequestHandlerFactory(IDatabase& database);
 	~RequestHandlerFactory() = default;
 
 	LoginRequestHandler* createLoginRequestHandler();
@@ -17,5 +17,5 @@ public:
 
 private:
 	LoginManager m_loginManager;
-	IDatabase* m_database;
+	IDatabase& m_database;
 };

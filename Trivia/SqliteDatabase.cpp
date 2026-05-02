@@ -3,7 +3,7 @@
 
 int callback(void* data, int argc, char** argv, char**)
 {
-    auto* tableData = static_cast<table*>(data);
+    auto* tableData = static_cast<Table*>(data);
     std::vector<std::string> row;
 
     for (int i = 0; i < argc; i++)//read each column of the row, and push it to the row vector
@@ -16,9 +16,9 @@ int callback(void* data, int argc, char** argv, char**)
 //Execute a SQL SELECT and return rows as strings
 //input: sqlStatement - SQL query string
 //output: vector of rows (each row is vector<string>); throws on error
-table SqliteDatabase::sqlGet(const char* sqlStatement)
+Table SqliteDatabase::sqlGet(const char* sqlStatement)
 {
-    table results;
+    Table results;
     char* errMessage = nullptr;
     std::lock_guard<std::mutex> lgDB(m_lockDB);
     int res = sqlite3_exec(m_db, sqlStatement, callback, &results, &errMessage);
@@ -47,6 +47,7 @@ void SqliteDatabase::sqlSet(const char* sqlStatement)
 SqliteDatabase::SqliteDatabase(const std::string& dbFile)
 	: m_db(nullptr), m_dbFile(dbFile)
 {
+	this->open();
 }
 
 SqliteDatabase::~SqliteDatabase()
@@ -88,7 +89,7 @@ bool SqliteDatabase::close()
 
 bool SqliteDatabase::doesUserExist(const std::string& userName)
 {
-    table t;
+    Table t;
     std::string sql =
         "SELECT 1 FROM USERS WHERE USERNAME = '" + userName + "';";
 
@@ -99,7 +100,7 @@ bool SqliteDatabase::doesUserExist(const std::string& userName)
 
 bool SqliteDatabase::doesPasswordMatch(const std::string& userName, const std::string& password)
 {
-    table t;
+    Table t;
 
     std::string sql =
         "SELECT 1 FROM USERS WHERE USERNAME = '" + userName +

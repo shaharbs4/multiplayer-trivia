@@ -11,15 +11,17 @@
 #include "JsonResponsePacketSerializer.h"
 #include "RequestHandlerFactory.h"
 #include <mutex>
-#define PORT 6767
+
+constexpr int PORT = 6767;
+
 class Communicator
 {
 public:
 	Communicator(RequestHandlerFactory& handlerfactory);
 	~Communicator();
 	void startHandleRequests();
-private:
 
+private:
 	void bindAndListen();
 	void handleNewClient(SOCKET clientSocket);
 
@@ -27,6 +29,5 @@ private:
 	SOCKET m_serverSocket;
 	std::map<SOCKET, IRequestHandler*> m_clients;
 	std::mutex m_lockClients;
-
 };
 
