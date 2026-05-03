@@ -81,10 +81,25 @@ outptu: none
 void SqliteDatabase::createDB()
 {
     std::string sql =
-        "CREATE TABLE IF NOT EXISTS USERS ("
-        "USERNAME TEXT PRIMARY KEY NOT NULL,"
-        "PASSWORD TEXT NOT NULL,"
-        "EMAIL TEXT NOT NULL);";
+        "CREATE TABLE IF NOT EXISTS USERS "
+        "("
+            "USERNAME TEXT PRIMARY KEY NOT NULL,"
+            "PASSWORD TEXT NOT NULL,"
+            "EMAIL TEXT NOT NULL"
+        ");";
+
+    sqlSet(sql.c_str());
+
+    sql =
+        "CREATE TABLE IF NOT EXISTS QUESTIONS "
+        "("
+            "ID INT PRIMARY KEY NOT NULL,"
+            "QUESTION TEXT NOT NULL,"
+            "CORRECT_ANSWER TEXT NOT NULL,"
+            "ANSWER2 TEXT NOT NULL,"
+            "ANSWER3 TEXT NOT NULL,"
+            "ANSWER4 TEXT NOT NULL"
+        ");";
 
     sqlSet(sql.c_str());
 }
