@@ -37,3 +37,51 @@ SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std:
 
     return req;
 }
+
+GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersRequest(const std::vector<char>& buffer)
+{
+    //bytes to string
+    std::string jsonStr(buffer.begin(), buffer.end());
+
+    //string to json
+    json j = json::parse(jsonStr);
+
+    GetPlayersInRoomRequest req{
+        j.at("roomId")
+    };
+
+    return req;
+}
+
+JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(const std::vector<char>& buffer)
+{
+    //bytes to string
+    std::string jsonStr(buffer.begin(), buffer.end());
+
+    //string to json
+    json j = json::parse(jsonStr);
+
+    JoinRoomRequest req{
+        j.at("roomId")
+    };
+
+    return req;
+}
+
+CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(const std::vector<char>& buffer)
+{
+    //bytes to string
+    std::string jsonStr(buffer.begin(), buffer.end());
+
+    //string to json
+    json j = json::parse(jsonStr);
+
+    CreateRoomRequest req{
+        j.at("roomName"),
+        j.at("maxUsers"),
+        j.at("questionCount"),
+        j.at("answerTimeout")
+    };
+
+    return req;
+}
