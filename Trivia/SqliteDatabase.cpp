@@ -94,11 +94,13 @@ void SqliteDatabase::createDB()
         "CREATE TABLE IF NOT EXISTS QUESTIONS "
         "("
             "ID INT PRIMARY KEY NOT NULL,"
+            "DIFFICULTY TEXT NOT NULL,"
+            "CATAGORY TEXT," // not the end of the world
             "QUESTION TEXT NOT NULL,"
             "CORRECT_ANSWER TEXT NOT NULL,"
-            "ANSWER2 TEXT NOT NULL,"
-            "ANSWER3 TEXT NOT NULL,"
-            "ANSWER4 TEXT NOT NULL"
+            "INCORRECT_ANSWER1 TEXT NOT NULL,"
+            "INCORRECT_ANSWER2 TEXT NOT NULL,"
+            "INCORRECT_ANSWER3 TEXT NOT NULL" 
         ");";
 
     sqlSet(sql.c_str());
