@@ -57,15 +57,29 @@ SqliteDatabase::~SqliteDatabase()
 
 bool SqliteDatabase::open()
 {
+
+    std::unique_lock<std::mutex> ulDB(m_lockDB);
+    int file_exist = _access(m_dbFile.c_str(), 0);
+    if (sqlite3_open(m_dbFile.c_str(), &m_db) != SQLITE_OK)
     {
-        std::lock_guard<std::mutex> lgDB(m_lockDB);
-        if (sqlite3_open(m_dbFile.c_str(), &m_db) != SQLITE_OK)
-        {
-            std::cout << "Failed to open database!" << std::endl;
-            return false;
-        }
+        std::cout << "Failed to open database!" << std::endl;
+        return false;
+    }
+    if (file_exist != 0) //meaning the file doesn't exist. then we created the file and we init the tables
+    {
+        ulDB.unlock();
+        createDB();
     }
 
+    return true;
+}
+/*
+function initializes DB
+input: none
+outptu: none
+*/
+void SqliteDatabase::createDB()
+{
     std::string sql =
         "CREATE TABLE IF NOT EXISTS USERS ("
         "USERNAME TEXT PRIMARY KEY NOT NULL,"
@@ -73,7 +87,6 @@ bool SqliteDatabase::open()
         "EMAIL TEXT NOT NULL);";
 
     sqlSet(sql.c_str());
-    return true;
 }
 
 bool SqliteDatabase::close()
