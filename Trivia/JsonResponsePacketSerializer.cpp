@@ -35,6 +35,83 @@ std::vector<char> JsonResponsePacketSerializer::serializeResponse(const SignupRe
     return protocol;
 }
 
+std::vector<char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse& logoutResponse)
+{
+    std::vector<char> protocol;
+    json j = logoutResponse; //convert it to json
+    std::string jsonString = j.dump(); //convert json into string
+
+    buildBuffer(jsonString, LOGOUT_RESPONSE, protocol);
+
+    return protocol;
+}
+
+std::vector<char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse& getPlayersInRoomResponse)
+{
+    std::vector<char> protocol;
+    json j = getPlayersInRoomResponse; //convert it to json
+    std::string jsonString = j.dump(); //convert json into string
+
+    buildBuffer(jsonString, GET_PLAYERS_IN_ROOM_RESPONSE, protocol);
+
+    return protocol;
+}
+
+std::vector<char> JsonResponsePacketSerializer::serializeResponse(const GetRoomsResponse& getRoomResponse)
+{
+    std::vector<char> protocol;
+    json j = getRoomResponse; //convert it to json
+    std::string jsonString = j.dump(); //convert json into string
+
+    buildBuffer(jsonString, GET_ROOM_RESPONSE, protocol);
+
+    return protocol;
+}
+
+std::vector<char> JsonResponsePacketSerializer::serializeResponse(const JoinRoomResponse& joinRoomResponse)
+{
+    std::vector<char> protocol;
+    json j = joinRoomResponse; //convert it to json
+    std::string jsonString = j.dump(); //convert json into string
+
+    buildBuffer(jsonString, JOIN_ROOM_RESPONSE, protocol);
+
+    return protocol;
+}
+
+std::vector<char> JsonResponsePacketSerializer::serializeResponse(const CreateRoomResponse& createRoomResponse)
+{
+    std::vector<char> protocol;
+    json j = createRoomResponse; //convert it to json
+    std::string jsonString = j.dump(); //convert json into string
+
+    buildBuffer(jsonString, CREATE_ROOM_RESPONSE, protocol);
+
+    return protocol;
+}
+
+std::vector<char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse& getHighScoreResponse)
+{
+    std::vector<char> protocol;
+    json j = getHighScoreResponse; //convert it to json
+    std::string jsonString = j.dump(); //convert json into string
+
+    buildBuffer(jsonString, HIGH_SCORE_RESPONSE, protocol);
+
+    return protocol;
+}
+
+std::vector<char> JsonResponsePacketSerializer::serializeResponse(const GetPersonalStatsResponse& getPersonalStatsResponse)
+{
+    std::vector<char> protocol;
+    json j = getPersonalStatsResponse; //convert it to json
+    std::string jsonString = j.dump(); //convert json into string
+
+    buildBuffer(jsonString, HIGH_SCORE_RESPONSE, protocol);
+
+    return protocol;
+}
+
 void JsonResponsePacketSerializer::buildBuffer(const std::string& jsonString, unsigned char responseCode, std::vector<char>& protocol)
 {
     uint32_t messageLen = jsonString.length(); //uint32->making sure it is exactly 4 bytes
