@@ -109,7 +109,7 @@ std::vector<char> JsonResponsePacketSerializer::serializeResponse(const GetPerso
 
     buildBuffer(jsonString, HIGH_SCORE_RESPONSE, protocol);
 
-    return protocol;
+    return protocol; 
 }
 
 void JsonResponsePacketSerializer::buildBuffer(const std::string& jsonString, unsigned char responseCode, std::vector<char>& protocol)

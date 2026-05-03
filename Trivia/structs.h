@@ -81,6 +81,23 @@ struct ErrorResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message) // this automatically generates to_json and from_json functions for custom types
 
+enum class RoomStatus
+{
+	ACTIVE = 0,
+	INACTIVE
+};
+
+struct RoomData
+{
+	unsigned int id;
+	std::string name;
+	unsigned int maxPlayers;
+	unsigned int numOfQuestionsInGame;
+	unsigned int timePerQuestion;
+	RoomStatus status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(RoomData, id, name, maxPlayers, numOfQuestionsInGame, timePerQuestion, status)// this automatically generates to_json and from_json functions for custom types
+
 struct LogoutResponse
 {
 	unsigned int status;
@@ -105,7 +122,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomResponse, status)// this automatica
 struct GetRoomsResponse
 {
 	unsigned int status;
-	std::vector<unsigned int> rooms;
+	std::vector<RoomData> rooms;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetRoomsResponse, status, rooms)// this automatically generates to_json and from_json functions for custom types
 
@@ -131,7 +148,6 @@ struct GetPersonalStatsResponse
 	std::vector<std::string> statistics;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPersonalStatsResponse, status, statistics)// this automatically generates to_json and from_json functions for custom types
-
 
 enum CODES
 {
