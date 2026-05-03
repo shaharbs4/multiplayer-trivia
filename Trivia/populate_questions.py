@@ -6,6 +6,7 @@ connection = sqlite3.connect("trivia.db")
 cursor = connection.cursor()
 
 response = requests.get("https://opentdb.com/api.php?amount=50&category=27&type=multiple")
+
 data = response.json()
 
 for question in data["results"]:
