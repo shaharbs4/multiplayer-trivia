@@ -52,3 +52,18 @@ GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersRequ
 
     return req;
 }
+
+JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(const std::vector<char>& buffer)
+{
+    //bytes to string
+    std::string jsonStr(buffer.begin(), buffer.end());
+
+    //string to json
+    json j = json::parse(jsonStr);
+
+    JoinRoomRequest req{
+        j.at("roomId")
+    };
+
+    return req;
+}
