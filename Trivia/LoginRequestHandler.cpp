@@ -9,18 +9,18 @@ LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& handlerfactory)
 
 bool LoginRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 {
-    return requestInfo.id == LOGIN || requestInfo.id == SIGNUP;
+    return requestInfo.id == LOGIN_REQUEST || requestInfo.id == SIGNUP_REQUEST;
 }
 
 RequestResult LoginRequestHandler::handleRequest(const RequestInfo& requestInfo)
 {
     RequestResult res;
 
-    if (requestInfo.id == LOGIN)
+    if (requestInfo.id == LOGIN_REQUEST)
     {
         res = login(requestInfo);
     }
-    else if (requestInfo.id == SIGNUP)
+    else if (requestInfo.id == SIGNUP_REQUEST)
     {
         res = signup(requestInfo);
     }

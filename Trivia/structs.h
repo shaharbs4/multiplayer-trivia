@@ -63,11 +63,72 @@ struct ErrorResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message) // this automatically generates to_json and from_json functions for custom types
 
+struct LogoutResponse
+{
+	unsigned int status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LogoutResponse, status)// this automatically generates to_json and from_json functions for custom types
+
+
+struct JoinRoomResponse
+{
+	unsigned int status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(JoinRoomResponse, status)// this automatically generates to_json and from_json functions for custom types
+
+
+struct CreateRoomResponse
+{
+	unsigned int status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomResponse, status)// this automatically generates to_json and from_json functions for custom types
+
+
+struct GetRoomsResponse
+{
+	unsigned int status;
+	std::vector<unsigned int> rooms;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetRoomsResponse, status, rooms)// this automatically generates to_json and from_json functions for custom types
+
+
+struct GetPlayersInRoomResponse
+{
+	std::vector<std::string> players;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPlayersInRoomResponse, players)// this automatically generates to_json and from_json functions for custom types
+
+
+struct GetHighScoreResponse
+{
+	unsigned int status;
+	std::vector<std::string> statistics;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetHighScoreResponse, status, statistics)// this automatically generates to_json and from_json functions for custom types
+
+
+struct GetPersonalStatsResponse
+{
+	unsigned int status;
+	std::vector<std::string> statistics;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPersonalStatsResponse, status, statistics)// this automatically generates to_json and from_json functions for custom types
+
+
 enum CODES
 {
+	//responses
 	LOGIN_RESPONSE = 1,
 	SIGNUP_RESPONSE,
 	ERROR_RESPONSE,
-	SIGNUP = 100,
-	LOGIN
+	LOGOUT_RESPONSE,
+	GET_ROOM_RESPONSE,
+	GET_PLAYERS_IN_ROOM_RESPONSE,
+	JOIN_ROOM_RESPONSE,
+	CREATE_ROOM_RESPONSE,
+	HIGH_SCORE_RESPONSE,
+
+	//requests
+	SIGNUP_REQUEST = 100,
+	LOGIN_REQUEST
 };
