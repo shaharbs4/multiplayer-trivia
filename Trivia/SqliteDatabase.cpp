@@ -104,6 +104,9 @@ void SqliteDatabase::createDB()
         ");";
 
     sqlSet(sql.c_str());
+
+    std::string questionLoaderScript = "python populate_questions.py " + m_dbFile;
+    system(questionLoaderScript.c_str());
 }
 
 bool SqliteDatabase::close()

@@ -1,8 +1,10 @@
 import requests
 import sqlite3
 import html
+import sys
 
-connection = sqlite3.connect("trivia.db")
+db_name = sys.argv[1]
+connection = sqlite3.connect(db_name)
 cursor = connection.cursor()
 
 response = requests.get("https://opentdb.com/api.php?amount=50&category=27&type=multiple")
