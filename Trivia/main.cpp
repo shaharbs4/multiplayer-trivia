@@ -7,7 +7,7 @@
 int main()
 {
     WSAInitializer wsaInit;
-    SqliteDatabase db("trivia.db");
+    SqliteDatabase db("test1.db");
     Server trivia(db);
     trivia.run();
 

@@ -93,9 +93,9 @@ void SqliteDatabase::createDB()
     sql =
         "CREATE TABLE IF NOT EXISTS QUESTIONS "
         "("
-            "ID INT PRIMARY KEY NOT NULL,"
+            "ID INTEGER PRIMARY KEY AUTOINCREMENT,"
             "DIFFICULTY TEXT NOT NULL,"
-            "CATAGORY TEXT," // not the end of the world
+            "CATEGORY TEXT," // not the end of the world
             "QUESTION TEXT NOT NULL,"
             "CORRECT_ANSWER TEXT NOT NULL,"
             "INCORRECT_ANSWER1 TEXT NOT NULL,"
