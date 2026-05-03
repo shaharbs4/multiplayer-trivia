@@ -63,11 +63,33 @@ struct ErrorResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message) // this automatically generates to_json and from_json functions for custom types
 
+
+struct GetPlayersInRoomRequest
+{
+	unsigned int roomId;
+};
+
+struct JoinRoomRequest
+{
+	unsigned int roomId;
+};
+
+struct CreateRoomRequest
+{
+	std::string roomName;
+	unsigned int maxUsers;
+	unsigned int questionCount;
+	unsigned int answerTimeout;
+};
+
 enum CODES
 {
 	LOGIN_RESPONSE = 1,
 	SIGNUP_RESPONSE,
 	ERROR_RESPONSE,
 	SIGNUP = 100,
-	LOGIN
+	LOGIN,
+	HIGH_SCORE_REQUEST,
+	LOGOUT_REQUEST,
+	GET_ROOM_REQUEST
 };
