@@ -69,6 +69,7 @@ bool SqliteDatabase::open()
     {
         ulDB.unlock();
         createDB();
+        std::cout << "New DataBase created!" << std::endl;
     }
 
     return true;
