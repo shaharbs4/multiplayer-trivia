@@ -33,6 +33,24 @@ struct SignupRequest
 	std::string email;
 };
 
+struct GetPlayersInRoomRequest
+{
+	unsigned int roomId;
+};
+
+struct JoinRoomRequest
+{
+	unsigned int roomId;
+};
+
+struct CreateRoomRequest
+{
+	std::string roomName;
+	unsigned int maxUsers;
+	unsigned int questionCount;
+	unsigned int answerTimeout;
+};
+
 struct LoginResponse
 {
 	unsigned int status;
@@ -130,5 +148,8 @@ enum CODES
 
 	//requests
 	SIGNUP_REQUEST = 100,
-	LOGIN_REQUEST
+	LOGIN_REQUEST,
+	HIGH_SCORE_REQUEST,
+	LOGOUT_REQUEST,
+	GET_ROOMS_REQUEST,
 };
