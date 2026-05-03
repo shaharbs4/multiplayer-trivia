@@ -96,7 +96,7 @@ void SqliteDatabase::createDB()
         "("
             "ID INTEGER PRIMARY KEY AUTOINCREMENT,"
             "DIFFICULTY TEXT NOT NULL,"
-            "CATEGORY TEXT," // not the end of the world
+            "CATEGORY TEXT NOT NULL," 
             "QUESTION TEXT NOT NULL,"
             "CORRECT_ANSWER TEXT NOT NULL,"
             "INCORRECT_ANSWER1 TEXT NOT NULL,"
