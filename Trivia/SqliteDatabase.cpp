@@ -105,8 +105,9 @@ void SqliteDatabase::createDB()
 
     sqlSet(sql.c_str());
 
-    std::string questionLoaderScript = "python populate_questions.py " + m_dbFile;
-    system(questionLoaderScript.c_str());
+    std::string questionLoaderScript = "python populate_questions.py " + m_dbFile; // the db file name will be the parameter for the script so that he know which db file to insert the questions
+    // the system will run the command which will run the python script that fetches the questions from the api and inserts the data into the db
+    system(questionLoaderScript.c_str()); 
 }
 
 bool SqliteDatabase::close()
