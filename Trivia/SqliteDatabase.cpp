@@ -109,6 +109,19 @@ void SqliteDatabase::createDB()
     std::string questionLoaderScript = "python populate_questions.py " + m_dbFile; // the db file name will be the parameter for the script so that he know which db file to insert the questions
     // the system will run the command which will run the python script that fetches the questions from the api and inserts the data into the db
     system(questionLoaderScript.c_str()); 
+
+    sql =
+        "CREATE TABLE IF NOT EXISTS STATISTICS"
+        "("
+            "USERNAME TEXT PRIMARY KEY,"
+            "TOTAL_ANSWERED INTEGER NOT NULL,"
+            "CORRECTLY_ANSWERED INTEGER NOT NULL,"
+            "AVG_ANSWER_TIME REAL NOT NULL," // real=float we will save the time in seconds
+            "GAMES_COUNT INTEGER NOT NULL,"
+            "FOREIGN KEY (USERNAME) REFERENCES USERS(USERNAME)"
+        ");";
+
+    sqlSet(sql.c_str());
 }
 
 bool SqliteDatabase::close()
