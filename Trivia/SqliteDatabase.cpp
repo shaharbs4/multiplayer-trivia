@@ -195,7 +195,14 @@ std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
 
 float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username)
 {
-    return 0.0f;
+    std::string sqlStatemet = "SELECT AVG_ANSWER_TIME FROM STATISTICS WHERE USERNAME= '" + username + "';"; // will return only one because username is primary key
+
+    auto answer = sqlGet(sqlStatemet.c_str());
+    if (answer.empty())
+    {
+        throw std::runtime_error("User '" + username + "' not found in statistics");
+    }
+    return std::stof(answer[0][0]); // converting to float
 }
 
 int SqliteDatabase::getNumOfCorrectAnswers(const std::string& username)
