@@ -132,6 +132,10 @@ struct GetPersonalStatsResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPersonalStatsResponse, status, statistics)// this automatically generates to_json and from_json functions for custom types
 
+struct Question
+{
+
+};
 
 enum CODES
 {

@@ -21,7 +21,11 @@ public:
 	bool doesUserExist(const std::string& userName) override;
 	bool doesPasswordMatch(const std::string& userName, const std::string& password) override;
 	bool addNewUser(const std::string& userName, const std::string& password, const std::string& email) override;
-
+	std::list<Question> getQuestions(const unsigned int count) override;
+	float getPlayerAverageAnswerTime(const std::string& username) override;
+	int getNumOfCorrectAnswers(const std::string& username) override;
+	int getNumOfTotalAnswers(const std::string& username) override;
+	int getNumOfPlayerGames(const std::string& username) override;
 private:
 	sqlite3* m_db;
 	std::string m_dbFile;
