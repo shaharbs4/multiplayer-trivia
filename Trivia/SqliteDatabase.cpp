@@ -231,6 +231,16 @@ int SqliteDatabase::getNumOfTotalAnswers(const std::string& username)
 }
 
 
+int SqliteDatabase::getNumOfPlayerGames(const std::string& username)
+{
+    std::string sqlStatemet = "SELECT GAMES_COUNT FROM STATISTICS WHERE USERNAME= '" + username + "';"; // will return only one because username is primary key
 
+    auto answer = sqlGet(sqlStatemet.c_str());
+    if (answer.empty())
+    {
+        throw std::runtime_error("User '" + username + "' not found in statistics");
+    }
+    return std::stoi(answer[0][0]); // converting to int
+}
 
 
