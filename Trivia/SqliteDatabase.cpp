@@ -172,9 +172,45 @@ bool SqliteDatabase::addNewUser(const std::string& userName, const std::string& 
 
 std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
 {
-    std::string sqlStatemet = "SELECT * FROM QUESTIONS LIMIT " + std::to_string(count);
-        
-       
+    std::list<Question> output;
+
+    std::string sqlStatemet = "SELECT DIFFICULTY, CATEGORY, QUESTION, CORRECT_ANSWER, INCORRECT_ANSWER1, INCORRECT_ANSWER2, INCORRECT_ANSWER3 FROM QUESTIONS LIMIT " + std::to_string(count) + ";";
+    Table questions = sqlGet(sqlStatemet.c_str());
+    for (const auto& question : questions)
+    {
+        output.push_back(
+            Question{
+                question[0],
+                question[1],
+                question[2],
+                question[3],
+                question[4],
+                question[5],
+                question[6],
+            }
+            );
+    }
+    return output;
+}
+
+float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username)
+{
+    return 0.0f;
+}
+
+int SqliteDatabase::getNumOfCorrectAnswers(const std::string& username)
+{
+    return 0;
+}
+
+int SqliteDatabase::getNumOfTotalAnswers(const std::string& username)
+{
+    return 0;
+}
+
+int SqliteDatabase::getNumOfPlayerGames(const std::string& username)
+{
+    return 0;
 }
 
 
