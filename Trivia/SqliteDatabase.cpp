@@ -174,7 +174,7 @@ std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
 {
     std::list<Question> output;
 
-    std::string sqlStatemet = "SELECT DIFFICULTY, CATEGORY, QUESTION, CORRECT_ANSWER, INCORRECT_ANSWER1, INCORRECT_ANSWER2, INCORRECT_ANSWER3 FROM QUESTIONS LIMIT " + std::to_string(count) + ";";
+    std::string sqlStatemet = "SELECT DIFFICULTY, CATEGORY, QUESTION, CORRECT_ANSWER, INCORRECT_ANSWER1, INCORRECT_ANSWER2, INCORRECT_ANSWER3 FROM QUESTIONS ORDER BY RANDOM() LIMIT " + std::to_string(count) + ";"; // ORDER BY RANDOM() means it gives random questions
     Table questions = sqlGet(sqlStatemet.c_str());
     for (const auto& question : questions)
     {
