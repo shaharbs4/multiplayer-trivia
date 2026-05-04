@@ -6,6 +6,7 @@ extern "C" {
 #include <string>
 #include <vector>
 #include <mutex>
+#include <io.h>
 
 typedef std::vector<std::vector<std::string>> Table;
 
@@ -27,4 +28,5 @@ private:
 	std::mutex m_lockDB;
     Table sqlGet(const char* sqlStatement);
 	void sqlSet(const char* sqlStatement);
+	void createDB();
 };

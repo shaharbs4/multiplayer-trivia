@@ -57,23 +57,58 @@ SqliteDatabase::~SqliteDatabase()
 
 bool SqliteDatabase::open()
 {
+
+    std::unique_lock<std::mutex> ulDB(m_lockDB);
+    int file_exist = _access(m_dbFile.c_str(), 0);
+    if (sqlite3_open(m_dbFile.c_str(), &m_db) != SQLITE_OK)
     {
-        std::lock_guard<std::mutex> lgDB(m_lockDB);
-        if (sqlite3_open(m_dbFile.c_str(), &m_db) != SQLITE_OK)
-        {
-            std::cout << "Failed to open database!" << std::endl;
-            return false;
-        }
+        std::cout << "Failed to open database!" << std::endl;
+        return false;
+    }
+    if (file_exist != 0) //meaning the file doesn't exist. then we created the file and we init the tables
+    {
+        ulDB.unlock();
+        createDB();
+        std::cout << "New DataBase created!" << std::endl;
     }
 
+    return true;
+}
+/*
+function initializes DB
+input: none
+outptu: none
+*/
+void SqliteDatabase::createDB()
+{
     std::string sql =
-        "CREATE TABLE IF NOT EXISTS USERS ("
-        "USERNAME TEXT PRIMARY KEY NOT NULL,"
-        "PASSWORD TEXT NOT NULL,"
-        "EMAIL TEXT NOT NULL);";
+        "CREATE TABLE IF NOT EXISTS USERS "
+        "("
+            "USERNAME TEXT PRIMARY KEY NOT NULL,"
+            "PASSWORD TEXT NOT NULL,"
+            "EMAIL TEXT NOT NULL"
+        ");";
 
     sqlSet(sql.c_str());
-    return true;
+
+    sql =
+        "CREATE TABLE IF NOT EXISTS QUESTIONS "
+        "("
+            "ID INTEGER PRIMARY KEY AUTOINCREMENT,"
+            "DIFFICULTY TEXT NOT NULL,"
+            "CATEGORY TEXT NOT NULL," 
+            "QUESTION TEXT NOT NULL,"
+            "CORRECT_ANSWER TEXT NOT NULL,"
+            "INCORRECT_ANSWER1 TEXT NOT NULL,"
+            "INCORRECT_ANSWER2 TEXT NOT NULL,"
+            "INCORRECT_ANSWER3 TEXT NOT NULL" 
+        ");";
+
+    sqlSet(sql.c_str());
+
+    std::string questionLoaderScript = "python populate_questions.py " + m_dbFile; // the db file name will be the parameter for the script so that he know which db file to insert the questions
+    // the system will run the command which will run the python script that fetches the questions from the api and inserts the data into the db
+    system(questionLoaderScript.c_str()); 
 }
 
 bool SqliteDatabase::close()
