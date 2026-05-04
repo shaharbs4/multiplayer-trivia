@@ -81,7 +81,7 @@ outptu: none
 */
 void SqliteDatabase::createDB()
 {
-    std::string sql =
+    std::string sqlStatement =
         "CREATE TABLE IF NOT EXISTS USERS "
         "("
             "USERNAME TEXT PRIMARY KEY NOT NULL,"
@@ -89,9 +89,9 @@ void SqliteDatabase::createDB()
             "EMAIL TEXT NOT NULL"
         ");";
 
-    sqlSet(sql.c_str());
+    sqlSet(sqlStatement.c_str());
 
-    sql =
+    sqlStatement =
         "CREATE TABLE IF NOT EXISTS QUESTIONS "
         "("
             "ID INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -104,13 +104,13 @@ void SqliteDatabase::createDB()
             "INCORRECT_ANSWER3 TEXT NOT NULL" 
         ");";
 
-    sqlSet(sql.c_str());
+    sqlSet(sqlStatement.c_str());
 
     std::string questionLoaderScript = "python populate_questions.py " + m_dbFile; // the db file name will be the parameter for the script so that he know which db file to insert the questions
     // the system will run the command which will run the python script that fetches the questions from the api and inserts the data into the db
     system(questionLoaderScript.c_str()); 
 
-    sql =
+    sqlStatement =
         "CREATE TABLE IF NOT EXISTS STATISTICS"
         "("
             "USERNAME TEXT PRIMARY KEY,"
@@ -121,7 +121,7 @@ void SqliteDatabase::createDB()
             "FOREIGN KEY (USERNAME) REFERENCES USERS(USERNAME)"
         ");";
 
-    sqlSet(sql.c_str());
+    sqlSet(sqlStatement.c_str());
 }
 
 bool SqliteDatabase::close()
@@ -138,10 +138,10 @@ bool SqliteDatabase::close()
 bool SqliteDatabase::doesUserExist(const std::string& userName)
 {
     Table t;
-    std::string sql =
+    std::string sqlStatement =
         "SELECT 1 FROM USERS WHERE USERNAME = '" + userName + "';";
 
-    t = sqlGet(sql.c_str());
+    t = sqlGet(sqlStatement.c_str());
 
     return !t.empty();
 }
@@ -150,22 +150,31 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& userName, const std::s
 {
     Table t;
 
-    std::string sql =
+    std::string sqlStatement =
         "SELECT 1 FROM USERS WHERE USERNAME = '" + userName +
         "' AND PASSWORD = '" + password + "';";
 
-    t = sqlGet(sql.c_str());
+    t = sqlGet(sqlStatement.c_str());
 
     return !t.empty();
 }
 
 bool SqliteDatabase::addNewUser(const std::string& userName, const std::string& password, const std::string& email)
 {
-    std::string sql =
+    std::string sqlStatement =
         "INSERT INTO USERS (USERNAME, PASSWORD, EMAIL) VALUES ('" +
         userName + "', '" + password + "', '" + email + "');";
 
-    sqlSet(sql.c_str());
+    sqlSet(sqlStatement.c_str());
 
     return true;
 }
+
+std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
+{
+    std::string sqlStatemet = "SELECT * FROM QUESTIONS LIMIT " + std::to_string(count);
+        
+       
+}
+
+

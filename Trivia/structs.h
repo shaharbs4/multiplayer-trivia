@@ -132,9 +132,22 @@ struct GetPersonalStatsResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPersonalStatsResponse, status, statistics)// this automatically generates to_json and from_json functions for custom types
 
+enum class Difficulty
+{
+	EASY,
+	MEDIUM,
+	HARD
+};
+
 struct Question
 {
-
+	Difficulty difficulty;
+	std::string category;
+	std::string question;
+	std::string correctAnswer;
+	std::string incorrectAnswer1;
+	std::string incorrectAnswer2;
+	std::string incorrectAnswer3;
 };
 
 enum CODES
