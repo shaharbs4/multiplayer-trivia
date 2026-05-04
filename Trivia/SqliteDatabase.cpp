@@ -81,7 +81,7 @@ outptu: none
 */
 void SqliteDatabase::createDB()
 {
-    std::string sql =
+    std::string sqlStatement =
         "CREATE TABLE IF NOT EXISTS USERS "
         "("
             "USERNAME TEXT PRIMARY KEY NOT NULL,"
@@ -89,9 +89,9 @@ void SqliteDatabase::createDB()
             "EMAIL TEXT NOT NULL"
         ");";
 
-    sqlSet(sql.c_str());
+    sqlSet(sqlStatement.c_str());
 
-    sql =
+    sqlStatement =
         "CREATE TABLE IF NOT EXISTS QUESTIONS "
         "("
             "ID INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -104,11 +104,24 @@ void SqliteDatabase::createDB()
             "INCORRECT_ANSWER3 TEXT NOT NULL" 
         ");";
 
-    sqlSet(sql.c_str());
+    sqlSet(sqlStatement.c_str());
 
     std::string questionLoaderScript = "python populate_questions.py " + m_dbFile; // the db file name will be the parameter for the script so that he know which db file to insert the questions
     // the system will run the command which will run the python script that fetches the questions from the api and inserts the data into the db
     system(questionLoaderScript.c_str()); 
+
+    sqlStatement =
+        "CREATE TABLE IF NOT EXISTS STATISTICS"
+        "("
+            "USERNAME TEXT PRIMARY KEY,"
+            "TOTAL_ANSWERED INTEGER NOT NULL,"
+            "CORRECTLY_ANSWERED INTEGER NOT NULL,"
+            "AVG_ANSWER_TIME REAL NOT NULL," // real=float we will save the time in seconds
+            "GAMES_COUNT INTEGER NOT NULL,"
+            "FOREIGN KEY (USERNAME) REFERENCES USERS(USERNAME)"
+        ");";
+
+    sqlSet(sqlStatement.c_str());
 }
 
 bool SqliteDatabase::close()
@@ -125,10 +138,10 @@ bool SqliteDatabase::close()
 bool SqliteDatabase::doesUserExist(const std::string& userName)
 {
     Table t;
-    std::string sql =
+    std::string sqlStatement =
         "SELECT 1 FROM USERS WHERE USERNAME = '" + userName + "';";
 
-    t = sqlGet(sql.c_str());
+    t = sqlGet(sqlStatement.c_str());
 
     return !t.empty();
 }
@@ -137,22 +150,97 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& userName, const std::s
 {
     Table t;
 
-    std::string sql =
+    std::string sqlStatement =
         "SELECT 1 FROM USERS WHERE USERNAME = '" + userName +
         "' AND PASSWORD = '" + password + "';";
 
-    t = sqlGet(sql.c_str());
+    t = sqlGet(sqlStatement.c_str());
 
     return !t.empty();
 }
 
 bool SqliteDatabase::addNewUser(const std::string& userName, const std::string& password, const std::string& email)
 {
-    std::string sql =
+    std::string sqlStatement =
         "INSERT INTO USERS (USERNAME, PASSWORD, EMAIL) VALUES ('" +
         userName + "', '" + password + "', '" + email + "');";
 
-    sqlSet(sql.c_str());
+    sqlSet(sqlStatement.c_str());
 
     return true;
 }
+
+std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
+{
+    std::list<Question> output;
+
+    std::string sqlStatemet = "SELECT DIFFICULTY, CATEGORY, QUESTION, CORRECT_ANSWER, INCORRECT_ANSWER1, INCORRECT_ANSWER2, INCORRECT_ANSWER3 FROM QUESTIONS ORDER BY RANDOM() LIMIT " + std::to_string(count) + ";"; // ORDER BY RANDOM() means it gives random questions
+    Table questions = sqlGet(sqlStatemet.c_str());
+    for (const auto& question : questions)
+    {
+        output.push_back(
+            Question{
+                question[0],
+                question[1],
+                question[2],
+                question[3],
+                question[4],
+                question[5],
+                question[6],
+            }
+            );
+    }
+    return output;
+}
+
+float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username)
+{
+    std::string sqlStatemet = "SELECT AVG_ANSWER_TIME FROM STATISTICS WHERE USERNAME= '" + username + "';"; // will return only one because username is primary key
+
+    auto answer = sqlGet(sqlStatemet.c_str());
+    if (answer.empty())
+    {
+        throw std::runtime_error("User '" + username + "' not found in statistics");
+    }
+    return std::stof(answer[0][0]); // converting to float
+}
+
+int SqliteDatabase::getNumOfCorrectAnswers(const std::string& username)
+{
+    std::string sqlStatemet = "SELECT CORRECTLY_ANSWERED FROM STATISTICS WHERE USERNAME= '" + username + "';"; // will return only one because username is primary key
+
+    auto answer = sqlGet(sqlStatemet.c_str());
+    if (answer.empty())
+    {
+        throw std::runtime_error("User '" + username + "' not found in statistics");
+    }
+    return std::stoi(answer[0][0]); // converting to int
+}
+
+
+int SqliteDatabase::getNumOfTotalAnswers(const std::string& username)
+{
+    std::string sqlStatemet = "SELECT TOTAL_ANSWERED FROM STATISTICS WHERE USERNAME= '" + username + "';"; // will return only one because username is primary key
+
+    auto answer = sqlGet(sqlStatemet.c_str());
+    if (answer.empty())
+    {
+        throw std::runtime_error("User '" + username + "' not found in statistics");
+    }
+    return std::stoi(answer[0][0]); // converting to int
+}
+
+
+int SqliteDatabase::getNumOfPlayerGames(const std::string& username)
+{
+    std::string sqlStatemet = "SELECT GAMES_COUNT FROM STATISTICS WHERE USERNAME= '" + username + "';"; // will return only one because username is primary key
+
+    auto answer = sqlGet(sqlStatemet.c_str());
+    if (answer.empty())
+    {
+        throw std::runtime_error("User '" + username + "' not found in statistics");
+    }
+    return std::stoi(answer[0][0]); // converting to int
+}
+
+
