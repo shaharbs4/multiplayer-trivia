@@ -7,11 +7,12 @@ class Room
 {
 public:
 	Room(const RoomData& metadata);
+	Room() = default;
 	~Room() = default;
 
 	void addUser(const LoggedUser& user);
 	void removeUser(const LoggedUser& user);
-	std::vector<std::string> getAllUsers();
+	std::vector<std::string> getAllUsers() const;
 	RoomData getData() const;
 
 private:

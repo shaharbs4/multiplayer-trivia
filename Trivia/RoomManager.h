@@ -13,7 +13,7 @@ public:
 	void deleteRoom(unsigned int ID);
 	RoomStatus getRoomStatus(unsigned int ID);
 	std::vector<RoomData> getRooms();
-	const Room& getRoom(unsigned int ID);
+	Room& getRoom(unsigned int ID);
 
 private:
 	std::map<unsigned int, Room> m_rooms;

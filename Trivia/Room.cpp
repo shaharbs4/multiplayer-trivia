@@ -21,7 +21,7 @@ void Room::removeUser(const LoggedUser& user)
 	}
 }
 
-std::vector<std::string> Room::getAllUsers()
+std::vector<std::string> Room::getAllUsers() const
 {
 	std::vector<std::string> usernames;
 	{

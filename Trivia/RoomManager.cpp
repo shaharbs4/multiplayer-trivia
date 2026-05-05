@@ -38,7 +38,7 @@ std::vector<RoomData> RoomManager::getRooms()
 	return rooms;
 }
 
-const Room& RoomManager::getRoom(unsigned int ID)
+Room& RoomManager::getRoom(unsigned int ID)
 {
 	std::lock_guard<std::mutex> lock(m_lockRooms);
 	auto it = m_rooms.find(ID);
