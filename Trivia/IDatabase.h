@@ -19,4 +19,5 @@ public:
 	virtual int getNumOfCorrectAnswers(const std::string& username) = 0;
 	virtual int getNumOfTotalAnswers(const std::string& username) = 0;
 	virtual int getNumOfPlayerGames(const std::string& username) = 0;
+	virtual std::vector<std::pair<std::string, int>> getHighScores() = 0;
 };
