@@ -243,4 +243,35 @@ int SqliteDatabase::getNumOfPlayerGames(const std::string& username)
     return std::stoi(answer[0][0]); // converting to int
 }
 
+std::vector<std::pair<std::string, int>> SqliteDatabase::getHighScores()
+{
+    std::vector<std::pair<std::string, int>> result;
+    
+    //calculate best 5 scores
+    std::string sqlStatement =
+        "SELECT USERNAME, "
+        "("
+        "(CAST(CORRECTLY_ANSWERED AS REAL) / NULLIF(TOTAL_ANSWERED, 0)) * 0.8 + "
+        "(1.0 / NULLIF(AVG_ANSWER_TIME, 0)) * 0.2"
+        ") AS SCORE "
+        "FROM STATISTICS "
+        "ORDER BY SCORE DESC "
+        "LIMIT 5;";
+
+
+    Table table = sqlGet(sqlStatement.c_str());
+
+    for (const auto& row : table)
+    {
+		if (row.size() >= 2)// Ensure there are at least two columns (username and score)
+        {
+            std::string username = row[0];
+            int score = std::stoi(row[1]);
+
+            result.push_back(std::make_pair(username, score));
+        }
+    }
+
+    return result;
+}
 

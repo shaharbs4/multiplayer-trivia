@@ -2,10 +2,9 @@
 
 void RoomManager::createRoom(const RoomData& metadata, const LoggedUser& owner)
 {
-	Room newRoom(metadata);
-	newRoom.addUser(owner);
 	std::lock_guard<std::mutex> lock(m_lockRooms);
 	m_rooms.emplace(std::piecewise_construct, std::forward_as_tuple(metadata.id), std::forward_as_tuple(metadata));//the only way it worked
+	m_rooms[metadata.id].addUser(owner);
 }
 
 void RoomManager::deleteRoom(unsigned int ID)
