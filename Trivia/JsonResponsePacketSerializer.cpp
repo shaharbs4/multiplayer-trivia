@@ -63,7 +63,7 @@ std::vector<char> JsonResponsePacketSerializer::serializeResponse(const GetRooms
     json j = getRoomResponse; //convert it to json
     std::string jsonString = j.dump(); //convert json into string
 
-    buildBuffer(jsonString, GET_ROOM_RESPONSE, protocol);
+    buildBuffer(jsonString, GET_ROOMS_RESPONSE, protocol);
 
     return protocol;
 }

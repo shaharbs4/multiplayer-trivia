@@ -38,7 +38,7 @@ SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std:
     return req;
 }
 
-GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersRequest(const std::vector<char>& buffer)
+GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(const std::vector<char>& buffer)
 {
     //bytes to string
     std::string jsonStr(buffer.begin(), buffer.end());

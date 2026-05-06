@@ -39,7 +39,8 @@ RequestResult LoginRequestHandler::login(const RequestInfo& requestInfo)
 
     LoginResponse response = { static_cast<unsigned int>(loginStatus) };
     //create a new handler for the user
-    out.newHandler = (loginStatus == LoginStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler() : static_cast<IRequestHandler*>(this);
+	LoggedUser user(loginRequest.username);
+    out.newHandler = (loginStatus == LoginStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
     out.response = JsonResponsePacketSerializer::serializeResponse(response);
     return out;
 }
@@ -55,7 +56,8 @@ RequestResult LoginRequestHandler::signup(const RequestInfo& requestInfo)
 
     SignupResponse response = { static_cast<unsigned int>(signUpStatus) };
     //create a new handler for the user
-    out.newHandler = (signUpStatus == SignUpStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler() : static_cast<IRequestHandler*>(this);
+	LoggedUser user(signUpRequest.username);
+    out.newHandler = (signUpStatus == SignUpStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
     out.response = JsonResponsePacketSerializer::serializeResponse(response);
     return out;
 }

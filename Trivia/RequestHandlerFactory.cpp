@@ -1,7 +1,7 @@
 #include "RequestHandlerFactory.h"
 
 RequestHandlerFactory::RequestHandlerFactory(IDatabase& database)
-	: m_loginManager(database), m_database(database)
+	: m_loginManager(database), m_database(database), m_roomManager(), m_statisticsManager(database)
 {
 }
 
@@ -16,8 +16,18 @@ LoginManager& RequestHandlerFactory::getLoginManager()
 	return m_loginManager;
 }
 
-MenuRequestHandler* RequestHandlerFactory::createMenuRequestHandler()
+MenuRequestHandler* RequestHandlerFactory::createMenuRequestHandler(const LoggedUser& user)
 {
-	MenuRequestHandler* handler = new MenuRequestHandler();
-	return handler;
+    MenuRequestHandler* handler = new MenuRequestHandler(user, *this);
+    return handler;
+}
+
+StatisticsManager& RequestHandlerFactory::getStatisticsManager()
+{
+	return m_statisticsManager;
+}
+
+RoomManager& RequestHandlerFactory::getRoomManager()
+{
+	return m_roomManager;
 }
