@@ -75,7 +75,7 @@ RequestResult MenuRequestHandler::getPersonalStats(const RequestInfo& requestInf
 {
     RequestResult res;
     std::vector<std::string> statistics = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
-    GetPersonalStatsResponse response = { GET_PERSONAL_STATS_REQUEST, statistics };
+    GetPersonalStatsResponse response = { GET_PERSONAL_STATS_RESPONSE, statistics };
     res.response = JsonResponsePacketSerializer::serializeResponse(response);
     return res;
 }
@@ -84,7 +84,7 @@ RequestResult MenuRequestHandler::getHighScore(const RequestInfo& requestInfo)
 {
     RequestResult res;
     std::vector<std::string> statistics = m_handlerFactory.getStatisticsManager().getHighScore();
-    GetHighScoreResponse response = { HIGH_SCORE_REQUEST, statistics };
+    GetHighScoreResponse response = { HIGH_SCORE_RESPONSE, statistics };
     res.response = JsonResponsePacketSerializer::serializeResponse(response);
     return res;
 }
