@@ -30,5 +30,15 @@ namespace TriviaClient.ViewModels
         {
             CurrentView = new LoginViewModel(this);
         }
+
+        public void ShowMainMenu()
+        {
+            CurrentView = new MainMenuViewModel(this);
+        }
+
+        public void ShowCreateRoom()
+        {
+            CurrentView = new CreateRoomViewModel(this);
+        }
     }
 }

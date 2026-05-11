@@ -17,6 +17,14 @@
             <views:SignupView />
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:MainMenuViewModel}">
+            <views:MainMenuView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:CreateRoomViewModel}">
+            <views:CreateRoomView />
+        </DataTemplate>
+
     </Window.Resources>
 
     <Grid>

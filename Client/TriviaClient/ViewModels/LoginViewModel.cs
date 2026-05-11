@@ -16,7 +16,7 @@ namespace TriviaClient.ViewModels
         public LoginViewModel(MainViewModel main)
         {
             _main = main;
-            LoginCommand = new Command(Login);
+            LoginCommand = new Command(() => _main.ShowMainMenu());
             GoToSignupCommand = new Command(() => _main.ShowSignup());
         }
 
@@ -37,10 +37,5 @@ namespace TriviaClient.ViewModels
 
         public ICommand LoginCommand { get; }
         public ICommand GoToSignupCommand { get; }
-
-        private void Login()
-        {
-            System.Windows.MessageBox.Show("Logged in");
-        }
     }
 }

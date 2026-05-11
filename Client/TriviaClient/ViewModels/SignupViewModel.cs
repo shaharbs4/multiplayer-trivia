@@ -16,7 +16,7 @@ namespace TriviaClient.ViewModels
         {
             _main = main;
             BackCommand = new Command(() => _main.ShowLogin());
-            SignupCommand = new Command(ExecuteSignup);
+            SignupCommand = new Command(() => _main.ShowMainMenu());
         }
 
         private string _username = "";
@@ -52,15 +52,5 @@ namespace TriviaClient.ViewModels
 
         public ICommand SignupCommand { get; }
         public ICommand BackCommand { get; }
-
-        private void ExecuteSignup()
-        {
-            System.Windows.MessageBox.Show("Signed up");
-        }
-
-        private void ExecuteBack()
-        {
-            // Logic to navigate back to the login screen
-        }
     }
 }
