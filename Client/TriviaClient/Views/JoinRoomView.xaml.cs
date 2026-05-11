@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace TriviaClient.Views
+namespace TriviaClient
 {
     /// <summary>
     /// Interaction logic for JoinRoomView.xaml
