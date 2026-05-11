@@ -12,7 +12,7 @@ namespace TriviaClient.ViewModels
     {
         public ICommand BackCommand { get; }
         public ICommand RefreshCommand { get; }
-
+        public ICommand JoinSelectedRoomCommand { get; }
         MainViewModel _main;
 
         public JoinRoomViewModel(MainViewModel main)
@@ -20,13 +20,17 @@ namespace TriviaClient.ViewModels
             _main = main;
             BackCommand = new Command(() => _main.ShowMainMenu());
             RefreshCommand = new Command(Refresh);
+            JoinSelectedRoomCommand = new Command(ShowRoomData);
         }
 
         public void Refresh()
         {
-
+            _main.ShowMainMenu();
         }
 
-        
+        public void ShowRoomData()
+        {
+            _main.ShowMainMenu();
+        }
     }
 }

@@ -116,7 +116,8 @@
                             FontWeight="Bold"
                             Background="#6C63FF"
                             Foreground="White"
-                            BorderThickness="0"/>
+                            BorderThickness="0"
+                            Command="{Binding JoinSelectedRoomCommand}"/>
                 </Grid>
             </Grid>
         </Border>
