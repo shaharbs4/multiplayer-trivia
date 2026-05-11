@@ -10,6 +10,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace TriviaClient.Views
@@ -17,7 +18,7 @@ namespace TriviaClient.Views
     /// <summary>
     /// Interaction logic for JoinRoomView.xaml
     /// </summary>
-    public partial class JoinRoomView : Window
+    public partial class JoinRoomView : UserControl
     {
         public JoinRoomView()
         {
