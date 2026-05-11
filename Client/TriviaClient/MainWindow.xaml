@@ -21,6 +21,10 @@
             <views:MainMenuView />
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:CreateRoomViewModel}">
+            <views:CreateRoomView />
+        </DataTemplate>
+
     </Window.Resources>
 
     <Grid>
