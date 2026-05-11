@@ -32,7 +32,7 @@
                         Background="#6C63FF"
                         Foreground="White"
                         BorderThickness="0"
-                        Margin="0,0,0,20"
+                        Margin="0,0,0,30"
                         Command="{Binding JoinRoomCommand}"/>
 
                 <Button Content="Create Room"
@@ -42,7 +42,7 @@
                         Background="#6C63FF"
                         Foreground="White"
                         BorderThickness="0"
-                        Margin="0,0,0,20"
+                        Margin="0,0,0,30"
                         Command="{Binding CreateRoomCommand}"/>
 
                 <Button Content="My Status"
@@ -52,7 +52,7 @@
                         Background="#6C63FF"
                         Foreground="White"
                         BorderThickness="0"
-                        Margin="0,0,0,20"
+                        Margin="0,0,0,30"
                         Command="{Binding MyStatusCommand}"/>
 
                 <Button Content="Best Scores"
@@ -62,7 +62,7 @@
                         Background="#6C63FF"
                         Foreground="White"
                         BorderThickness="0"
-                        Margin="0,0,0,20"
+                        Margin="0,0,0,30"
                         Command="{Binding BestScoresCommand}"/>
 
             </StackPanel>
