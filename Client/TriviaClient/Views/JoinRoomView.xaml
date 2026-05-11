@@ -9,18 +9,116 @@
 
     <Grid Background="#1E1E2E">
 
-        <Border Width="900"
-            Height="600"
-            Background="#2A2A40"
-            CornerRadius="20"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center">
+        <Border Width="850"
+                Height="550"
+                Background="#2A2A40"
+                CornerRadius="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="45">
 
-            <StackPanel Margin="100, 50, 100, 50">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="110"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="80"/>
+                </Grid.RowDefinitions>
 
-            </StackPanel>
+                <Grid Grid.Row="0">
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
 
+                        <TextBlock Text="Join Room"
+                                   FontSize="34"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock Text="Choose a room to join ;)"
+                                   FontSize="16"
+                                   Foreground="#CFCFEA"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+
+                    <Button Content="Back"
+                            Height="55"
+                            Width="90"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Background="#6C63FF"
+                            Foreground="White"
+                            BorderThickness="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Command="{Binding BackCommand}"/>
+                </Grid>
+
+                <Grid Grid.Row="1"
+                      Margin="0,20,0,20">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0"
+                                Margin="0,0,20,0">
+
+                        <TextBlock Text="Available Rooms"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Margin="0,0,0,15"/>
+
+                        <!-- rooms will go here later -->
+
+                    </StackPanel>
+
+                    <!-- room details area -->
+                    <StackPanel Grid.Column="1"
+                                Margin="20,0,0,0">
+
+                        <TextBlock Text="Room Details"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Margin="0,0,0,15"/>
+
+                        <!-- room detailswill go here later -->
+
+                    </StackPanel>
+                </Grid>
+
+                <!-- bottom buttons -->
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                            Content="Refresh"
+                            Height="50"
+                            Margin="0,0,20,0"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Background="#3A3A55"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Command="{Binding RefreshCommand}"/>
+
+                    <Button Grid.Column="1"
+                            Content="Join Selected Room"
+                            Height="50"
+                            Margin="20,0,0,0"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Background="#6C63FF"
+                            Foreground="White"
+                            BorderThickness="0"/>
+                </Grid>
+            </Grid>
         </Border>
-
     </Grid>
 </UserControl>
