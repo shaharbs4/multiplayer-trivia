@@ -9,5 +9,12 @@ namespace TriviaClient.ViewModels
 {
     internal class JoinRoomViewModel : ViewModelBase
     {
+
+        MainViewModel _main;
+
+        public JoinRoomViewModel(MainViewModel main)
+        {
+            _main = main;
+        }
     }
 }

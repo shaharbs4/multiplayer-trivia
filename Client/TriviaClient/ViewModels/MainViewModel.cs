@@ -40,5 +40,10 @@ namespace TriviaClient.ViewModels
         {
             CurrentView = new CreateRoomViewModel(this);
         }
+
+        public void ShowJoinRoom()
+        {
+            CurrentView = new JoinRoomViewModel(this);
+        }
     }
 }
