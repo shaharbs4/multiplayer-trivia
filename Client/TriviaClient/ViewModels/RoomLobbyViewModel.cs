@@ -9,7 +9,10 @@ namespace TriviaClient.ViewModels
 {
     internal class RoomLobbyViewModel : ViewModelBase
     {
-
-        public RoomLobbyViewModel() { }
+        private MainViewModel _main;
+        public RoomLobbyViewModel(MainViewModel main) 
+        {
+            _main = main;
+        }
     }
 }

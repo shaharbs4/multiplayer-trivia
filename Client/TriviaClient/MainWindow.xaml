@@ -29,6 +29,9 @@
             <views:JoinRoomView />
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:RoomLobbyViewModel}">
+            <views:RoomLobbyView />
+        </DataTemplate>
 
     </Window.Resources>
 

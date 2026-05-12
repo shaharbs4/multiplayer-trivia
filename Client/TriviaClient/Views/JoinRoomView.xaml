@@ -57,37 +57,22 @@
                 <Grid Grid.Row="1"
                       Margin="0,20,0,20">
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="0"
-                                Margin="0,0,20,0">
+                    <StackPanel Margin="0,0,20,0">
+                                
 
                         <TextBlock Text="Available Rooms"
-                                   FontSize="20"
+                                   FontSize="28"
                                    FontWeight="Bold"
                                    Foreground="White"
+                                   HorizontalAlignment="Center"
                                    Margin="0,0,0,15"/>
 
                         <!-- rooms will go here later -->
 
                     </StackPanel>
 
-                    <!-- room details area -->
-                    <StackPanel Grid.Column="1"
-                                Margin="20,0,0,0">
 
-                        <TextBlock Text="Room Details"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   Foreground="White"
-                                   Margin="0,0,0,15"/>
-
-                        <!-- room detailswill go here later -->
-
-                    </StackPanel>
                 </Grid>
 
                 <!-- bottom buttons -->
