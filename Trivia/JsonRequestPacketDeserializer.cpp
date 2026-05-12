@@ -13,8 +13,8 @@ LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::v
     json j = json::parse(jsonStr);
 
     LoginRequest req {
-        j.at("username"),
-		j.at("password")
+        j.at("Username"),
+		j.at("Password")
     };
 
     return req;
@@ -30,9 +30,9 @@ SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std:
     json j = json::parse(jsonStr);
 
     SignupRequest req {
-		j.at("username"),
-		j.at("password"),
-        j.at("email")
+		j.at("Username"),
+		j.at("Password"),
+        j.at("Email")
 	};
 
     return req;
@@ -47,7 +47,7 @@ GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersInRo
     json j = json::parse(jsonStr);
 
     GetPlayersInRoomRequest req{
-        j.at("roomId")
+        j.at("RoomId")
     };
 
     return req;
@@ -62,7 +62,7 @@ JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(const 
     json j = json::parse(jsonStr);
 
     JoinRoomRequest req{
-        j.at("roomId")
+        j.at("RoomId")
     };
 
     return req;
@@ -77,10 +77,10 @@ CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(co
     json j = json::parse(jsonStr);
 
     CreateRoomRequest req{
-        j.at("roomName"),
-        j.at("maxUsers"),
-        j.at("questionCount"),
-        j.at("answerTimeout")
+        j.at("RoomName"),
+        j.at("MaxUsers"),
+        j.at("QuestionCount"),
+        j.at("AnswerTimeout")
     };
 
     return req;

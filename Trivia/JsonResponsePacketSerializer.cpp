@@ -107,7 +107,7 @@ std::vector<char> JsonResponsePacketSerializer::serializeResponse(const GetPerso
     json j = getPersonalStatsResponse; //convert it to json
     std::string jsonString = j.dump(); //convert json into string
 
-    buildBuffer(jsonString, HIGH_SCORE_RESPONSE, protocol);
+    buildBuffer(jsonString, GET_PERSONAL_STATS_RESPONSE, protocol);
 
     return protocol; 
 }
