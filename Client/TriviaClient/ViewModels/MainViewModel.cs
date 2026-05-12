@@ -50,5 +50,11 @@ namespace TriviaClient.ViewModels
         {
             CurrentView = new RoomLobbyViewModel(this);
         }
+
+        public void ShowPersonalStatistics()
+        {
+            CurrentView = new PersonalStatisticsViewModel(this);
+        }
+
     }
 }
