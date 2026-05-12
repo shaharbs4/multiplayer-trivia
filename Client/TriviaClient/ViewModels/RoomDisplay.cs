@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace TriviaClient.ViewModels
 {
-    internal class RoomDisplayModel
+    internal class RoomDisplay
     {
-        public RoomDisplayModel(int roomId, string roomName, int maxPlayers,
+        public RoomDisplay(int roomId, string roomName, int maxPlayers,
             int numberOfQuestions, int timePerQuestion, bool isActive)
         {
             RoomId = roomId;
