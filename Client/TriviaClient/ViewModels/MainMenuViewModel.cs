@@ -15,7 +15,7 @@ namespace TriviaClient.ViewModels
         public MainMenuViewModel(MainViewModel main)
         {
             _main = main;
-            JoinRoomCommand = new Command(JoinRoom);
+            JoinRoomCommand = new Command(() => _main.ShowJoinRoom());
             CreateRoomCommand = new Command(() => _main.ShowCreateRoom());
             MyStatusCommand = new Command(MyStatus);
             BestScoresCommand = new Command(BestScores);

@@ -1,0 +1,84 @@
+﻿<UserControl x:Class="TriviaClient.RoomLobbyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TriviaClient"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Background="#1E1E2E">
+        <Border Width="840"
+                Height="560"
+                Background="#2A2A40"
+                CornerRadius="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="45">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="120"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <TextBlock Text="Room Lobby"
+                                   FontSize="60"
+                                   FontWeight="Bold"
+                                   FontFamily="Times New Roman"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+                    <Button Content="Back"
+                            Height="55"
+                            Width="90"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Background="#6C63FF"
+                            Foreground="White"
+                            BorderThickness="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Command="{Binding BackCommand}"/>
+                </Grid>
+                
+                <Grid Grid.Row="1">
+                    <StackPanel HorizontalAlignment="Center">
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
+                            <TextBlock Text="Admin: "    FontSize="30"    FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="{Binding admin}"  FontSize="30" FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+
+                        <TextBlock Text="Connected Players:"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,20"/>
+
+                        <ListBox ItemsSource="{Binding ConnectedPlayers}"
+                                 Width="420"
+                                 Height="230"
+                                 Background="#1E1E2E">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="IsHitTestVisible" Value="False"/>
+                                <Setter Property="Focusable" Value="False"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}"
+                                               FontSize="20"
+                                               Foreground="White"
+                                               Margin="10"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
