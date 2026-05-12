@@ -65,6 +65,16 @@
                         Margin="0,0,0,30"
                         Command="{Binding BestScoresCommand}"/>
 
+                <Button Content="Logout"
+                        Height="55"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#6C63FF"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Margin="0,0,0,30"
+                        Command="{Binding LogoutCommand}"/>
+
             </StackPanel>
 
         </Border>
