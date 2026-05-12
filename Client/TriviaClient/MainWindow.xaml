@@ -37,6 +37,10 @@
             <views:PersonalStatisticsView />
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:HighScoresViewModel}">
+            <views:HighScoresView />
+        </DataTemplate>
+        
     </Window.Resources>
 
     <Grid>

@@ -56,5 +56,10 @@ namespace TriviaClient.ViewModels
             CurrentView = new PersonalStatisticsViewModel(this);
         }
 
+        public void ShowHighScores()
+        {
+            CurrentView = new HighScoresViewModel(this);
+        }
+
     }
 }
