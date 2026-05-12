@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
+using TriviaClient.Utils;
 
 namespace TriviaClient.ViewModels
 {
     internal class HighScoresViewModel : ViewModelBase
     {
         private MainViewModel _main;
-
+        public ICommand BackCommand { get; }
         private string _firstPlace;
         public string FirstPlace
         {
@@ -34,7 +36,8 @@ namespace TriviaClient.ViewModels
         public HighScoresViewModel(MainViewModel main)
         {
             _main = main;
-
+            BackCommand = new Command(() => _main.ShowMainMenu());
+            // fake values for testing
             FirstPlace = "Amit - 1500 points";
             SecondPlace = "Noa - 1200 points";
             ThirdPlace = "Daniel - 900 points";
