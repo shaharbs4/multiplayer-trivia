@@ -6,7 +6,89 @@
              xmlns:local="clr-namespace:TriviaClient"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
+    <Grid Background="#1E1E2E">
+        <Border Width="850"
+                Height="550"
+                Background="#2A2A40"
+                CornerRadius="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="45">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="100"/>
+                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Button Content="Back"
+                        Height="55"
+                        Width="90"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#6C63FF"
+                        Foreground="White"
+                        BorderThickness="0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Command="{Binding BackCommand}"/>
+
+                <TextBlock Grid.Row="0"
+               Text="HIGH SCORES"
+               FontFamily="Agency FB"
+               Foreground="#FF0000"
+               FontSize="60"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Margin="0,30,0,10" />
+
+                <TextBlock Grid.Row="1"
+               Text="Top 3 Players"
+               Foreground="White"
+                           
+               FontSize="30"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Margin="0,30,0,10" />
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="2"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Width="500">
+
+            <Border Background="#353550"
+            CornerRadius="12"
+            Padding="20"
+            Margin="0,0,0,15">
+                <TextBlock Text="{Binding FirstPlace, StringFormat='1st Place: {0}'}"
+                   Foreground="#FFD700"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+            </Border>
+
+            <Border Background="#353550"
+            CornerRadius="12"
+            Padding="20"
+            Margin="0,0,0,15">
+                <TextBlock Text="{Binding SecondPlace, StringFormat='2nd Place: {0}'}"
+                   Foreground="#C0C0C0"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+            </Border>
+
+            <Border Background="#353550"
+            CornerRadius="12"
+            Padding="20">
+                <TextBlock Text="{Binding ThirdPlace, StringFormat='3rd Place: {0}'}"
+                   Foreground="#CD7F32"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+            </Border>
+
+        </StackPanel>
     </Grid>
 </UserControl>
