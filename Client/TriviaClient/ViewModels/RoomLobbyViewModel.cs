@@ -21,8 +21,9 @@ namespace TriviaClient.ViewModels
         {
             _main = main;
             BackCommand = new Command(() => _main.ShowJoinRoom());
-            admin = "amiti";
 
+            // fake data for tests
+            admin = "amiti";
             ConnectedPlayers = new ObservableCollection<string>
             {
                 "Amit",

@@ -59,7 +59,7 @@
 
 
                     <StackPanel Margin="0,0,20,0">
-                                
+
 
                         <TextBlock Text="Available Rooms"
                                    FontSize="28"
@@ -89,31 +89,24 @@
                                                     Margin="0,5,0,0">
 
                                             <TextBlock Foreground="#CFCFEA"
-                                                       FontSize="14">
-                                                <Run Text="Max players: "/>
-                                                <Run Text="{Binding MaxPlayers}"/>
-                                            </TextBlock>
+                                           FontSize="14"
+                                           Text="{Binding MaxPlayers, StringFormat='Max players: {0}'}"/>
 
                                             <TextBlock Text=" | "
                                                        Foreground="#CFCFEA"
                                                        FontSize="14"/>
 
                                             <TextBlock Foreground="#CFCFEA"
-                                                       FontSize="14">
-                                                <Run Text="Questions: "/>
-                                                <Run Text="{Binding NumberOfQuestions}"/>
-                                            </TextBlock>
+                                            FontSize="14"
+                                            Text="{Binding NumberOfQuestions, StringFormat='Questions: {0}'}"/>
 
                                             <TextBlock Text=" | "
                                                        Foreground="#CFCFEA"
                                                        FontSize="14"/>
 
                                             <TextBlock Foreground="#CFCFEA"
-                                                       FontSize="14">
-                                                <Run Text="Time: "/>
-                                                <Run Text="{Binding TimePerQuestion}"/>
-                                                <Run Text=" sec"/>
-                                            </TextBlock>
+                                            FontSize="14"
+                                            Text="{Binding TimePerQuestion, StringFormat='Time: {0} sec'}"/>
 
                                         </StackPanel>
                                     </StackPanel>
