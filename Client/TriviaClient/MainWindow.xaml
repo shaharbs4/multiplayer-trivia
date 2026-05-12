@@ -28,7 +28,8 @@
         <DataTemplate DataType="{x:Type vm:JoinRoomViewModel}">
             <views:JoinRoomView />
         </DataTemplate>
-        
+
+
     </Window.Resources>
 
     <Grid>
