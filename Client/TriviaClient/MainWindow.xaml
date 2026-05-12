@@ -33,6 +33,10 @@
             <views:RoomLobbyView />
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:PersonalStatisticsViewModel}">
+            <views:PersonalStatisticsView />
+        </DataTemplate>
+
     </Window.Resources>
 
     <Grid>
