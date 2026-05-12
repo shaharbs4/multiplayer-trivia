@@ -251,8 +251,8 @@ std::vector<std::pair<std::string, int>> SqliteDatabase::getHighScores()
     std::string sqlStatement =
         "SELECT USERNAME, "
         "("
-        "(CAST(CORRECTLY_ANSWERED AS REAL) / NULLIF(TOTAL_ANSWERED, 0)) * 0.8 + "
-        "(1.0 / NULLIF(AVG_ANSWER_TIME, 0)) * 0.2"
+        "(CAST(CORRECTLY_ANSWERED AS REAL) / NULLIF(TOTAL_ANSWERED, 0)) * 800 + "
+        "(1.5 / NULLIF(AVG_ANSWER_TIME, 0)) * 200"
         ") AS SCORE "
         "FROM STATISTICS "
         "ORDER BY SCORE DESC "
