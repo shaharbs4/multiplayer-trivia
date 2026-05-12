@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,12 +19,14 @@ namespace TriviaClient.ViewModels
             CreateRoomCommand = new Command(() => _main.ShowCreateRoom());
             MyStatusCommand = new Command(() => _main.ShowPersonalStatistics());
             BestScoresCommand = new Command(() => _main.ShowHighScores());
+            LogoutCommand = new Command(() => _main.ShowLogin());
         }
 
         public ICommand JoinRoomCommand { get; }
         public ICommand CreateRoomCommand { get; }
         public ICommand MyStatusCommand { get; }
         public ICommand BestScoresCommand { get; }
+        public ICommand LogoutCommand { get; }
 
         //functions will be replaced with new screens
         private void JoinRoom()
