@@ -105,6 +105,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(JoinRoomResponse, status)// this automaticall
 struct CreateRoomResponse
 {
 	Status status;
+	unsigned int roomId;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomResponse, status)// this automatically generates to_json and from_json functions for custom types
 

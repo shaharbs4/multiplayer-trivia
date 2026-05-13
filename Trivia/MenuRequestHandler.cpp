@@ -110,9 +110,10 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& requestInfo)
 {
     RequestResult res;
     CreateRoomRequest createRoomRequest = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(requestInfo.buffer);
-    RoomData roomData = { m_handlerFactory.getRoomManager().getRooms().size() + 1, createRoomRequest.roomName, createRoomRequest.maxUsers, createRoomRequest.questionCount, createRoomRequest.answerTimeout, Status::FAIL };
+    int roomId = m_handlerFactory.getRoomManager().getRooms().size() + 1;
+    RoomData roomData = { roomId, createRoomRequest.roomName, createRoomRequest.maxUsers, createRoomRequest.questionCount, createRoomRequest.answerTimeout, Status::FAIL };
     m_handlerFactory.getRoomManager().createRoom(roomData, m_user);//create the room and add the user to it
-    CreateRoomResponse response = { Status::SUCCESS };
+    CreateRoomResponse response = { Status::SUCCESS, roomId};
     res.response = JsonResponsePacketSerializer::serializeResponse(response, CREATE_ROOM_RESPONSE);
     res.newHandler = this;
     std::cout << "roomcreated";
