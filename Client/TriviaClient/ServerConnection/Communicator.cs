@@ -17,8 +17,6 @@ namespace TriviaClient.ServerConnection
         public Communicator(string ip, int port)
         {
             _tcpClient = new TcpClient();
-
-            _tcpClient = new TcpClient();
             // server connection test. error messsages explain.
             try
             {
@@ -54,14 +52,20 @@ namespace TriviaClient.ServerConnection
             _serverStream.Write(serializedRequest, 0, serializedRequest.Length); // senidng the reuqest
 
             byte[] header = ReadExactly(5); // contains code and size
-            byte[] lengthBytes = new byte[4];
+            byte responseCode = header[0];
 
+            byte[] lengthBytes = new byte[4];
             Array.Copy(header, 1, lengthBytes, 0, 4);
             Array.Reverse(lengthBytes);// match the server order
             int length = BitConverter.ToInt32(lengthBytes, 0);
 
             byte[] jsonBytes = ReadExactly(length); // reading the json
 
+            // if he returned error message and now what we excpected we throw the message
+            if (responseCode == (byte)CODES.ERROR_RESPONSE)
+            {
+                throw new IOException(_jsonResponseDeserializer.DeserializeResponse<ErrorResponse>(jsonBytes).message);
+            }
             return _jsonResponseDeserializer.DeserializeResponse<Tres>(jsonBytes);
         }
 
