@@ -5,12 +5,15 @@ using System.Text;
 using System.Threading.Tasks;
 using TriviaClient.Utils;
 using System.Windows.Input;
+using TriviaClient.ServerConnection;
 
 namespace TriviaClient.ViewModels
 {
     internal class CreateRoomViewModel: ViewModelBase
     {
         MainViewModel _main;
+        public ICommand BackCommand { get; }
+        public ICommand CreateCommand { get; }
 
         public CreateRoomViewModel(MainViewModel main)
         {
@@ -20,9 +23,9 @@ namespace TriviaClient.ViewModels
         }
 
         private string _roomName = "";
-        private int _maxPlayers;
-        private int _numberOfQuestions;
-        private int _timePerQuestion;
+        private uint _maxPlayers;
+        private uint _numberOfQuestions;
+        private uint _timePerQuestion;
 
         public string RoomName
         {
@@ -30,30 +33,36 @@ namespace TriviaClient.ViewModels
             set => UpdateProperty(ref _roomName, value);
         }
 
-        public int MaxPlayers
+        public uint MaxPlayers
         {
             get => _maxPlayers;
             set => UpdateProperty(ref _maxPlayers, value);
         }
 
-        public int NumberOfQuestions
+        public uint NumberOfQuestions
         {
             get => _numberOfQuestions;
             set => UpdateProperty(ref _numberOfQuestions, value);
         }
 
-        public int TimePerQuestion
+        public uint TimePerQuestion
         {
             get => _timePerQuestion;
             set => UpdateProperty(ref _timePerQuestion, value);
         }
 
-        public ICommand BackCommand { get; }
-        public ICommand CreateCommand { get; }
+
 
         private void CreateRoom()
         {
-            System.Windows.MessageBox.Show("create room");// will be replaced with new screen
+            CreateRoomRequest createRoomRequest = new CreateRoomRequest();
+            createRoomRequest.RoomName = RoomName;
+            createRoomRequest.MaxUsers = MaxPlayers;
+            createRoomRequest.QuestionsCount = NumberOfQuestions;
+            createRoomRequest.AnswerTimeout = TimePerQuestion;
+
+            StatusResponse statusResponse = _main.Communicator.SendRequest<CreateRoomRequest, StatusResponse>(CODES.CREATE_ROOM_RESPONSE, createRoomRequest);
+
         }
     }
 }

@@ -36,6 +36,8 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& requestInfo)
     case JOIN_ROOM_REQUEST:
         res = joinRoom(requestInfo);
         break;
+    case CREATE_ROOM_REQUEST:
+        res = createRoom(requestInfo);
     default:
         break;
     }
