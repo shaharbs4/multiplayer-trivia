@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using TriviaClient.ServerConnection;
 namespace TriviaClient.ViewModels
 {
     public class MainViewModel : ViewModelBase
     {
         private object? _currentView;
+        internal Communicator Communicator { get; private set; }
 
         public object? CurrentView
         {
@@ -19,6 +20,7 @@ namespace TriviaClient.ViewModels
         public MainViewModel()
         {
             CurrentView = new LoginViewModel(this);
+            Communicator = new Communicator("127.0.0.1", 6767);
         }
 
         public void ShowSignup()

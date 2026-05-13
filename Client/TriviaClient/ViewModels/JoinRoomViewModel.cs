@@ -44,7 +44,7 @@ namespace TriviaClient.ViewModels
 
         public void Refresh()
         {
-            _main.ShowMainMenu();
+            System.Windows.MessageBox.Show("refresh not implemented yet!");// will be replaced with refresh implementation
         }
 
         public void JoinRoom()
