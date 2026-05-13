@@ -64,7 +64,9 @@ namespace TriviaClient.ServerConnection
             // if he returned error message and now what we excpected we throw the message
             if (responseCode == CODES.ERROR_RESPONSE)
             {
-                throw new IOException(_jsonResponseDeserializer.DeserializeResponse<ErrorResponse>(jsonBytes).message);
+                string text = _jsonResponseDeserializer.DeserializeResponse<ErrorResponse>(jsonBytes).message;
+                System.Windows.MessageBox.Show(text);
+                throw new IOException(text);
             }
             return _jsonResponseDeserializer.DeserializeResponse<Tres>(jsonBytes);
         }

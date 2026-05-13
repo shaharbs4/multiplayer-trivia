@@ -58,11 +58,11 @@ namespace TriviaClient.ViewModels
             CreateRoomRequest createRoomRequest = new CreateRoomRequest();
             createRoomRequest.RoomName = RoomName;
             createRoomRequest.MaxUsers = MaxPlayers;
-            createRoomRequest.QuestionsCount = NumberOfQuestions;
+            createRoomRequest.QuestionCount = NumberOfQuestions;
             createRoomRequest.AnswerTimeout = TimePerQuestion;
 
             StatusResponse statusResponse = _main.Communicator.SendRequest<CreateRoomRequest, StatusResponse>(CODES.CREATE_ROOM_REQUEST, createRoomRequest);
-
+            _main.ShowCreateRoom();
         }
     }
 }

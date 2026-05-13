@@ -1,6 +1,6 @@
 #include "MenuRequestHandler.h"
 #include "RoomManager.h"
-
+#include <iostream>
 MenuRequestHandler::MenuRequestHandler(LoggedUser user, RequestHandlerFactory& handlerFactory):
 	m_user(user), m_handlerFactory(handlerFactory)
 {
@@ -10,7 +10,7 @@ MenuRequestHandler::MenuRequestHandler(LoggedUser user, RequestHandlerFactory& h
 bool MenuRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 {
     return requestInfo.id == LOGOUT_REQUEST || requestInfo.id == HIGH_SCORE_REQUEST || requestInfo.id == GET_ROOMS_REQUEST 
-        || requestInfo.id == GET_PLAYERS_IN_ROOM_REQUEST || requestInfo.id == GET_PERSONAL_STATS_REQUEST || requestInfo.id == JOIN_ROOM_REQUEST;
+        || requestInfo.id == GET_PLAYERS_IN_ROOM_REQUEST || requestInfo.id == GET_PERSONAL_STATS_REQUEST || requestInfo.id == JOIN_ROOM_REQUEST || requestInfo.id == CREATE_ROOM_REQUEST;
 }
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo& requestInfo)
@@ -115,5 +115,6 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& requestInfo)
     CreateRoomResponse response = { Status::SUCCESS };
     res.response = JsonResponsePacketSerializer::serializeResponse(response, CREATE_ROOM_RESPONSE);
     res.newHandler = this;
+    std::cout << "roomcreated";
     return res;
 }
