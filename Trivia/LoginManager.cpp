@@ -6,7 +6,7 @@ LoginManager::LoginManager(IDatabase& db)
 {
 }
 
-SignUpStatus LoginManager::signup(const std::string& username, const std::string& password, const std::string& email)
+Status LoginManager::signup(const std::string& username, const std::string& password, const std::string& email)
 {
 	bool userCreated = m_database.doesUserExist(username); //checking it worked
 	if (!userCreated)
@@ -14,30 +14,30 @@ SignUpStatus LoginManager::signup(const std::string& username, const std::string
 		m_database.addNewUser(username, password, email);
 		std::lock_guard<std::mutex> lgUsers(m_lockUsers);
 		m_loggedUsers.push_back(LoggedUser(username));
-		return SignUpStatus::SUCCESS;
+		return Status::SUCCESS;
 	}
 	else
 	{
-		return SignUpStatus::FAIL;
+		return Status::FAIL;
 	}
 }
 
-LoginStatus LoginManager::login(const std::string& username, const std::string& password)
+Status LoginManager::login(const std::string& username, const std::string& password)
 {
 	bool userExist = m_database.doesUserExist(username);
 	if (!userExist)
 	{
-		return LoginStatus::USER_NOT_EXIST;
+		return Status::FAIL;
 	}
 	bool correctPassword = m_database.doesPasswordMatch(username, password);
 	if (!correctPassword)
 	{
-		return LoginStatus::WRONG_PASSWORD;
+		return Status::FAIL;
 	}
 	// no problem
 	std::lock_guard<std::mutex> lgUsers(m_lockUsers);
 	m_loggedUsers.push_back(LoggedUser(username));
-	return LoginStatus::SUCCESS;
+	return Status::SUCCESS;
 }
 
 void LoginManager::logout(const std::string& username)

@@ -11,7 +11,7 @@ public:
 	~RoomManager() = default;
 	void createRoom(const RoomData& metadata, const LoggedUser& owner);
 	void deleteRoom(unsigned int ID);
-	RoomStatus getRoomStatus(unsigned int ID);
+	Status getRoomStatus(unsigned int ID);
 	std::vector<RoomData> getRooms();
 	Room& getRoom(unsigned int ID);
 

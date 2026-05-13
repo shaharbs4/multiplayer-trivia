@@ -149,7 +149,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			if (!handler->isRequestRelevant(requestInfo))
 			{
 				result.newHandler = handler; // stay the same handle
-				result.response = JsonResponsePacketSerializer::serializeResponse(ErrorResponse{ "Request is no relevant!" });
+				result.response = JsonResponsePacketSerializer::serializeResponse(ErrorResponse{ "Request is no relevant!" }, ERROR_RESPONSE);
 			}
 			else
 			{
