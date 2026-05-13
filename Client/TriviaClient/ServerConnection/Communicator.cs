@@ -45,7 +45,7 @@ namespace TriviaClient.ServerConnection
             byte[] jsonBytes = new byte[length];
             bytesRead = _serverStream.Read(jsonBytes, 0, jsonBytes.Length);
 
-            return default(Tres);
+            return _jsonResponseDeserializer.DeserializeResponse<Tres>(jsonBytes);
         }
 
 
