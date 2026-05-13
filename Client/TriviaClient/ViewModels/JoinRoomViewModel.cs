@@ -53,10 +53,18 @@ namespace TriviaClient.ViewModels
         {
             if (SelectedRoom != null) // only if he actually selected
             {
+                // first he has to join the room
                 JoinRoomRequest joinRoomRequest = new JoinRoomRequest();
                 joinRoomRequest.RoomId = SelectedRoom.id;
                 StatusResponse joinRoomResponse = _main.Communicator.SendRequest<JoinRoomRequest, StatusResponse>(CODES.JOIN_ROOM_REQUEST, joinRoomRequest);
-                _main.ShowRoomLobby(SelectedRoom.id);
+                if (joinRoomResponse.status == Constants.FAIL)
+                {
+                    System.Windows.MessageBox.Show("Unable to join room! it is full!");
+                }
+                else
+                {
+                    _main.ShowRoomLobby(SelectedRoom.id);
+                }
             }
         }
     }
