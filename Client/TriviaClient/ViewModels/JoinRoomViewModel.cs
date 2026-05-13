@@ -51,7 +51,7 @@ namespace TriviaClient.ViewModels
 
         public void JoinRoom()
         {
-            _main.ShowRoomLobby();
+            _main.ShowRoomLobby(SelectedRoom.id);
         }
     }
 }

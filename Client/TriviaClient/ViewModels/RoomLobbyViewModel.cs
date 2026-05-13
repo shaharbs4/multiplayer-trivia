@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using TriviaClient.ServerConnection;
 using TriviaClient.Utils;
 
 namespace TriviaClient.ViewModels
@@ -17,13 +18,13 @@ namespace TriviaClient.ViewModels
         public ObservableCollection<string> ConnectedPlayers { get; }
 
         
-        public RoomLobbyViewModel(MainViewModel main) 
+        public RoomLobbyViewModel(MainViewModel main, uint selectedRoomID) 
         {
             _main = main;
             BackCommand = new Command(() => _main.ShowJoinRoom());
 
             // fake data for tests
-            admin = "amiti";
+            admin = selectedRoomID.ToString();
             ConnectedPlayers = new ObservableCollection<string>
             {
                 "Amit",
