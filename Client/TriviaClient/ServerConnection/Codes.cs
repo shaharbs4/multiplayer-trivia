@@ -19,7 +19,7 @@ namespace TriviaClient.ServerConnection
         CREATE_ROOM_RESPONSE,
         HIGH_SCORE_RESPONSE,
         GET_PERSONAL_STATS_RESPONSE,
-
+        
         //requests
         SIGNUP_REQUEST = 100,
         LOGIN_REQUEST,
@@ -30,4 +30,10 @@ namespace TriviaClient.ServerConnection
         GET_PERSONAL_STATS_REQUEST,
         JOIN_ROOM_REQUEST
     }
+    internal class Constants
+    {
+        public static readonly uint FAIL = 0;
+        public static readonly uint SUCCESS = 1;        
+    }
+
 }

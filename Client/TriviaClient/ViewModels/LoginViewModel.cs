@@ -42,7 +42,8 @@ namespace TriviaClient.ViewModels
             LoginRequest loginRequest = new LoginRequest();
             loginRequest.Username = _username;
             loginRequest.Password = _password;
-            _main.Communicator.SendRequest<LoginRequest, StatusResponse>(CODES.LOGIN_REQUEST, loginRequest);
+            StatusResponse loginResponse = _main.Communicator.SendRequest<LoginRequest, StatusResponse>(CODES.LOGIN_REQUEST, loginRequest);
+            if (loginResponse == CODES.SUCCESS)
             _main.ShowMainMenu();
         }
 
