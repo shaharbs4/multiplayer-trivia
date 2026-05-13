@@ -23,21 +23,23 @@ namespace TriviaClient.ViewModels
             _main = main;
             BackCommand = new Command(() => _main.ShowJoinRoom());
 
-            // fake data for tests
-            admin = selectedRoomID.ToString();
-            ConnectedPlayers = new ObservableCollection<string>
+            GetPlayersInRoomRequest getPlayersInRoomRequest = new GetPlayersInRoomRequest();
+            getPlayersInRoomRequest.RoomId = selectedRoomID;
+            GetPlayersInRoomResponse getPlayersInRoomResponse = _main.Communicator.SendRequest<GetPlayersInRoomRequest, GetPlayersInRoomResponse>(CODES.GET_PLAYERS_IN_ROOM_REQUEST, getPlayersInRoomRequest);
+            ConnectedPlayers = new ObservableCollection<string>();
+            bool first = true;
+            foreach (string player in ConnectedPlayers)
             {
-                "Amit",
-                "Daniel",
-                "Maya",
-                "Noam",
-                "A",
-                "b",
-                "cd",
-                "Amit",
-                "Daniel",
-                "Maya",
-            };
+                if (first)
+                {
+                    admin = player;
+                    first = false;
+                }
+                else
+                {
+                    ConnectedPlayers.Add(player);
+                }
+            }
 
         }
     }
