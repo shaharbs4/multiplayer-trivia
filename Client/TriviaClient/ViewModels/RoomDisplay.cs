@@ -8,6 +8,7 @@ namespace TriviaClient.ViewModels
 {
     internal class RoomDisplay
     {
+        ///must change this is RoomData!!!
         public RoomDisplay(int roomId, string roomName, int maxPlayers,
             int numberOfQuestions, int timePerQuestion, bool isActive)
         {
