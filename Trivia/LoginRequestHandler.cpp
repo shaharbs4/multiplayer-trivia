@@ -35,12 +35,12 @@ RequestResult LoginRequestHandler::login(const RequestInfo& requestInfo)
 
     LoginRequest loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestInfo.buffer);
 
-    LoginStatus loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
+    Status loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
 
-    LoginResponse response = { static_cast<unsigned int>(loginStatus) };
+    LoginResponse response = { loginStatus };
     //create a new handler for the user
 	LoggedUser user(loginRequest.username);
-    out.newHandler = (loginStatus == LoginStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
+    out.newHandler = (loginStatus == Status::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
     out.response = JsonResponsePacketSerializer::serializeResponse(response);
     return out;
 }
@@ -52,12 +52,12 @@ RequestResult LoginRequestHandler::signup(const RequestInfo& requestInfo)
 
     SignupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestInfo.buffer);
 
-    SignUpStatus signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
+    Status signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
 
-    SignupResponse response = { static_cast<unsigned int>(signUpStatus) };
+    SignupResponse response = { signUpStatus };
     //create a new handler for the user
 	LoggedUser user(signUpRequest.username);
-    out.newHandler = (signUpStatus == SignUpStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
+    out.newHandler = (signUpStatus == Status::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
     out.response = JsonResponsePacketSerializer::serializeResponse(response);
     return out;
 }

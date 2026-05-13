@@ -46,7 +46,7 @@ RequestResult MenuRequestHandler::signout(const RequestInfo& requestInfo)
 {
     RequestResult res;
     m_handlerFactory.getLoginManager().logout(m_user.getUsername());
-    LogoutResponse response = { LOGOUT_RESPONSE };
+    LogoutResponse response = { Status::SUCCESS };
     res.response = JsonResponsePacketSerializer::serializeResponse(response);
     res.newHandler = m_handlerFactory.createLoginRequestHandler();//return login handler
     return res;
@@ -56,7 +56,7 @@ RequestResult MenuRequestHandler::getRooms(const RequestInfo& requestInfo)
 {
 	RequestResult res;
 	std::vector<RoomData> rooms = m_handlerFactory.getRoomManager().getRooms();
-	GetRoomsResponse response = { GET_ROOMS_RESPONSE, rooms };
+	GetRoomsResponse response = { Status::SUCCESS, rooms };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response);
 	return res;
 }
@@ -66,7 +66,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(const RequestInfo& requestInf
     RequestResult res;
     GetPlayersInRoomRequest getPlayersInRoomRequest = JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(requestInfo.buffer);
     std::vector<std::string> players = m_handlerFactory.getRoomManager().getRoom(getPlayersInRoomRequest.roomId).getAllUsers();
-    GetPlayersInRoomResponse response = { players };
+    GetPlayersInRoomResponse response = { Status::FAIL, players };
     res.response = JsonResponsePacketSerializer::serializeResponse(response);
     return res;
 }
@@ -75,7 +75,7 @@ RequestResult MenuRequestHandler::getPersonalStats(const RequestInfo& requestInf
 {
     RequestResult res;
     std::vector<std::string> statistics = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
-    GetPersonalStatsResponse response = { GET_PERSONAL_STATS_RESPONSE, statistics };
+    GetPersonalStatsResponse response = { Status::SUCCESS, statistics };
     res.response = JsonResponsePacketSerializer::serializeResponse(response);
     return res;
 }
@@ -84,7 +84,7 @@ RequestResult MenuRequestHandler::getHighScore(const RequestInfo& requestInfo)
 {
     RequestResult res;
     std::vector<std::string> statistics = m_handlerFactory.getStatisticsManager().getHighScore();
-    GetHighScoreResponse response = { HIGH_SCORE_RESPONSE, statistics };
+    GetHighScoreResponse response = { Status::SUCCESS, statistics };
     res.response = JsonResponsePacketSerializer::serializeResponse(response);
     return res;
 }
@@ -94,7 +94,7 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& requestInfo)
     RequestResult res;
     JoinRoomRequest joinRoomRequest = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(requestInfo.buffer);
     m_handlerFactory.getRoomManager().getRoom(joinRoomRequest.roomId).addUser(m_user);//add the user to the room
-    JoinRoomResponse response = { JOIN_ROOM_RESPONSE };
+    JoinRoomResponse response = { Status::SUCCESS };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response);
     return res;
 }
@@ -105,7 +105,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& requestInfo)
     CreateRoomRequest createRoomRequest = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(requestInfo.buffer);
     RoomData roomData = { m_handlerFactory.getRoomManager().getRooms().size() + 1, createRoomRequest.roomName, createRoomRequest.maxUsers, createRoomRequest.questionCount, createRoomRequest.answerTimeout, RoomStatus::INACTIVE };
     m_handlerFactory.getRoomManager().createRoom(roomData, m_user);//create the room and add the user to it
-    CreateRoomResponse response = { CREATE_ROOM_RESPONSE };
+    CreateRoomResponse response = { Status::SUCCESS };
     res.response = JsonResponsePacketSerializer::serializeResponse(response);
     return res;
 }
