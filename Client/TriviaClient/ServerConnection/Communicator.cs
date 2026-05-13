@@ -16,7 +16,26 @@ namespace TriviaClient.ServerConnection
         private NetworkStream _serverStream;
         public Communicator(string ip, int port)
         {
-            _tcpClient = new TcpClient(ip, port);
+            _tcpClient = new TcpClient();
+
+            _tcpClient = new TcpClient();
+            // server connection test. error messsages explain.
+            try
+            {
+                var connectTask = _tcpClient.ConnectAsync(ip, port);
+                if (!connectTask.Wait(TimeSpan.FromSeconds(10)))
+                {
+                    _tcpClient.Close();
+                    System.Windows.MessageBox.Show("Could not connect to the server. it took too long.");
+                    throw new IOException("connection timed out.");
+                }
+            }
+            catch (AggregateException) // regular exception doesn't work
+            {
+                _tcpClient.Close();
+                System.Windows.MessageBox.Show("Could not connect to the server. please start the server first.");
+                throw new IOException("server not run.");
+            }
             _serverStream = _tcpClient.GetStream();
 
             _jsonRequestSerializer = new JsonRequestSerializer();
