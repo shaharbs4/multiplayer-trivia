@@ -28,7 +28,7 @@ namespace TriviaClient.ViewModels
             GetPlayersInRoomResponse getPlayersInRoomResponse = _main.Communicator.SendRequest<GetPlayersInRoomRequest, GetPlayersInRoomResponse>(CODES.GET_PLAYERS_IN_ROOM_REQUEST, getPlayersInRoomRequest);
             ConnectedPlayers = new ObservableCollection<string>();
             bool first = true;
-            foreach (string player in ConnectedPlayers)
+            foreach (string player in getPlayersInRoomResponse.players)
             {
                 if (first)
                 {

@@ -62,7 +62,14 @@ namespace TriviaClient.ViewModels
             createRoomRequest.AnswerTimeout = TimePerQuestion;
 
             CreateRoomResponse createRoomResponse = _main.Communicator.SendRequest<CreateRoomRequest, CreateRoomResponse>(CODES.CREATE_ROOM_REQUEST, createRoomRequest);
-            _main.ShowRoomLobby(createRoomResponse.roomId);
+            if (createRoomResponse.status == Constants.SUCCESS)
+            {
+                _main.ShowRoomLobby(createRoomResponse.roomId);
+            }
+            else
+            {
+                System.Windows.MessageBox.Show("unable to create room!");
+            }
         }
     }
 }
