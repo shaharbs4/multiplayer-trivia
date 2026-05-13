@@ -99,8 +99,8 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& requestInfo)
 {
     RequestResult res;
     JoinRoomRequest joinRoomRequest = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(requestInfo.buffer);
-    m_handlerFactory.getRoomManager().getRoom(joinRoomRequest.roomId).addUser(m_user);//add the user to the room
-    JoinRoomResponse response = { Status::SUCCESS };
+    bool isFull = m_handlerFactory.getRoomManager().getRoom(joinRoomRequest.roomId).addUser(m_user);//add the user to the room
+    JoinRoomResponse response = { (isFull) ? Status::SUCCESS : Status::FAIL };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response, JOIN_ROOM_RESPONSE);
     res.newHandler = this;
     return res;

@@ -51,7 +51,13 @@ namespace TriviaClient.ViewModels
 
         public void JoinRoom()
         {
-            _main.ShowRoomLobby(SelectedRoom.id);
+            if (SelectedRoom != null) // only if he actually selected
+            {
+                JoinRoomRequest joinRoomRequest = new JoinRoomRequest();
+                joinRoomRequest.RoomId = SelectedRoom.id;
+                StatusResponse joinRoomResponse = _main.Communicator.SendRequest<JoinRoomRequest, StatusResponse>(CODES.JOIN_ROOM_REQUEST, joinRoomRequest);
+                _main.ShowRoomLobby(SelectedRoom.id);
+            }
         }
     }
 }
