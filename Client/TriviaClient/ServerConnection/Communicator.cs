@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
-using System.Net.Sockets;
 
 namespace TriviaClient.ServerConnection
 {
@@ -22,12 +23,30 @@ namespace TriviaClient.ServerConnection
             _jsonResponseDeserializer = new JsonResponseDeserializer();
         }
 
-        //public Tres SendRequest<Treq,Tres>(byte code, Treq request)
-        //{
-        //    byte[] serializedRequest = _jsonRequestSerializer.SerializeRequest<Treq>(code, request);
+        ~Communicator()
+        {
+            _tcpClient.Close();
+            _serverStream.Close();
+        }
 
-        //    return default(Tres);
-        //}
+        public Tres SendRequest<Treq,Tres>(byte code, Treq request)
+        {
+            byte[] serializedRequest = _jsonRequestSerializer.SerializeRequest<Treq>(code, request);
+            _serverStream.Write(serializedRequest, 0, serializedRequest.Length);
+
+            byte[] buffer = new byte[1+4]; // contains code and size
+            byte[] lengthBytes = new byte[4];
+            int bytesRead = _serverStream.Read(buffer, 0, buffer.Length);
+
+            Array.Copy(buffer, 1, lengthBytes, 0, 4);
+            Array.Reverse(lengthBytes);// match the server order
+            int length = BitConverter.ToInt32(lengthBytes, 0);
+
+            byte[] jsonBytes = new byte[length];
+            bytesRead = _serverStream.Read(jsonBytes, 0, jsonBytes.Length);
+
+            return default(Tres);
+        }
 
 
 
