@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,6 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using TriviaClient.ServerConnection;
 using TriviaClient.Utils;
-using TriviaClient.ServerConnection;
 
 namespace TriviaClient.ViewModels
 {
@@ -57,8 +57,14 @@ namespace TriviaClient.ViewModels
         public PersonalStatisticsViewModel(MainViewModel main)
         { 
             _main = main;
+            BackCommand = new Command(() => _main.ShowMainMenu());
             EmptyRequest empty = new EmptyRequest();
             GetPersonalStatsResponse getPersonalStatsResponse = _main.Communicator.SendRequest<EmptyRequest, GetPersonalStatsResponse>(CODES.GET_PERSONAL_STATS_REQUEST, empty);
+            if (getPersonalStatsResponse.status == Constants.FAIL)
+            {
+                System.Windows.MessageBox.Show("Could not get personal stats!");
+            }
+
             // reading in the same order as the server
             _username = getPersonalStatsResponse.statistics[0];
             int totalAnswered = int.Parse(getPersonalStatsResponse.statistics[1]);
@@ -69,7 +75,9 @@ namespace TriviaClient.ViewModels
             IncorrectAnswers = totalAnswered - CorrectAnswers;
             
             Accuracy = (double)CorrectAnswers / totalAnswered;
-            BackCommand = new Command(() => _main.ShowMainMenu());
+            Accuracy= Math.Round(Accuracy, 4); // not to show an overly precise acccuracy                
+           
+
         }
     }
 }

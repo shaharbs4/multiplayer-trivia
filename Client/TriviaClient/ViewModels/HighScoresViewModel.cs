@@ -40,7 +40,10 @@ namespace TriviaClient.ViewModels
             BackCommand = new Command(() => _main.ShowMainMenu());
             EmptyRequest empty = new EmptyRequest();
             GetHighScoreResponse highScoreResponse = _main.Communicator.SendRequest<EmptyRequest, GetHighScoreResponse>(CODES.HIGH_SCORE_REQUEST, empty);
-            // fake values for testing
+            if (highScoreResponse.status == Constants.FAIL)
+            {
+                System.Windows.MessageBox.Show("Could not get personal stats!");
+            }
             FirstPlace = highScoreResponse.statistics[0];
             SecondPlace = highScoreResponse.statistics[1];
             ThirdPlace = highScoreResponse.statistics[2];
