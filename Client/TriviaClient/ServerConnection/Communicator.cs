@@ -31,21 +31,33 @@ namespace TriviaClient.ServerConnection
 
         public Tres SendRequest<Treq,Tres>(byte code, Treq request)
         {
-            byte[] serializedRequest = _jsonRequestSerializer.SerializeRequest<Treq>(code, request);
-            _serverStream.Write(serializedRequest, 0, serializedRequest.Length);
+            byte[] serializedRequest = _jsonRequestSerializer.SerializeRequest<Treq>(code, request); // Serializing the reuqest
+            _serverStream.Write(serializedRequest, 0, serializedRequest.Length); // senidng the reuqest
 
-            byte[] buffer = new byte[1+4]; // contains code and size
+            byte[] header = ReadExactly(5); // contains code and size
             byte[] lengthBytes = new byte[4];
-            int bytesRead = _serverStream.Read(buffer, 0, buffer.Length);
 
-            Array.Copy(buffer, 1, lengthBytes, 0, 4);
+            Array.Copy(header, 1, lengthBytes, 0, 4);
             Array.Reverse(lengthBytes);// match the server order
             int length = BitConverter.ToInt32(lengthBytes, 0);
 
-            byte[] jsonBytes = new byte[length];
-            bytesRead = _serverStream.Read(jsonBytes, 0, jsonBytes.Length);
+            byte[] jsonBytes = ReadExactly(length); // reading the json
 
             return _jsonResponseDeserializer.DeserializeResponse<Tres>(jsonBytes);
+        }
+
+        private byte[] ReadExactly(int count)
+        {
+            byte[] buffer = new byte[count];
+            int totalRead = 0;
+            while (totalRead < count)
+            {
+                int bytesRead = _serverStream.Read(buffer, totalRead, count - totalRead); // reading won't read for sure what i ask him to so i will read in a loop until i read all
+                if (bytesRead == 0)
+                    throw new IOException("connection closed by server!");
+                totalRead += bytesRead;
+            }
+            return buffer;
         }
 
 
