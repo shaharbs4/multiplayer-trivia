@@ -68,7 +68,7 @@ namespace TriviaClient.ViewModels
             
             IncorrectAnswers = totalAnswered - CorrectAnswers;
             
-            Accuracy = CorrectAnswers / totalAnswered;
+            Accuracy = (double)CorrectAnswers / totalAnswered;
             BackCommand = new Command(() => _main.ShowMainMenu());
         }
     }
