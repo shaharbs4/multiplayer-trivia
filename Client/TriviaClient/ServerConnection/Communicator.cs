@@ -56,7 +56,7 @@ namespace TriviaClient.ServerConnection
 
             byte[] lengthBytes = new byte[4];
             Array.Copy(header, 1, lengthBytes, 0, 4);
-            Array.Reverse(lengthBytes);// match the server order
+            //Array.Reverse(lengthBytes);// match the server order
             int length = BitConverter.ToInt32(lengthBytes, 0);
 
             byte[] jsonBytes = ReadExactly(length); // reading the json
