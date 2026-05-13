@@ -160,10 +160,16 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			send(clientSocket, result.response.data(), result.response.size(), 0);
 			{
 				std::lock_guard<std::mutex> lgCLients(m_lockClients);
-				//delete old handler
-				delete m_clients[clientSocket];
-				m_clients.erase(clientSocket);
-				m_clients.insert({ clientSocket, result.newHandler });//insert new one
+				
+				// prevents a use-after-free bug: if login failed, the handler returns itself as the next handler.
+				// dleting it and storing its address again would crash the server on the next request.
+				if (result.newHandler != m_clients[clientSocket])
+				{
+					//delete old handler if the handler changed
+					delete m_clients[clientSocket];
+					m_clients.erase(clientSocket);
+					m_clients.insert({ clientSocket, result.newHandler });//insert new one
+				}
 			}
 		}
 		catch (std::exception& e)
