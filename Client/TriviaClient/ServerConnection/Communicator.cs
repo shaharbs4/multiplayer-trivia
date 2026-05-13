@@ -46,13 +46,13 @@ namespace TriviaClient.ServerConnection
             _serverStream.Close();
         }
 
-        public Tres SendRequest<Treq,Tres>(byte code, Treq request)
+        public Tres SendRequest<Treq,Tres>(CODES code, Treq request)
         {
             byte[] serializedRequest = _jsonRequestSerializer.SerializeRequest<Treq>(code, request); // Serializing the reuqest
             _serverStream.Write(serializedRequest, 0, serializedRequest.Length); // senidng the reuqest
 
             byte[] header = ReadExactly(5); // contains code and size
-            byte responseCode = header[0];
+            CODES responseCode = (CODES)header[0];
 
             byte[] lengthBytes = new byte[4];
             Array.Copy(header, 1, lengthBytes, 0, 4);
@@ -62,7 +62,7 @@ namespace TriviaClient.ServerConnection
             byte[] jsonBytes = ReadExactly(length); // reading the json
 
             // if he returned error message and now what we excpected we throw the message
-            if (responseCode == (byte)CODES.ERROR_RESPONSE)
+            if (responseCode == CODES.ERROR_RESPONSE)
             {
                 throw new IOException(_jsonResponseDeserializer.DeserializeResponse<ErrorResponse>(jsonBytes).message);
             }
