@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using TriviaClient.Utils;
+using TriviaClient.ServerConnection;
 
 namespace TriviaClient.ViewModels
 {
@@ -37,10 +38,12 @@ namespace TriviaClient.ViewModels
         {
             _main = main;
             BackCommand = new Command(() => _main.ShowMainMenu());
+            EmptyRequest empty = new EmptyRequest();
+            GetHighScoreResponse highScoreResponse = _main.Communicator.SendRequest<EmptyRequest, GetHighScoreResponse>(CODES.HIGH_SCORE_REQUEST, empty);
             // fake values for testing
-            FirstPlace = "Amit - 1500 points";
-            SecondPlace = "Noa - 1200 points";
-            ThirdPlace = "Daniel - 900 points";
+            FirstPlace = highScoreResponse.statistics[0];
+            SecondPlace = highScoreResponse.statistics[1];
+            ThirdPlace = highScoreResponse.statistics[2];
         }
     }
 }

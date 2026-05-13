@@ -39,19 +39,18 @@ namespace TriviaClient.ViewModels
 
         private void Login()
         {
-            //LoginRequest loginRequest = new LoginRequest();
-            //loginRequest.Username = _username;
-            //loginRequest.Password = _password;
-            //StatusResponse loginResponse = _main.Communicator.SendRequest<LoginRequest, StatusResponse>(CODES.LOGIN_REQUEST, loginRequest);
-            //if (loginResponse.status == Constants.FAIL)
-            //{
-            //    System.Windows.MessageBox.Show("Could not log in");
-            //}
-            //else
-            //{
-            //    _main.ShowMainMenu();
-            //}
-            _main.ShowMainMenu();
+            LoginRequest loginRequest = new LoginRequest();
+            loginRequest.Username = _username;
+            loginRequest.Password = _password;
+            StatusResponse loginResponse = _main.Communicator.SendRequest<LoginRequest, StatusResponse>(CODES.LOGIN_REQUEST, loginRequest);
+            if (loginResponse.status == Constants.FAIL)
+            {
+                System.Windows.MessageBox.Show("Could not log in");
+            }
+            else
+            {
+                _main.ShowMainMenu();
+            }
         }
 
 

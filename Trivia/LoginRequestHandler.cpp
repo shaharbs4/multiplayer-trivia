@@ -2,6 +2,7 @@
 #include "JsonRequestPacketDeserializer.h"
 #include "RequestHandlerFactory.h"
 
+#include <iostream>
 LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& handlerfactory)
     : m_handlerfactory(handlerfactory)
 {
@@ -15,7 +16,6 @@ bool LoginRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 RequestResult LoginRequestHandler::handleRequest(const RequestInfo& requestInfo)
 {
     RequestResult res;
-
     if (requestInfo.id == LOGIN_REQUEST)
     {
         res = login(requestInfo);
