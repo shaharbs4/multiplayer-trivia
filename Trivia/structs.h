@@ -6,14 +6,6 @@
 
 class IRequestHandler;
 
-
-enum class Status
-{
-	FAIL = 0,
-	SUCCESS = 1
-};
-
-
 struct RequestInfo
 {
 	char id;
@@ -64,10 +56,9 @@ struct LoginResponse
 	unsigned int status;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status) // this automatically generates to_json and from_json functions for custom types
- 
+
 enum class LoginStatus
 {
-	FAIL=0,
 	USER_NOT_EXIST = 0,
 	WRONG_PASSWORD,
 	SUCCESS
@@ -78,7 +69,11 @@ struct SignupResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupResponse, status) // this automatically generates to_json and from_json functions for custom types
 
-
+enum class SignUpStatus
+{
+	FAIL = 0,
+	SUCCESS
+};
 
 struct ErrorResponse
 {
@@ -86,6 +81,11 @@ struct ErrorResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message) // this automatically generates to_json and from_json functions for custom types
 
+enum class RoomStatus
+{
+	ACTIVE = 0,
+	INACTIVE
+};
 
 struct RoomData
 {
