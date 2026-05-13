@@ -61,7 +61,7 @@ namespace TriviaClient.ViewModels
             createRoomRequest.QuestionsCount = NumberOfQuestions;
             createRoomRequest.AnswerTimeout = TimePerQuestion;
 
-            StatusResponse statusResponse = _main.Communicator.SendRequest<CreateRoomRequest, StatusResponse>(CODES.CREATE_ROOM_RESPONSE, createRoomRequest);
+            StatusResponse statusResponse = _main.Communicator.SendRequest<CreateRoomRequest, StatusResponse>(CODES.CREATE_ROOM_REQUEST, createRoomRequest);
 
         }
     }
