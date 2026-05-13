@@ -49,8 +49,8 @@ namespace TriviaClient.ViewModels
 
         private void Logout()
         {
-            StatusResponse statusResponse = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.LOGOUT_REQUEST, new EmptyRequest());
-            if (statusResponse.status == Constants.SUCCESS)
+            StatusResponse logoutResponse = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.LOGOUT_REQUEST, new EmptyRequest());
+            if (logoutResponse.status == Constants.SUCCESS)
             {
                 _main.ShowLogin();
             }

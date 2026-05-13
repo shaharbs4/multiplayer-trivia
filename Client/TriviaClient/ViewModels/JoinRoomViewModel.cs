@@ -31,15 +31,16 @@ namespace TriviaClient.ViewModels
             RefreshCommand = new Command(Refresh);
             JoinSelectedRoomCommand = new Command(JoinRoom);
 
-            // fake data for test
-            Rooms = new ObservableCollection<RoomData>
+            Rooms = new ObservableCollection<RoomData>();
+            GetRoomsResponse getRoomsResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomsResponse>(CODES.GET_ROOMS_REQUEST, new EmptyRequest());
+            foreach (RoomData roomData in getRoomsResponse.rooms)
             {
-                new RoomData(1, "Cyber Trivia", 5, 10, 30, true),
-                new RoomData(2, "Brain Battle", 4, 8, 25, true),
-                new RoomData(3, "Quiz Masters", 6, 12, 20, true),
-                new RoomData(4, "Funny Questions", 3, 7, 15, true),
-                new RoomData(5, "General Knowledge", 8, 15, 30, true)
-            };
+                if (roomData.status == Constants.FAIL) // only if the room in inactive he can join
+                {
+                    Rooms.Add(roomData);
+                }
+                
+            }
         }
 
         public void Refresh()
