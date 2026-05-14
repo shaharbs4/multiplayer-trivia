@@ -64,7 +64,7 @@ namespace TriviaClient.ViewModels
             CreateRoomResponse createRoomResponse = _main.Communicator.SendRequest<CreateRoomRequest, CreateRoomResponse>(CODES.CREATE_ROOM_REQUEST, createRoomRequest);
             if (createRoomResponse.status == Constants.SUCCESS)
             {
-                _main.ShowRoomLobby(createRoomResponse.roomId);
+                _main.ShowRoomLobby(createRoomResponse.roomId); // whoever creates the room automatically joins the lobby
             }
             else
             {

@@ -14,6 +14,7 @@ namespace TriviaClient.ViewModels
     {
         private MainViewModel _main;
         public ICommand BackCommand { get; }
+        public ICommand RefreshCommand { get; }
         public string admin { get; }
         public ObservableCollection<string> ConnectedPlayers { get; }
 
@@ -22,7 +23,7 @@ namespace TriviaClient.ViewModels
         {
             _main = main;
             BackCommand = new Command(() => _main.ShowJoinRoom());
-
+            RefreshCommand = new Command(() => _main.ShowRoomLobby(selectedRoomID)); // refresh opens it up anew which will get updated data on the playes in the room from the server
             GetPlayersInRoomRequest getPlayersInRoomRequest = new GetPlayersInRoomRequest();
             getPlayersInRoomRequest.RoomId = selectedRoomID;
             GetPlayersInRoomResponse getPlayersInRoomResponse = _main.Communicator.SendRequest<GetPlayersInRoomRequest, GetPlayersInRoomResponse>(CODES.GET_PLAYERS_IN_ROOM_REQUEST, getPlayersInRoomRequest);
@@ -32,7 +33,7 @@ namespace TriviaClient.ViewModels
             {
                 if (first)
                 {
-                    admin = player;
+                    admin = player; // admin is first in the players list
                     first = false;
                 }
                 else
