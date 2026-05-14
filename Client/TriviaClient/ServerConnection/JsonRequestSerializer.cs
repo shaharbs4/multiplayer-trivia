@@ -9,7 +9,7 @@ namespace TriviaClient.ServerConnection
 {
     internal class JsonRequestSerializer
     {
-        public byte[] SerializeRequest<T>(byte code, T request)
+        public byte[] SerializeRequest<T>(CODES code, T request)
         {
             string json = JsonConvert.SerializeObject(request);
             byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
@@ -17,7 +17,7 @@ namespace TriviaClient.ServerConnection
             int length = jsonBytes.Length;
 
             byte[] buffer = new byte[1 + 4 + length];
-            buffer[0] = code;
+            buffer[0] = (byte)(code);
 
             byte[] lengthBytes = BitConverter.GetBytes(length);
             Array.Reverse(lengthBytes);// Ensure server order

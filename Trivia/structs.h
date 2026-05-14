@@ -6,6 +6,12 @@
 
 class IRequestHandler;
 
+enum class Status
+{
+	FAIL = 0,
+	SUCCESS
+};
+
 struct RequestInfo
 {
 	char id;
@@ -53,27 +59,17 @@ struct CreateRoomRequest
 
 struct LoginResponse
 {
-	unsigned int status;
+	Status status;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginResponse, status) // this automatically generates to_json and from_json functions for custom types
- 
-enum class LoginStatus
-{
-	USER_NOT_EXIST = 0,
-	WRONG_PASSWORD,
-	SUCCESS
-};
+
+
 struct SignupResponse
 {
-	unsigned int status;
+	Status status;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupResponse, status) // this automatically generates to_json and from_json functions for custom types
 
-enum class SignUpStatus
-{
-	FAIL=0,
-	SUCCESS
-};
 
 struct ErrorResponse
 {
@@ -81,11 +77,6 @@ struct ErrorResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ErrorResponse, message) // this automatically generates to_json and from_json functions for custom types
 
-enum class RoomStatus
-{
-	ACTIVE = 0,
-	INACTIVE
-};
 
 struct RoomData
 {
@@ -94,34 +85,34 @@ struct RoomData
 	unsigned int maxPlayers;
 	unsigned int numOfQuestionsInGame;
 	unsigned int timePerQuestion;
-	RoomStatus status;
+	Status status;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(RoomData, id, name, maxPlayers, numOfQuestionsInGame, timePerQuestion, status)// this automatically generates to_json and from_json functions for custom types
 
 struct LogoutResponse
 {
-	unsigned int status;
+	Status status;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LogoutResponse, status)// this automatically generates to_json and from_json functions for custom types
 
-
 struct JoinRoomResponse
 {
-	unsigned int status;
+	Status status;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(JoinRoomResponse, status)// this automatically generates to_json and from_json functions for custom types
 
 
 struct CreateRoomResponse
 {
-	unsigned int status;
+	Status status;
+	unsigned int roomId;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomResponse, status)// this automatically generates to_json and from_json functions for custom types
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomResponse, status, roomId)// this automatically generates to_json and from_json functions for custom types
 
 
 struct GetRoomsResponse
 {
-	unsigned int status;
+	Status status;
 	std::vector<RoomData> rooms;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetRoomsResponse, status, rooms)// this automatically generates to_json and from_json functions for custom types
@@ -129,14 +120,15 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetRoomsResponse, status, rooms)// this autom
 
 struct GetPlayersInRoomResponse
 {
+	Status status;
 	std::vector<std::string> players;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPlayersInRoomResponse, players)// this automatically generates to_json and from_json functions for custom types
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPlayersInRoomResponse, status, players)// this automatically generates to_json and from_json functions for custom types
 
 
 struct GetHighScoreResponse
 {
-	unsigned int status;
+	Status status;
 	std::vector<std::string> statistics;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetHighScoreResponse, status, statistics)// this automatically generates to_json and from_json functions for custom types
@@ -144,7 +136,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetHighScoreResponse, status, statistics)// t
 
 struct GetPersonalStatsResponse
 {
-	unsigned int status;
+	Status status;
 	std::vector<std::string> statistics;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPersonalStatsResponse, status, statistics)// this automatically generates to_json and from_json functions for custom types
@@ -183,5 +175,6 @@ enum CODES
 	GET_ROOMS_REQUEST,
 	GET_PLAYERS_IN_ROOM_REQUEST,
 	GET_PERSONAL_STATS_REQUEST,
-	JOIN_ROOM_REQUEST
+	JOIN_ROOM_REQUEST,
+	CREATE_ROOM_REQUEST
 };

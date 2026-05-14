@@ -9,13 +9,13 @@
     <Grid Background="#1E1E2E">
 
         <Border Width="700"
-        Height="500"
-        Background="#2A2A40"
-        CornerRadius="20"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center">
+                Height="560"
+                Background="#2A2A40"
+                CornerRadius="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
 
-            <StackPanel Margin="100, 20, 100, 20">
+            <StackPanel Margin="100,20,100,20">
 
                 <Button Content="Back"
                         Height="55"
@@ -25,39 +25,48 @@
                         Foreground="White"
                         BorderThickness="0"
                         Margin="400,10,10,0"
-                        Command="{Binding BackCommand}"/>   
-                
+                        Command="{Binding BackCommand}"/>
+
                 <TextBlock Text="Create Room"
-                       FontSize="28"
-                       FontWeight="Bold"
-                       Foreground="White"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,30"/>
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,25"/>
 
                 <TextBlock Text="Room Name:"
                            Foreground="White"
                            FontSize="14"/>
 
                 <TextBox Height="35"
-                         Margin="0,5,0,20"
+                         Margin="0,5,0,16"
                          FontSize="16"
                          Text="{Binding RoomName}"/>
 
                 <TextBlock Text="Max players:"
                            Foreground="White"
-                           FontSize="14"/>  
+                           FontSize="14"/>
 
                 <TextBox Height="35"
-                         Margin="0,5,0,20"
+                         Margin="0,5,0,16"
                          FontSize="16"
                          Text="{Binding MaxPlayers}"/>
+
+                <TextBlock Text="Number of questions:"
+                           Foreground="White"
+                           FontSize="14"/>
+
+                <TextBox Height="35"
+                         Margin="0,5,0,16"
+                         FontSize="16"
+                         Text="{Binding NumberOfQuestions}"/>
 
                 <TextBlock Text="Time per question:"
                            Foreground="White"
                            FontSize="14"/>
 
                 <TextBox Height="35"
-                         Margin="0,5,0,30"
+                         Margin="0,5,0,28"
                          FontSize="16"
                          Text="{Binding TimePerQuestion}"/>
 
@@ -76,5 +85,5 @@
         </Border>
 
     </Grid>
-    
+
 </UserControl>

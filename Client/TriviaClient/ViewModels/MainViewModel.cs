@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TriviaClient.ServerConnection;
+
 namespace TriviaClient.ViewModels
 {
     public class MainViewModel : ViewModelBase
@@ -48,9 +49,9 @@ namespace TriviaClient.ViewModels
             CurrentView = new JoinRoomViewModel(this);
         }
 
-        public void ShowRoomLobby()
+        public void ShowRoomLobby(uint selectedRoomID)
         {
-            CurrentView = new RoomLobbyViewModel(this);
+            CurrentView = new RoomLobbyViewModel(this, selectedRoomID);
         }
 
         public void ShowPersonalStatistics()

@@ -26,7 +26,7 @@ public:
 	int getNumOfCorrectAnswers(const std::string& username) override;
 	int getNumOfTotalAnswers(const std::string& username) override;
 	int getNumOfPlayerGames(const std::string& username) override;
-	std::vector<std::pair<std::string, int>> getHighScores() override;
+	std::vector<std::pair<std::string, double>> getHighScores() override;
 
 private:
 	sqlite3* m_db;

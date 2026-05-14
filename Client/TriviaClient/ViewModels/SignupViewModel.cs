@@ -5,18 +5,20 @@ using System.Text;
 using System.Threading.Tasks;
 using TriviaClient.Utils;
 using System.Windows.Input;
+using TriviaClient.ServerConnection;
 
 namespace TriviaClient.ViewModels
 {
     internal class SignupViewModel: ViewModelBase
     {
         private MainViewModel _main;
-
+        public ICommand SignupCommand { get; }
+        public ICommand BackCommand { get; }
         public SignupViewModel(MainViewModel main)
         {
             _main = main;
             BackCommand = new Command(() => _main.ShowLogin());
-            SignupCommand = new Command(() => _main.ShowMainMenu());
+            SignupCommand = new Command(SignUp);
         }
 
         private string _username = "";
@@ -50,7 +52,23 @@ namespace TriviaClient.ViewModels
             }
         }
 
-        public ICommand SignupCommand { get; }
-        public ICommand BackCommand { get; }
+
+
+        private void SignUp()
+        {
+            SignupRequest signupRequest = new SignupRequest();
+            signupRequest.Username = _username;
+            signupRequest.Password = _password;
+            signupRequest.Email = _email;
+            StatusResponse signUpResponse = _main.Communicator.SendRequest<SignupRequest, StatusResponse>(CODES.SIGNUP_REQUEST, signupRequest);
+            if (signUpResponse.status == Constants.FAIL)
+            {
+                System.Windows.MessageBox.Show("Could not signup");
+            }
+            else
+            {
+                _main.ShowMainMenu();
+            }
+        }
     }
 }

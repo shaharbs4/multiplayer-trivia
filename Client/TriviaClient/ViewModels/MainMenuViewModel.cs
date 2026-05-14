@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using TriviaClient.ServerConnection;
 using TriviaClient.Utils;
 
 namespace TriviaClient.ViewModels
@@ -19,7 +20,7 @@ namespace TriviaClient.ViewModels
             CreateRoomCommand = new Command(() => _main.ShowCreateRoom());
             MyStatusCommand = new Command(() => _main.ShowPersonalStatistics());
             BestScoresCommand = new Command(() => _main.ShowHighScores());
-            LogoutCommand = new Command(() => _main.ShowLogin());
+            LogoutCommand = new Command(Logout);
         }
 
         public ICommand JoinRoomCommand { get; }
@@ -44,6 +45,19 @@ namespace TriviaClient.ViewModels
         private void BestScores()
         {
             System.Windows.MessageBox.Show("best scores screen");
+        }
+
+        private void Logout()
+        {
+            StatusResponse logoutResponse = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.LOGOUT_REQUEST, new EmptyRequest());
+            if (logoutResponse.status == Constants.SUCCESS)
+            {
+                _main.ShowLogin();
+            }
+            else
+            {
+                System.Windows.MessageBox.Show("Could not logout!");
+            }
         }
 
     }

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using TriviaClient.ServerConnection;
 using TriviaClient.Utils;
 
 namespace TriviaClient.ViewModels
@@ -13,30 +14,33 @@ namespace TriviaClient.ViewModels
     {
         private MainViewModel _main;
         public ICommand BackCommand { get; }
+        public ICommand RefreshCommand { get; }
         public string admin { get; }
         public ObservableCollection<string> ConnectedPlayers { get; }
 
         
-        public RoomLobbyViewModel(MainViewModel main) 
+        public RoomLobbyViewModel(MainViewModel main, uint selectedRoomID) 
         {
             _main = main;
             BackCommand = new Command(() => _main.ShowJoinRoom());
-
-            // fake data for tests
-            admin = "amiti";
-            ConnectedPlayers = new ObservableCollection<string>
+            RefreshCommand = new Command(() => _main.ShowRoomLobby(selectedRoomID)); // refresh opens it up anew which will get updated data on the playes in the room from the server
+            GetPlayersInRoomRequest getPlayersInRoomRequest = new GetPlayersInRoomRequest();
+            getPlayersInRoomRequest.RoomId = selectedRoomID;
+            GetPlayersInRoomResponse getPlayersInRoomResponse = _main.Communicator.SendRequest<GetPlayersInRoomRequest, GetPlayersInRoomResponse>(CODES.GET_PLAYERS_IN_ROOM_REQUEST, getPlayersInRoomRequest);
+            ConnectedPlayers = new ObservableCollection<string>();
+            bool first = true;
+            foreach (string player in getPlayersInRoomResponse.players)
             {
-                "Amit",
-                "Daniel",
-                "Maya",
-                "Noam",
-                "A",
-                "b",
-                "cd",
-                "Amit",
-                "Daniel",
-                "Maya",
-            };
+                if (first)
+                {
+                    admin = player; // admin is first in the players list
+                    first = false;
+                }
+                else
+                {
+                    ConnectedPlayers.Add(player);
+                }
+            }
 
         }
     }

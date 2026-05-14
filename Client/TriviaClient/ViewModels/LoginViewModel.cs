@@ -6,17 +6,19 @@ using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Input;
 using TriviaClient.Utils;
+using TriviaClient.ServerConnection;
 
 namespace TriviaClient.ViewModels
 {
     public class LoginViewModel : ViewModelBase
     {
         private MainViewModel _main;
-
+        public ICommand LoginCommand { get; }
+        public ICommand GoToSignupCommand { get; }
         public LoginViewModel(MainViewModel main)
         {
             _main = main;
-            LoginCommand = new Command(() => _main.ShowMainMenu());
+            LoginCommand = new Command(Login);
             GoToSignupCommand = new Command(() => _main.ShowSignup());
         }
 
@@ -35,7 +37,22 @@ namespace TriviaClient.ViewModels
             set => UpdateProperty(ref _password, value);
         }
 
-        public ICommand LoginCommand { get; }
-        public ICommand GoToSignupCommand { get; }
+        private void Login()
+        {
+            LoginRequest loginRequest = new LoginRequest();
+            loginRequest.Username = _username;
+            loginRequest.Password = _password;
+            StatusResponse loginResponse = _main.Communicator.SendRequest<LoginRequest, StatusResponse>(CODES.LOGIN_REQUEST, loginRequest);
+            if (loginResponse.status == Constants.FAIL)
+            {
+                System.Windows.MessageBox.Show("Could not log in");
+            }
+            else
+            {
+                _main.ShowMainMenu();
+            }
+        }
+
+
     }
 }

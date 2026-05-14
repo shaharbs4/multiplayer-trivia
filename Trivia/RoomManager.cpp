@@ -17,7 +17,7 @@ void RoomManager::deleteRoom(unsigned int ID)
 	m_rooms.erase(ID);
 }
 
-RoomStatus RoomManager::getRoomStatus(unsigned int ID)
+Status RoomManager::getRoomStatus(unsigned int ID)
 {
 	std::lock_guard<std::mutex> lock(m_lockRooms);
 	auto it = m_rooms.find(ID);

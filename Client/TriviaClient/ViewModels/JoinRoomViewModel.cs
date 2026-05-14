@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using TriviaClient.Utils;
-
+using TriviaClient.ServerConnection;
 
 namespace TriviaClient.ViewModels
 {
@@ -17,13 +17,13 @@ namespace TriviaClient.ViewModels
         public ICommand RefreshCommand { get; }
         public ICommand JoinSelectedRoomCommand { get; }
 
-        private RoomDisplay? _selectedRoom;
-        public RoomDisplay? SelectedRoom
+        private RoomData? _selectedRoom;
+        public RoomData? SelectedRoom
         {
             get => _selectedRoom;
             set => UpdateProperty(ref _selectedRoom, value);
         }
-        public ObservableCollection<RoomDisplay> Rooms { get; }
+        public ObservableCollection<RoomData> Rooms { get; }
         public JoinRoomViewModel(MainViewModel main)
         {
             _main = main;
@@ -31,25 +31,41 @@ namespace TriviaClient.ViewModels
             RefreshCommand = new Command(Refresh);
             JoinSelectedRoomCommand = new Command(JoinRoom);
 
-            // fake data for test
-            Rooms = new ObservableCollection<RoomDisplay>
+            Rooms = new ObservableCollection<RoomData>();
+            GetRoomsResponse getRoomsResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomsResponse>(CODES.GET_ROOMS_REQUEST, new EmptyRequest());
+            foreach (RoomData roomData in getRoomsResponse.rooms)
             {
-                new RoomDisplay(1, "Cyber Trivia", 5, 10, 30, true),
-                new RoomDisplay(2, "Brain Battle", 4, 8, 25, true),
-                new RoomDisplay(3, "Quiz Masters", 6, 12, 20, true),
-                new RoomDisplay(4, "Funny Questions", 3, 7, 15, true),
-                new RoomDisplay(5, "General Knowledge", 8, 15, 30, true)
-            };
+                if (roomData.status == Constants.FAIL) // only if the room in inactive he can join
+                {
+                    Rooms.Add(roomData);
+                }
+                
+            }
         }
 
         public void Refresh()
         {
-            System.Windows.MessageBox.Show("refresh not implemented yet!");// will be replaced with refresh implementation
+            _main.ShowJoinRoom();
+            //System.Windows.MessageBox.Show("refresh not implemented yet!");// will be replaced with refresh implementation
         }
 
         public void JoinRoom()
         {
-            _main.ShowRoomLobby();
+            if (SelectedRoom != null) // only if he actually selected
+            {
+                // first he has to join the room
+                JoinRoomRequest joinRoomRequest = new JoinRoomRequest();
+                joinRoomRequest.RoomId = SelectedRoom.id;
+                StatusResponse joinRoomResponse = _main.Communicator.SendRequest<JoinRoomRequest, StatusResponse>(CODES.JOIN_ROOM_REQUEST, joinRoomRequest);
+                if (joinRoomResponse.status == Constants.FAIL)
+                {
+                    System.Windows.MessageBox.Show("Unable to join room! it is full!");
+                }
+                else
+                {
+                    _main.ShowRoomLobby(SelectedRoom.id);
+                }
+            }
         }
     }
 }

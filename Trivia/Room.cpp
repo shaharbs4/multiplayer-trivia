@@ -5,10 +5,15 @@ Room::Room(const RoomData& metadata):
 {
 }
 
-void Room::addUser(const LoggedUser& user)
+bool Room::addUser(const LoggedUser& user)
 {
 	std::lock_guard<std::mutex> lock(m_lockUsers);
-	m_users.push_back(user);
+	if (m_users.size() < m_metadata.maxPlayers) // cheking if the room is full
+	{
+		m_users.push_back(user);
+		return true;
+	}
+	return false; // room is full
 }
 
 void Room::removeUser(const LoggedUser& user)

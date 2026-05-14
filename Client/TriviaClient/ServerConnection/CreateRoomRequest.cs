@@ -10,7 +10,7 @@ namespace TriviaClient.ServerConnection
     {
         public string RoomName { get; set; } = "";
         public uint MaxUsers { get; set; } = 0;
-        public uint QuestionsCount { get; set; } = 0;
+        public uint QuestionCount { get; set; } = 0;
         public uint AnswerTimeout { get; set; } = 0;
     }
 }
