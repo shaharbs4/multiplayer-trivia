@@ -13,21 +13,21 @@ namespace TriviaClient.ViewModels
     {
         private MainViewModel _main;
         public ICommand BackCommand { get; }
-        private string _firstPlace;
+        private string _firstPlace = "";
         public string FirstPlace
         {
             get => _firstPlace;
             set => UpdateProperty(ref _firstPlace, value);
         }
 
-        private string _secondPlace;
+        private string _secondPlace = "";
         public string SecondPlace
         {
             get => _secondPlace;
             set => UpdateProperty(ref _secondPlace, value);
         }
 
-        private string _thirdPlace;
+        private string _thirdPlace = "";
         public string ThirdPlace
         {
             get => _thirdPlace;
