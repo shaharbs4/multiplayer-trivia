@@ -167,6 +167,12 @@ bool SqliteDatabase::addNewUser(const std::string& userName, const std::string& 
 
     sqlSet(sqlStatement.c_str());
 
+    sqlStatement =
+        "INSERT INTO STATISTICS (USERNAME, TOTAL_ANSWERED, CORRECTLY_ANSWERED, AVG_ANSWER_TIME, GAMES_COUNT) VALUES ('" +
+        userName + "', 0, 0, 0.0, 0);";
+
+	sqlSet(sqlStatement.c_str());//initialize the statistics for the new user
+
     return true;
 }
 
@@ -243,20 +249,21 @@ int SqliteDatabase::getNumOfPlayerGames(const std::string& username)
     return std::stoi(answer[0][0]); // converting to int
 }
 
-std::vector<std::pair<std::string, int>> SqliteDatabase::getHighScores()
+std::vector<std::pair<std::string, double>> SqliteDatabase::getHighScores()
 {
-    std::vector<std::pair<std::string, int>> result;
-    
-    //calculate best 5 scores
+    std::vector<std::pair<std::string, double>> result;
+
+    //calculate best 3 scores
     std::string sqlStatement =
         "SELECT USERNAME, "
+        "COALESCE("
         "("
         "(CAST(CORRECTLY_ANSWERED AS REAL) / NULLIF(TOTAL_ANSWERED, 0)) * 800 + "
         "(1.5 / NULLIF(AVG_ANSWER_TIME, 0)) * 200"
-        ") AS SCORE "
+        "), 0) AS SCORE "
         "FROM STATISTICS "
         "ORDER BY SCORE DESC "
-        "LIMIT 5;";
+        "LIMIT 3;";
 
 
     Table table = sqlGet(sqlStatement.c_str());
@@ -266,7 +273,7 @@ std::vector<std::pair<std::string, int>> SqliteDatabase::getHighScores()
 		if (row.size() >= 2)// Ensure there are at least two columns (username and score)
         {
             std::string username = row[0];
-            int score = std::stoi(row[1]);
+			double score = std::stod(row[1]);// Convert score to double
 
             result.push_back(std::make_pair(username, score));
         }
