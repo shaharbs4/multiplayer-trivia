@@ -29,7 +29,11 @@ namespace TriviaClient.ServerConnection
         GET_PLAYERS_IN_ROOM_REQUEST,
         GET_PERSONAL_STATS_REQUEST,
         JOIN_ROOM_REQUEST,
-        CREATE_ROOM_REQUEST
+        CREATE_ROOM_REQUEST,
+        CLOSE_ROOM_REQUEST,
+        START_GAME_REQUEST,
+        GET_ROOM_STATE_REQUEST,
+        LEAVE_ROOM_REQUEST
     }
 
     internal class Constants
