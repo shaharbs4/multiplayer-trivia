@@ -19,7 +19,11 @@ namespace TriviaClient.ServerConnection
         CREATE_ROOM_RESPONSE,
         HIGH_SCORE_RESPONSE,
         GET_PERSONAL_STATS_RESPONSE,
-        
+        CLOSE_ROOM_RESPONSE,
+        START_GAME_RESPONSE,
+        GET_ROOM_STATE_RESPONSE,
+        LEAVE_ROOM_RESPONSE,
+
         //requests
         SIGNUP_REQUEST = 100,
         LOGIN_REQUEST,
