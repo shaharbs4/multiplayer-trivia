@@ -31,10 +31,12 @@ namespace TriviaClient.ServerConnection
         JOIN_ROOM_REQUEST,
         CREATE_ROOM_REQUEST
     }
+
     internal class Constants
     {
         public static readonly uint FAIL = 0;
-        public static readonly uint SUCCESS = 1;        
+        public static readonly uint SUCCESS = 1;
+        public static readonly int PORT = 6767;
     }
 
 }

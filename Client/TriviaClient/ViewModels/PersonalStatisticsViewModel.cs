@@ -20,6 +20,7 @@ namespace TriviaClient.ViewModels
             get => _username;
             set => UpdateProperty(ref _username, value);
         }
+
         private int _gamesPlayed;
         public int GamesPlayed
         {
@@ -54,29 +55,29 @@ namespace TriviaClient.ViewModels
             get => _accuracy;
             set => UpdateProperty(ref _accuracy, value);
         }
+
         public PersonalStatisticsViewModel(MainViewModel main)
         { 
             _main = main;
             BackCommand = new Command(() => _main.ShowMainMenu());
             EmptyRequest empty = new EmptyRequest();
             GetPersonalStatsResponse getPersonalStatsResponse = _main.Communicator.SendRequest<EmptyRequest, GetPersonalStatsResponse>(CODES.GET_PERSONAL_STATS_REQUEST, empty);
-            if (getPersonalStatsResponse.status == Constants.FAIL)
+            if (getPersonalStatsResponse.Status == Constants.FAIL)
             {
                 System.Windows.MessageBox.Show("Could not get personal stats!");
             }
 
             // reading in the same order as the server
-            _username = getPersonalStatsResponse.statistics[0];
-            int totalAnswered = int.Parse(getPersonalStatsResponse.statistics[1]);
-            CorrectAnswers = int.Parse(getPersonalStatsResponse.statistics[2]);
-            AverageAnswerTime = double.Parse(getPersonalStatsResponse.statistics[3]);
-            GamesPlayed = int.Parse(getPersonalStatsResponse.statistics[4]);
+            _username = getPersonalStatsResponse.Statistics[0];
+            int totalAnswered = int.Parse(getPersonalStatsResponse.Statistics[1]);
+            CorrectAnswers = int.Parse(getPersonalStatsResponse.Statistics[2]);
+            AverageAnswerTime = double.Parse(getPersonalStatsResponse.Statistics[3]);
+            GamesPlayed = int.Parse(getPersonalStatsResponse.Statistics[4]);
             
             IncorrectAnswers = totalAnswered - CorrectAnswers;
             
             Accuracy = (double)CorrectAnswers / totalAnswered;
-            Accuracy= Math.Round(Accuracy, 4); // not to show an overly precise acccuracy                
-           
+            Accuracy = Math.Round(Accuracy, 4); // not to show an overly precise accuracy
 
         }
     }

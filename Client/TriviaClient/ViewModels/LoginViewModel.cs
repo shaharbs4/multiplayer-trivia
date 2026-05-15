@@ -43,7 +43,7 @@ namespace TriviaClient.ViewModels
             loginRequest.Username = _username;
             loginRequest.Password = _password;
             StatusResponse loginResponse = _main.Communicator.SendRequest<LoginRequest, StatusResponse>(CODES.LOGIN_REQUEST, loginRequest);
-            if (loginResponse.status == Constants.FAIL)
+            if (loginResponse.Status == Constants.FAIL)
             {
                 System.Windows.MessageBox.Show("Could not log in");
             }

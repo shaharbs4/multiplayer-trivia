@@ -10,8 +10,6 @@ namespace TriviaClient.ServerConnection
 {
     internal class Communicator
     {
-        private JsonRequestSerializer _jsonRequestSerializer;
-        private JsonResponseDeserializer _jsonResponseDeserializer;
         private TcpClient _tcpClient;
         private NetworkStream _serverStream;
         public Communicator(string ip, int port)
@@ -35,9 +33,6 @@ namespace TriviaClient.ServerConnection
                 throw new IOException("server not run.");
             }
             _serverStream = _tcpClient.GetStream();
-
-            _jsonRequestSerializer = new JsonRequestSerializer();
-            _jsonResponseDeserializer = new JsonResponseDeserializer();
         }
 
         ~Communicator()
@@ -60,7 +55,7 @@ namespace TriviaClient.ServerConnection
         /// <exception cref="IOException">Thrown if the server responds with an error message. and a message box is shown.</exception>
         public Tres SendRequest<Treq,Tres>(CODES code, Treq request)
         {
-            byte[] serializedRequest = _jsonRequestSerializer.SerializeRequest<Treq>(code, request); // Serializing the reuqest
+            byte[] serializedRequest = JsonRequestSerializer.SerializeRequest<Treq>(code, request); // Serializing the reuqest
             _serverStream.Write(serializedRequest, 0, serializedRequest.Length); // senidng the reuqest
 
             byte[] header = ReadExactly(5); // contains code and size
@@ -76,11 +71,11 @@ namespace TriviaClient.ServerConnection
             // if he returned error message and now what we excpected we throw the message
             if (responseCode == CODES.ERROR_RESPONSE)
             {
-                string text = _jsonResponseDeserializer.DeserializeResponse<ErrorResponse>(jsonBytes).message;
+                string text = JsonResponseDeserializer.DeserializeResponse<ErrorResponse>(jsonBytes).Message;
                 System.Windows.MessageBox.Show(text);
                 throw new IOException(text);
             }
-            return _jsonResponseDeserializer.DeserializeResponse<Tres>(jsonBytes);
+            return JsonResponseDeserializer.DeserializeResponse<Tres>(jsonBytes);
         }
 
         private byte[] ReadExactly(int count)

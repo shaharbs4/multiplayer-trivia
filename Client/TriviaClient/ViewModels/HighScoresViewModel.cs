@@ -39,14 +39,14 @@ namespace TriviaClient.ViewModels
             _main = main;
             BackCommand = new Command(() => _main.ShowMainMenu());
             GetHighScoreResponse highScoreResponse = _main.Communicator.SendRequest<EmptyRequest, GetHighScoreResponse>(CODES.HIGH_SCORE_REQUEST, new EmptyRequest());
-            if (highScoreResponse.status == Constants.FAIL)
+            if (highScoreResponse.Status == Constants.FAIL)
             {
                 System.Windows.MessageBox.Show("Could not get personal stats!");
                 return;
             }
-            FirstPlace = highScoreResponse.statistics.Count > 0 ? highScoreResponse.statistics[0] : "No score";
-            SecondPlace = highScoreResponse.statistics.Count > 1 ? highScoreResponse.statistics[1] : "No score";
-            ThirdPlace = highScoreResponse.statistics.Count > 2 ? highScoreResponse.statistics[2] : "No score";
+            FirstPlace = highScoreResponse.Statistics.Count > 0 ? highScoreResponse.Statistics[0] : "No score";
+            SecondPlace = highScoreResponse.Statistics.Count > 1 ? highScoreResponse.Statistics[1] : "No score";
+            ThirdPlace = highScoreResponse.Statistics.Count > 2 ? highScoreResponse.Statistics[2] : "No score";
         }
     }
 }

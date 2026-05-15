@@ -23,6 +23,7 @@ namespace TriviaClient.ViewModels
             get => _selectedRoom;
             set => UpdateProperty(ref _selectedRoom, value);
         }
+
         public ObservableCollection<RoomData> Rooms { get; }
         public JoinRoomViewModel(MainViewModel main)
         {
@@ -33,9 +34,9 @@ namespace TriviaClient.ViewModels
 
             Rooms = new ObservableCollection<RoomData>();
             GetRoomsResponse getRoomsResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomsResponse>(CODES.GET_ROOMS_REQUEST, new EmptyRequest());
-            foreach (RoomData roomData in getRoomsResponse.rooms)
+            foreach (RoomData roomData in getRoomsResponse.Rooms)
             {
-                if (roomData.status == Constants.FAIL) // only if the room in inactive he can join
+                if (roomData.Status == Constants.FAIL) // only if the room in inactive he can join
                 {
                     Rooms.Add(roomData);
                 }
@@ -55,15 +56,15 @@ namespace TriviaClient.ViewModels
             {
                 // first he has to join the room
                 JoinRoomRequest joinRoomRequest = new JoinRoomRequest();
-                joinRoomRequest.RoomId = SelectedRoom.id;
+                joinRoomRequest.RoomId = SelectedRoom.Id;
                 StatusResponse joinRoomResponse = _main.Communicator.SendRequest<JoinRoomRequest, StatusResponse>(CODES.JOIN_ROOM_REQUEST, joinRoomRequest);
-                if (joinRoomResponse.status == Constants.FAIL)
+                if (joinRoomResponse.Status == Constants.FAIL)
                 {
                     System.Windows.MessageBox.Show("Unable to join room! it is full!");
                 }
                 else
                 {
-                    _main.ShowRoomLobby(SelectedRoom.id);
+                    _main.ShowRoomLobby(SelectedRoom.Id);
                 }
             }
         }

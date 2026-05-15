@@ -21,7 +21,7 @@ namespace TriviaClient.ViewModels
         public MainViewModel()
         {
             CurrentView = new LoginViewModel(this);
-            Communicator = new Communicator("127.0.0.1", 6767);
+            Communicator = new Communicator("127.0.0.1", Constants.PORT);
         }
 
         public void ShowSignup()

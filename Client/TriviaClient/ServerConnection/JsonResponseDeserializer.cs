@@ -9,7 +9,7 @@ namespace TriviaClient.ServerConnection
 {
     internal class JsonResponseDeserializer
     {
-        public T DeserializeResponse<T>(byte[] jsonBytes)
+        public static T DeserializeResponse<T>(byte[] jsonBytes)
         {
             // Convert the JSON bytes to a string and deserialize it into an object of type T
             string jsonString = Encoding.UTF8.GetString(jsonBytes);
