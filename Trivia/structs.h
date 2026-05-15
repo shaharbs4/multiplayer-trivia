@@ -31,6 +31,7 @@ struct LoginRequest
 	std::string username;
 	std::string password;
 };
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LoginRequest, username, password) // this automatically generates to_json and from_json functions for custom types
 
 struct SignupRequest
 {
@@ -38,16 +39,19 @@ struct SignupRequest
 	std::string password;
 	std::string email;
 };
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SignupRequest, username, password, email) // this automatically generates to_json and from_json functions for custom types
 
 struct GetPlayersInRoomRequest
 {
 	unsigned int roomId;
 };
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetPlayersInRoomRequest, roomId) // this automatically generates to_json and from_json functions for custom types
 
 struct JoinRoomRequest
 {
 	unsigned int roomId;
 };
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(JoinRoomRequest, roomId) // this automatically generates to_json and from_json functions for custom types
 
 struct CreateRoomRequest
 {
@@ -56,6 +60,7 @@ struct CreateRoomRequest
 	unsigned int questionCount;
 	unsigned int answerTimeout;
 };
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomRequest, roomName, maxUsers, questionCount, answerTimeout) // this automatically generates to_json and from_json functions for custom types
 
 struct LoginResponse
 {
