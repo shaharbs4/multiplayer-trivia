@@ -9,7 +9,7 @@ namespace TriviaClient.ServerConnection
 {
     internal class JsonRequestSerializer
     {
-        public byte[] SerializeRequest<T>(CODES code, T request)
+        public static byte[] SerializeRequest<T>(CODES code, T request)
         {
             string json = JsonConvert.SerializeObject(request);
             byte[] jsonBytes = Encoding.UTF8.GetBytes(json);

@@ -9,7 +9,7 @@ using TriviaClient.ServerConnection;
 
 namespace TriviaClient.ViewModels
 {
-    internal class CreateRoomViewModel: ViewModelBase
+    internal class CreateRoomViewModel : ViewModelBase
     {
         MainViewModel _main;
         public ICommand BackCommand { get; }
@@ -62,9 +62,9 @@ namespace TriviaClient.ViewModels
             createRoomRequest.AnswerTimeout = TimePerQuestion;
 
             CreateRoomResponse createRoomResponse = _main.Communicator.SendRequest<CreateRoomRequest, CreateRoomResponse>(CODES.CREATE_ROOM_REQUEST, createRoomRequest);
-            if (createRoomResponse.status == Constants.SUCCESS)
+            if (createRoomResponse.Status == Constants.SUCCESS)
             {
-                _main.ShowRoomLobby(createRoomResponse.roomId); // whoever creates the room automatically joins the lobby
+                _main.ShowRoomLobby(createRoomResponse.RoomId); // whoever creates the room automatically joins the lobby
             }
             else
             {

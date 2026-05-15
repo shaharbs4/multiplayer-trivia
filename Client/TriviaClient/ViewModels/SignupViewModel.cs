@@ -14,6 +14,7 @@ namespace TriviaClient.ViewModels
         private MainViewModel _main;
         public ICommand SignupCommand { get; }
         public ICommand BackCommand { get; }
+
         public SignupViewModel(MainViewModel main)
         {
             _main = main;
@@ -61,7 +62,7 @@ namespace TriviaClient.ViewModels
             signupRequest.Password = _password;
             signupRequest.Email = _email;
             StatusResponse signUpResponse = _main.Communicator.SendRequest<SignupRequest, StatusResponse>(CODES.SIGNUP_REQUEST, signupRequest);
-            if (signUpResponse.status == Constants.FAIL)
+            if (signUpResponse.Status == Constants.FAIL)
             {
                 System.Windows.MessageBox.Show("Could not signup");
             }

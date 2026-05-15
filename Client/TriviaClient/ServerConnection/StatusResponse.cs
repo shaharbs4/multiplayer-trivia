@@ -9,6 +9,6 @@ namespace TriviaClient.ServerConnection
 {
     internal class StatusResponse
     {
-        public uint status { get; set; }
+        public uint Status { get; set; }
     }
 }

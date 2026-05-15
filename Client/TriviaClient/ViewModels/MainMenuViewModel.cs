@@ -29,28 +29,10 @@ namespace TriviaClient.ViewModels
         public ICommand BestScoresCommand { get; }
         public ICommand LogoutCommand { get; }
 
-        //functions will be replaced with new screens
-        private void JoinRoom()
-        {
-            System.Windows.MessageBox.Show("join room screen");
-        }
-        private void CreateRoom()
-        {
-            System.Windows.MessageBox.Show("create room screen");
-        }
-        private void MyStatus()
-        {
-            System.Windows.MessageBox.Show("my status screen");
-        }
-        private void BestScores()
-        {
-            System.Windows.MessageBox.Show("best scores screen");
-        }
-
         private void Logout()
         {
             StatusResponse logoutResponse = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.LOGOUT_REQUEST, new EmptyRequest());
-            if (logoutResponse.status == Constants.SUCCESS)
+            if (logoutResponse.Status == Constants.SUCCESS)
             {
                 _main.ShowLogin();
             }

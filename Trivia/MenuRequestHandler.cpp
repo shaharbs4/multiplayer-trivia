@@ -38,6 +38,7 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& requestInfo)
         break;
     case CREATE_ROOM_REQUEST:
         res = createRoom(requestInfo);
+        break;
     default:
         break;
     }
@@ -67,7 +68,7 @@ RequestResult MenuRequestHandler::getRooms(const RequestInfo& requestInfo)
 RequestResult MenuRequestHandler::getPlayersInRoom(const RequestInfo& requestInfo)
 {
     RequestResult res;
-    GetPlayersInRoomRequest getPlayersInRoomRequest = JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(requestInfo.buffer);
+    GetPlayersInRoomRequest getPlayersInRoomRequest = JsonRequestPacketDeserializer::deserializeRequest<GetPlayersInRoomRequest>(requestInfo.buffer);
     std::vector<std::string> players = m_handlerFactory.getRoomManager().getRoom(getPlayersInRoomRequest.roomId).getAllUsers();
     GetPlayersInRoomResponse response = { Status::SUCCESS, players };
     res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_PLAYERS_IN_ROOM_RESPONSE);
@@ -98,7 +99,7 @@ RequestResult MenuRequestHandler::getHighScore(const RequestInfo& requestInfo)
 RequestResult MenuRequestHandler::joinRoom(const RequestInfo& requestInfo)
 {
     RequestResult res;
-    JoinRoomRequest joinRoomRequest = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(requestInfo.buffer);
+    JoinRoomRequest joinRoomRequest = JsonRequestPacketDeserializer::deserializeRequest<JoinRoomRequest>(requestInfo.buffer);
     bool isFull = m_handlerFactory.getRoomManager().getRoom(joinRoomRequest.roomId).addUser(m_user);//add the user to the room
     JoinRoomResponse response = { (isFull) ? Status::SUCCESS : Status::FAIL };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response, JOIN_ROOM_RESPONSE);
@@ -109,7 +110,7 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& requestInfo)
 RequestResult MenuRequestHandler::createRoom(const RequestInfo& requestInfo)
 {
     RequestResult res;
-    CreateRoomRequest createRoomRequest = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(requestInfo.buffer);
+    CreateRoomRequest createRoomRequest = JsonRequestPacketDeserializer::deserializeRequest<CreateRoomRequest>(requestInfo.buffer);
     int roomId = m_handlerFactory.getRoomManager().getRooms().size() + 1;
     RoomData roomData = { roomId, createRoomRequest.roomName, createRoomRequest.maxUsers, createRoomRequest.questionCount, createRoomRequest.answerTimeout, Status::FAIL };
     m_handlerFactory.getRoomManager().createRoom(roomData, m_user);//create the room and add the user to it

@@ -15,7 +15,7 @@ namespace TriviaClient.ViewModels
         private MainViewModel _main;
         public ICommand BackCommand { get; }
         public ICommand RefreshCommand { get; }
-        public string admin { get; }
+        public string Admin { get; } = "";
         public ObservableCollection<string> ConnectedPlayers { get; }
 
         
@@ -29,11 +29,11 @@ namespace TriviaClient.ViewModels
             GetPlayersInRoomResponse getPlayersInRoomResponse = _main.Communicator.SendRequest<GetPlayersInRoomRequest, GetPlayersInRoomResponse>(CODES.GET_PLAYERS_IN_ROOM_REQUEST, getPlayersInRoomRequest);
             ConnectedPlayers = new ObservableCollection<string>();
             bool first = true;
-            foreach (string player in getPlayersInRoomResponse.players)
+            foreach (string player in getPlayersInRoomResponse.Players)
             {
                 if (first)
                 {
-                    admin = player; // admin is first in the players list
+                    Admin = player; // admin is first in the players list
                     first = false;
                 }
                 else

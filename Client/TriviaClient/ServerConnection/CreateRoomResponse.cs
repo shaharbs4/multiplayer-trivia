@@ -8,7 +8,7 @@ namespace TriviaClient.ServerConnection
 {
     internal class CreateRoomResponse
     {
-        public uint status {  get; set; }
-        public uint roomId { get; set; }
+        public uint Status {  get; set; }
+        public uint RoomId { get; set; }
     }
 }

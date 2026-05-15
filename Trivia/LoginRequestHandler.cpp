@@ -33,7 +33,7 @@ RequestResult LoginRequestHandler::login(const RequestInfo& requestInfo)
     RequestResult out;
     out.newHandler = nullptr;//default to nullptr
 
-    LoginRequest loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestInfo.buffer);
+    LoginRequest loginRequest = JsonRequestPacketDeserializer::deserializeRequest<LoginRequest>(requestInfo.buffer);
 
     Status loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
 
@@ -50,7 +50,7 @@ RequestResult LoginRequestHandler::signup(const RequestInfo& requestInfo)
     RequestResult out;
 	out.newHandler = nullptr;//default to nullptr
 
-    SignupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestInfo.buffer);
+    SignupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeRequest<SignupRequest>(requestInfo.buffer);
 
     Status signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
 

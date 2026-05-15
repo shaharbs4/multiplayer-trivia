@@ -10,6 +10,6 @@ namespace TriviaClient.ServerConnection
 {
     internal class GetPlayersInRoomResponse
     {
-        public List<string> players { get; set; } = new();
+        public List<string> Players { get; set; } = new();
     }
 }
