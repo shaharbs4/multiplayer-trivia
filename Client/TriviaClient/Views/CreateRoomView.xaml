@@ -1,0 +1,89 @@
+﻿<UserControl x:Class="TriviaClient.CreateRoomView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TriviaClient"
+        mc:Ignorable="d">
+
+    <Grid Background="#1E1E2E">
+
+        <Border Width="700"
+                Height="560"
+                Background="#2A2A40"
+                CornerRadius="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <StackPanel Margin="100,20,100,20">
+
+                <Button Content="Back"
+                        Height="55"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#6C63FF"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Margin="400,10,10,0"
+                        Command="{Binding BackCommand}"/>
+
+                <TextBlock Text="Create Room"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,25"/>
+
+                <TextBlock Text="Room Name:"
+                           Foreground="White"
+                           FontSize="14"/>
+
+                <TextBox Height="35"
+                         Margin="0,5,0,16"
+                         FontSize="16"
+                         Text="{Binding RoomName}"/>
+
+                <TextBlock Text="Max players:"
+                           Foreground="White"
+                           FontSize="14"/>
+
+                <TextBox Height="35"
+                         Margin="0,5,0,16"
+                         FontSize="16"
+                         Text="{Binding MaxPlayers}"/>
+
+                <TextBlock Text="Number of questions:"
+                           Foreground="White"
+                           FontSize="14"/>
+
+                <TextBox Height="35"
+                         Margin="0,5,0,16"
+                         FontSize="16"
+                         Text="{Binding NumberOfQuestions}"/>
+
+                <TextBlock Text="Time per question:"
+                           Foreground="White"
+                           FontSize="14"/>
+
+                <TextBox Height="35"
+                         Margin="0,5,0,28"
+                         FontSize="16"
+                         Text="{Binding TimePerQuestion}"/>
+
+                <Button Content="Create"
+                        Height="45"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#6C63FF"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Margin="0,0,0,10"
+                        Command="{Binding CreateCommand}"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

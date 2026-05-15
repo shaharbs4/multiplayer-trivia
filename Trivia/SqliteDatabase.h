@@ -6,6 +6,7 @@ extern "C" {
 #include <string>
 #include <vector>
 #include <mutex>
+#include <io.h>
 
 typedef std::vector<std::vector<std::string>> Table;
 
@@ -20,6 +21,12 @@ public:
 	bool doesUserExist(const std::string& userName) override;
 	bool doesPasswordMatch(const std::string& userName, const std::string& password) override;
 	bool addNewUser(const std::string& userName, const std::string& password, const std::string& email) override;
+	std::list<Question> getQuestions(const unsigned int count) override;
+	float getPlayerAverageAnswerTime(const std::string& username) override;
+	int getNumOfCorrectAnswers(const std::string& username) override;
+	int getNumOfTotalAnswers(const std::string& username) override;
+	int getNumOfPlayerGames(const std::string& username) override;
+	std::vector<std::pair<std::string, double>> getHighScores() override;
 
 private:
 	sqlite3* m_db;
@@ -27,4 +34,5 @@ private:
 	std::mutex m_lockDB;
     Table sqlGet(const char* sqlStatement);
 	void sqlSet(const char* sqlStatement);
+	void createDB();
 };

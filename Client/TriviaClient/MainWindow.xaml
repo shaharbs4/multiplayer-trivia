@@ -1,0 +1,50 @@
+﻿<Window x:Class="TriviaClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:TriviaClient.ViewModels"
+        xmlns:views="clr-namespace:TriviaClient"
+        Title="Trivia Game"
+        Height="700"
+        Width="1000">
+
+    <Window.Resources>
+
+        <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+            <views:LoginView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:SignupViewModel}">
+            <views:SignupView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:MainMenuViewModel}">
+            <views:MainMenuView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:CreateRoomViewModel}">
+            <views:CreateRoomView />
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type vm:JoinRoomViewModel}">
+            <views:JoinRoomView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:RoomLobbyViewModel}">
+            <views:RoomLobbyView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:PersonalStatisticsViewModel}">
+            <views:PersonalStatisticsView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:HighScoresViewModel}">
+            <views:HighScoresView />
+        </DataTemplate>
+        
+    </Window.Resources>
+
+    <Grid>
+        <ContentControl Content="{Binding CurrentView}" />
+    </Grid>
+
+</Window>

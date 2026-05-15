@@ -2,6 +2,7 @@
 #include "JsonRequestPacketDeserializer.h"
 #include "RequestHandlerFactory.h"
 
+#include <iostream>
 LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& handlerfactory)
     : m_handlerfactory(handlerfactory)
 {
@@ -9,18 +10,17 @@ LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& handlerfactory)
 
 bool LoginRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 {
-    return requestInfo.id == LOGIN || requestInfo.id == SIGNUP;
+    return requestInfo.id == LOGIN_REQUEST || requestInfo.id == SIGNUP_REQUEST;
 }
 
 RequestResult LoginRequestHandler::handleRequest(const RequestInfo& requestInfo)
 {
     RequestResult res;
-
-    if (requestInfo.id == LOGIN)
+    if (requestInfo.id == LOGIN_REQUEST)
     {
         res = login(requestInfo);
     }
-    else if (requestInfo.id == SIGNUP)
+    else if (requestInfo.id == SIGNUP_REQUEST)
     {
         res = signup(requestInfo);
     }
@@ -33,14 +33,15 @@ RequestResult LoginRequestHandler::login(const RequestInfo& requestInfo)
     RequestResult out;
     out.newHandler = nullptr;//default to nullptr
 
-    LoginRequest loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestInfo.buffer);
+    LoginRequest loginRequest = JsonRequestPacketDeserializer::deserializeRequest<LoginRequest>(requestInfo.buffer);
 
-    LoginStatus loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
+    Status loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
 
-    LoginResponse response = { static_cast<unsigned int>(loginStatus) };
+    LoginResponse response = { loginStatus };
     //create a new handler for the user
-    out.newHandler = (loginStatus == LoginStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler() : static_cast<IRequestHandler*>(this);
-    out.response = JsonResponsePacketSerializer::serializeResponse(response);
+	LoggedUser user(loginRequest.username);
+    out.newHandler = (loginStatus == Status::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
+    out.response = JsonResponsePacketSerializer::serializeResponse(response, LOGIN_RESPONSE);
     return out;
 }
 
@@ -49,13 +50,14 @@ RequestResult LoginRequestHandler::signup(const RequestInfo& requestInfo)
     RequestResult out;
 	out.newHandler = nullptr;//default to nullptr
 
-    SignupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestInfo.buffer);
+    SignupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeRequest<SignupRequest>(requestInfo.buffer);
 
-    SignUpStatus signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
+    Status signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
 
-    SignupResponse response = { static_cast<unsigned int>(signUpStatus) };
+    SignupResponse response = { signUpStatus };
     //create a new handler for the user
-    out.newHandler = (signUpStatus == SignUpStatus::SUCCESS) ? m_handlerfactory.createMenuRequestHandler() : static_cast<IRequestHandler*>(this);
-    out.response = JsonResponsePacketSerializer::serializeResponse(response);
+	LoggedUser user(signUpRequest.username);
+    out.newHandler = (signUpStatus == Status::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
+    out.response = JsonResponsePacketSerializer::serializeResponse(response, SIGNUP_RESPONSE);
     return out;
 }
