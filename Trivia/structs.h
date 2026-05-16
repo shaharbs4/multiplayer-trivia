@@ -8,8 +8,8 @@ class IRequestHandler;
 
 enum class Status
 {
-	FAIL = 0,
-	SUCCESS
+	FAIL = 0,//inactive room
+	SUCCESS//active room
 };
 
 struct RequestInfo
