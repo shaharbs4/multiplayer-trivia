@@ -1,4 +1,5 @@
 #include "RoomMemberRequestHandler.h"
+#include "RoomAdminRequestHandler.h"
 
 RoomMemberRequestHandler::RoomMemberRequestHandler(RoomData roomData, LoggedUser user, RequestHandlerFactory& handlerFactory):
 	m_room(roomData), m_user(user), m_handlerFactory(handlerFactory)
@@ -36,6 +37,8 @@ RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& requestInfo
 	res.newHandler = m_handlerFactory.createMenuRequestHandler(m_user);//return menu handler
 	return res;
 }
+
+
 
 RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestInfo)
 {

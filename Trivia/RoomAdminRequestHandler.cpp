@@ -9,3 +9,44 @@ bool RoomAdminRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 {
 	return requestInfo.id == CLOSE_ROOM_REQUEST || requestInfo.id == START_GAME_REQUEST || requestInfo.id == GET_ROOM_STATE_REQUEST;
 }
+
+RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& requestInfo)
+{
+	RequestResult res;
+	switch (requestInfo.id)
+	{
+	case CLOSE_ROOM_REQUEST:
+		res = closeRoom(requestInfo);
+		break;
+	case START_GAME_REQUEST:
+		res = startGame(requestInfo);
+		break;
+	case GET_ROOM_STATE_REQUEST:
+		res = getRoomState(requestInfo);
+		break;
+	default:
+		break;
+	}
+	return res;;
+}
+
+RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& requestInfo)
+{
+	return RequestResult();
+}
+
+RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& requestInfo)
+{
+	return RequestResult();
+}
+
+RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestInfo)
+{
+	RequestResult res;
+	RoomData roomData = m_room.getData();
+	std::vector<std::string> players = m_room.getAllUsers();
+	GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };
+	res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
+	res.newHandler = this;
+	return res;
+}

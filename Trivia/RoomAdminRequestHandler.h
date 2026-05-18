@@ -16,7 +16,7 @@ private:
 	LoggedUser m_user;
 	RequestHandlerFactory& m_handlerFactory;
 
-	RequestResult colseRoom(const RequestInfo& requestInfo);
+	RequestResult closeRoom(const RequestInfo& requestInfo);
 	RequestResult startGame(const RequestInfo& requestInfo);
 	RequestResult getRoomState(const RequestInfo& requestInfo);
 };
