@@ -37,3 +37,8 @@ RoomMemberRequestHandler* RequestHandlerFactory::createRoomMemberRequestHandler(
 	RoomMemberRequestHandler* handler = new RoomMemberRequestHandler(roomData, user, *this);
 	return handler;
 }
+
+RoomAdminRequestHandler* RequestHandlerFactory::createRoomAdminRequestHandler(const RoomData& roomData, const LoggedUser& user)
+{
+	RoomAdminRequestHandler* handler = new RoomAdminRequestHandler(roomData, user, *this);
+}
