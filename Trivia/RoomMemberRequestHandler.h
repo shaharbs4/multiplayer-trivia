@@ -1,0 +1,21 @@
+#pragma once
+#include "IRequestHandler.h"
+#include "RequestHandlerFactory.h"
+#include "structs.h"
+
+class RoomMemberRequestHandler : public IRequestHandler
+{
+public:
+	RoomMemberRequestHandler(RoomData roomData, LoggedUser user, RequestHandlerFactory& handlerFactory);
+	~RoomMemberRequestHandler() override = default;
+	bool isRequestRelevant(const RequestInfo& requestInfo) override;
+	RequestResult handleRequest(const RequestInfo& requestInfo) override;
+
+private:
+	Room m_room;
+	LoggedUser m_user;
+	RequestHandlerFactory& m_handlerFactory;
+	
+	RequestResult leaveRoom(const RequestInfo& requestInfo);
+	RequestResult getRoomState(const RequestInfo& requestInfo);
+};
