@@ -138,6 +138,7 @@
     </ClCompile>
     <ClCompile Include="RequestHandlerFactory.h" />
     <ClCompile Include="Room.cpp" />
+    <ClCompile Include="RoomAdminRequestHandler.cpp" />
     <ClCompile Include="RoomManager.cpp" />
     <ClCompile Include="RoomManager.h" />
     <ClCompile Include="RoomMemberRequestHandler.cpp" />
