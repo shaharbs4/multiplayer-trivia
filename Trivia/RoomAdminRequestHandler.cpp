@@ -1,6 +1,6 @@
 #include "RoomAdminRequestHandler.h"
 
-RoomAdminRequestHandler::RoomAdminRequestHandler(RoomData roomData, LoggedUser user, RequestHandlerFactory& handlerFactory)
+RoomAdminRequestHandler::RoomAdminRequestHandler(const RoomData& roomData, const LoggedUser& user, RequestHandlerFactory& handlerFactory)
 	: m_room(roomData), m_user(user), m_handlerFactory(handlerFactory)
 {
 }
@@ -40,7 +40,7 @@ RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& requestInfo)
 	return RequestResult();
 }
 
-RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestInfo)
+RequestResult RoomAdminRequestHandler::getRoomState(const RequestInfo& requestInfo)
 {
 	RequestResult res;
 	RoomData roomData = m_room.getData();

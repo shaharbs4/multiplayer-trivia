@@ -6,7 +6,7 @@
 class RoomAdminRequestHandler : public IRequestHandler
 {
 public:
-	RoomAdminRequestHandler(RoomData roomData, LoggedUser user, RequestHandlerFactory& handlerFactory);
+	RoomAdminRequestHandler(const RoomData& roomData, const LoggedUser& user, RequestHandlerFactory& handlerFactory);
 	~RoomAdminRequestHandler() override = default;
 	bool isRequestRelevant(const RequestInfo& requestInfo) override;
 	RequestResult handleRequest(const RequestInfo& requestInfo) override;

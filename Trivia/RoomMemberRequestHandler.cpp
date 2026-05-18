@@ -1,7 +1,7 @@
 #include "RoomMemberRequestHandler.h"
 #include "RoomAdminRequestHandler.h"
 
-RoomMemberRequestHandler::RoomMemberRequestHandler(RoomData roomData, LoggedUser user, RequestHandlerFactory& handlerFactory):
+RoomMemberRequestHandler::RoomMemberRequestHandler(const RoomData& roomData, const LoggedUser& user, RequestHandlerFactory& handlerFactory) :
 	m_room(roomData), m_user(user), m_handlerFactory(handlerFactory)
 {
 }
