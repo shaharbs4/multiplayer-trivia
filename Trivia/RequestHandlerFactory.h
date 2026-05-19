@@ -10,6 +10,7 @@
 
 class MenuRequestHandler;
 class RoomMemberRequestHandler;
+class RoomAdminRequestHandler;
 
 class RequestHandlerFactory
 {
