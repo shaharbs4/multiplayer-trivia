@@ -117,7 +117,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& requestInfo)
     m_handlerFactory.getRoomManager().createRoom(roomData, m_user);//create the room and add the user to it
     CreateRoomResponse response = { Status::SUCCESS, roomId};
     res.response = JsonResponsePacketSerializer::serializeResponse(response, CREATE_ROOM_RESPONSE);
-    res.newHandler = this;
+    res.newHandler = m_handlerFactory(;
     std::cout << "roomcreated";
     return res;
 }
