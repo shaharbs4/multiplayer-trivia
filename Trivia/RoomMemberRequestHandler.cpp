@@ -43,10 +43,20 @@ RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& requestInfo
 RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestInfo)
 {
 	RequestResult res;
-	RoomData roomData = m_room.getData();
-	std::vector<std::string> players = m_room.getAllUsers();
-	GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };
-	res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
-	res.newHandler = this;
+	try
+	{
+		Room& room = m_roomManager.getRoom(m_room.getData().id);
+		RoomData roomData = room.getData();
+		std::vector<std::string> players = m_room.getAllUsers();
+		GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };
+		res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
+		res.newHandler = this;
+	}
+	catch (const std::exception&) // will happen when the admin already closed the room so the room is deleted and the getRoom function throws an exception
+	{
+		GetRoomStateResponse response = { Status::FAIL, false, {}, 0, 0 };
+		res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
+		res.newHandler = this; // when they see the failure then they will call LevaeRoom and have their requetHandler updateed
+	}
 	return res;
 }
