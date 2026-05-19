@@ -2,6 +2,7 @@
 #include "IRequestHandler.h"
 #include "RequestHandlerFactory.h"
 #include "structs.h"
+#include "JsonResponsePacketSerializer.h"
 
 class RoomAdminRequestHandler : public IRequestHandler
 {

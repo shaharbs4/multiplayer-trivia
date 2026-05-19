@@ -37,7 +37,14 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& requestInfo)
 
 RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& requestInfo)
 {
-	return RequestResult();
+	RequestResult res;
+	RoomData roomData = m_room.getData();
+	roomData.status = Status::SUCCESS; // active
+	m_room.setData(roomData);
+	StartGameResponse response = { Status::SUCCESS };
+	res.response = JsonResponsePacketSerializer::serializeResponse(response, START_GAME_RESPONSE);
+	res.newHandler = this; // will change later to handler of in game
+	return res;
 }
 
 RequestResult RoomAdminRequestHandler::getRoomState(const RequestInfo& requestInfo)
