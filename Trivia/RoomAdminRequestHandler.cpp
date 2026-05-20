@@ -68,7 +68,7 @@ RequestResult RoomAdminRequestHandler::getRoomState(const RequestInfo& requestIn
 	{
 		GetRoomStateResponse response = { Status::FAIL, false, {}, 0, 0 };
 		res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
-		res.newHandler = this; // when they see the failure then they will call LevaeRoom and have their requetHandler updateed
+		res.newHandler = m_handlerFactory.createMenuRequestHandler(m_user); // when they see the failure then they will call LeaveRoom and have their requestHandler updated
 	}
 	return res;
 }
