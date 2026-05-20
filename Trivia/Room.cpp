@@ -44,3 +44,8 @@ RoomData Room::getData() const
 	std::lock_guard<std::mutex> lock(m_lockUsers);
 	return m_metadata;
 }
+
+void Room::setData(const RoomData& roomData)
+{
+	m_metadata = roomData;
+}

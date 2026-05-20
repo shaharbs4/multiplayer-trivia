@@ -14,6 +14,7 @@ public:
 	void removeUser(const LoggedUser& user);
 	std::vector<std::string> getAllUsers() const;
 	RoomData getData() const;
+	void setData(const RoomData& roomData);
 
 private:
 	RoomData m_metadata;

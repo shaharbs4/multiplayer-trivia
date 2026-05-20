@@ -1,7 +1,8 @@
 #include "RoomMemberRequestHandler.h"
+#include "RoomAdminRequestHandler.h"
 
-RoomMemberRequestHandler::RoomMemberRequestHandler(RoomData roomData, LoggedUser user, RequestHandlerFactory& handlerFactory):
-	m_room(roomData), m_user(user), m_handlerFactory(handlerFactory)
+RoomMemberRequestHandler::RoomMemberRequestHandler(const RoomData& roomData, const LoggedUser& user, RoomManager& roomManager, RequestHandlerFactory& handlerFactory) :
+	m_room(roomData), m_user(user), m_roomManager(roomManager), m_handlerFactory(handlerFactory)
 {
 }
 
@@ -37,13 +38,25 @@ RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& requestInfo
 	return res;
 }
 
+
+
 RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestInfo)
 {
 	RequestResult res;
-	RoomData roomData = m_room.getData();
-	std::vector<std::string> players = m_room.getAllUsers();
-	GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };
-	res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
-	res.newHandler = this;
+	try
+	{
+		Room& room = m_roomManager.getRoom(m_room.getData().id);
+		RoomData roomData = room.getData();
+		std::vector<std::string> players = m_room.getAllUsers();
+		GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };
+		res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
+		res.newHandler = this;
+	}
+	catch (const std::exception&) // will happen when the admin already closed the room so the room is deleted and the getRoom function throws an exception
+	{
+		GetRoomStateResponse response = { Status::FAIL, false, {}, 0, 0 };
+		res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
+		res.newHandler = m_handlerFactory.createMenuRequestHandler(m_user); // when they see the failure then they will call LeaveRoom and have their requestHandler updated
+	}
 	return res;
 }
