@@ -47,7 +47,7 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestI
 	{
 		Room& room = m_roomManager.getRoom(m_room.getData().id);
 		RoomData roomData = room.getData();
-		std::vector<std::string> players = m_room.getAllUsers();
+		std::vector<std::string> players = room.getAllUsers();
 		GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };
 		res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
 		res.newHandler = this;

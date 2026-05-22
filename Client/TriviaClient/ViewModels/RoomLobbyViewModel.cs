@@ -99,20 +99,23 @@ namespace TriviaClient.ViewModels
                 GetRoomStateResponse getRoomStateResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomStateResponse>(CODES.GET_ROOM_STATE_REQUEST, emptyRequest);
                 Application.Current.Dispatcher.Invoke(() =>
                 {
-                    ConnectedPlayers.Clear();
-
-                    bool first = true;
-
-                    foreach (string player in getRoomStateResponse.Players)
+                    if (getRoomStateResponse.Players != null)
                     {
-                        if (first)
+                        ConnectedPlayers.Clear();
+
+                        bool first = true;
+
+                        foreach (string player in getRoomStateResponse.Players)
                         {
-                            Admin = player;
-                            first = false;
-                        }
-                        else
-                        {
-                            ConnectedPlayers.Add(player);
+                            if (first)
+                            {
+                                Admin = player;
+                                first = false;
+                            }
+                            else
+                            {
+                                ConnectedPlayers.Add(player);
+                            }
                         }
                     }
                 });
