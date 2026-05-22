@@ -64,7 +64,7 @@ namespace TriviaClient.ViewModels
                 }
                 else
                 {
-                    _main.ShowRoomLobby(SelectedRoom.Id);
+                    _main.ShowRoomLobby(SelectedRoom.Id, false);
                 }
             }
         }

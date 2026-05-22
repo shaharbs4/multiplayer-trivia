@@ -4,7 +4,9 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
+using System.Xml.Serialization;
 using TriviaClient.ServerConnection;
 using TriviaClient.Utils;
 
@@ -13,35 +15,126 @@ namespace TriviaClient.ViewModels
     internal class RoomLobbyViewModel : ViewModelBase
     {
         private MainViewModel _main;
-        public ICommand BackCommand { get; }
+        public ICommand LeaveCommand { get; }
+        public ICommand StartCommand { get; }
         public ICommand RefreshCommand { get; }
-        public string Admin { get; } = "";
-        public ObservableCollection<string> ConnectedPlayers { get; }
+        private string _admin = "";
+        public string Admin
+        {
+            get => _admin;
+            set => UpdateProperty(ref _admin, value);
+        }
 
-        
-        public RoomLobbyViewModel(MainViewModel main, uint selectedRoomID) 
+        private bool _isAdmin;
+        public bool IsAdmin
+        {
+            get => _isAdmin;
+            set => UpdateProperty(ref _isAdmin, value);
+        }
+
+        public ObservableCollection<string> ConnectedPlayers { get; } = new ObservableCollection<string>();
+        public RoomLobbyViewModel(MainViewModel main, uint selectedRoomID, bool isAdmin) 
         {
             _main = main;
-            BackCommand = new Command(() => _main.ShowJoinRoom());
-            RefreshCommand = new Command(() => _main.ShowRoomLobby(selectedRoomID)); // refresh opens it up anew which will get updated data on the playes in the room from the server
-            GetPlayersInRoomRequest getPlayersInRoomRequest = new GetPlayersInRoomRequest();
-            getPlayersInRoomRequest.RoomId = selectedRoomID;
-            GetPlayersInRoomResponse getPlayersInRoomResponse = _main.Communicator.SendRequest<GetPlayersInRoomRequest, GetPlayersInRoomResponse>(CODES.GET_PLAYERS_IN_ROOM_REQUEST, getPlayersInRoomRequest);
-            ConnectedPlayers = new ObservableCollection<string>();
-            bool first = true;
-            foreach (string player in getPlayersInRoomResponse.Players)
+            IsAdmin = isAdmin;
+
+            LeaveCommand = new Command(LeaveRoom);
+            StartCommand = new Command(StartGame);
+
+            RefreshCommand = new Command(() => _main.ShowRoomLobby(selectedRoomID, isAdmin)); // TODO: refresh opens it up anew which will get updated data on the playes in the room from the server
+            
+            Thread updateRoomStatusThread = new Thread(UpdateRoomStatus);
+            updateRoomStatusThread.Start();
+        }
+
+        private bool _running = true;//keep the thread running or not
+        private void LeaveRoom()
+        {
+            _running = false;
+
+            EmptyRequest emptyRequest = new EmptyRequest();
+
+            StatusResponse response;
+
+            if (IsAdmin)
             {
-                if (first)
-                {
-                    Admin = player; // admin is first in the players list
-                    first = false;
-                }
-                else
-                {
-                    ConnectedPlayers.Add(player);
-                }
+                response = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.CLOSE_ROOM_REQUEST, emptyRequest);
+            }
+            else
+            {
+                response = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.LEAVE_ROOM_REQUEST, emptyRequest);
             }
 
+            if (response.Status == Constants.FAIL)
+            {
+                MessageBox.Show("could not leave room!");
+            }
+            else
+            {
+                _main.ShowMainMenu();
+            }
+        }
+
+        private void StartGame()
+        {
+            _running = false;
+
+            EmptyRequest emptyRequest = new EmptyRequest();
+            StatusResponse startGameResponse = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.START_GAME_REQUEST, emptyRequest);
+            if (startGameResponse.Status == Constants.FAIL)
+            {
+                System.Windows.MessageBox.Show("Could not start game!");
+            }
+            else
+            {
+                _main.ShowMainMenu();//game screen
+            }
+        }
+
+        public void UpdateRoomStatus()
+        {
+            while (_running)
+            {
+                EmptyRequest emptyRequest = new EmptyRequest();
+                GetRoomStateResponse getRoomStateResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomStateResponse>(CODES.GET_ROOM_STATE_REQUEST, emptyRequest);
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    ConnectedPlayers.Clear();
+
+                    bool first = true;
+
+                    foreach (string player in getRoomStateResponse.Players)
+                    {
+                        if (first)
+                        {
+                            Admin = player;
+                            first = false;
+                        }
+                        else
+                        {
+                            ConnectedPlayers.Add(player);
+                        }
+                    }
+                });
+
+                if (getRoomStateResponse.Status == Constants.FAIL)//room closed
+                {
+                    Application.Current.Dispatcher.Invoke(() =>
+                    {
+                        _running = false;
+                        _main.ShowMainMenu();//back to main menu, room is closed
+                    });
+                }
+                else if (getRoomStateResponse.HasGameBegun)//game started
+                {
+                    Application.Current.Dispatcher.Invoke(() =>
+                    {
+                        _running = false;
+                        _main.ShowMainMenu();//game screen
+                    });
+                }
+                Thread.Sleep(3000);//check every 3 seconds
+            }
         }
     }
 }
