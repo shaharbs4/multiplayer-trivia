@@ -23,6 +23,10 @@ namespace TriviaClient.ServerConnection
         START_GAME_RESPONSE,
         GET_ROOM_STATE_RESPONSE,
         LEAVE_ROOM_RESPONSE,
+        LEAVE_GAME_RESPONSE,
+        GET_QUESTION_RESPONSE,
+        SUBMIT_ANSWER_RESPONSE,
+        GET_GAME_RESULTS_RESPONSE,
 
         //requests
         SIGNUP_REQUEST = 100,
@@ -37,7 +41,11 @@ namespace TriviaClient.ServerConnection
         CLOSE_ROOM_REQUEST,
         START_GAME_REQUEST,
         GET_ROOM_STATE_REQUEST,
-        LEAVE_ROOM_REQUEST
+        LEAVE_ROOM_REQUEST,
+        LEAVE_GAME_REQUEST,
+        GET_QUESTION_REQUEST,
+        SUBMIT_ANSWER_REQUEST,
+        GET_GAME_RESULTS_REQUEST
     }
 
     internal class Constants

@@ -62,6 +62,12 @@ struct CreateRoomRequest
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomRequest, roomName, maxUsers, questionCount, answerTimeout) // this automatically generates to_json and from_json functions for custom types
 
+struct SubmitAnswerRequest
+{
+	unsigned int answerId;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerRequest, questionId, answer) // this automatically generates to_json and from_json functions for custom types
+
 struct LoginResponse
 {
 	Status status;
@@ -174,6 +180,43 @@ struct LeaveRoomResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LeaveRoomResponse, status)// this automatically generates to_json and from_json functions for custom types
 
+struct LeaveGameResponse
+{
+	Status status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(LeaveGameResponse, status)// this automatically generates to_json and from_json functions for custom types
+
+struct GetQuestionResponse
+{
+	Status status;
+	std::string question;
+	std::map<unsigned int, std::string> answers;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetQuestionResponse, status, question, answers)// this automatically generates to_json and from_json functions for custom types
+
+struct SubmitAnswerResponse
+{
+	Status status;
+	unsigned int correctAnswerID;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerResponse, status, correctAnswerID)// this automatically generates to_json and from_json functions for custom types
+
+struct PlayerResults
+{
+	std::string username;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int averageAnswerTime;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(PlayerResults, username, correctAnswerCount, wrongAnswerCount, averageAnswerTime)// this automatically generates to_json and from_json functions for custom types
+
+struct GetGameResultsResponse
+{
+	Status status;
+	std::vector<PlayerResults> results;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetGameResultsResponse, status, results)// this automatically generates to_json and from_json functions for custom types
+
 
 struct Question
 {
@@ -203,6 +246,10 @@ enum CODES
 	START_GAME_RESPONSE,
 	GET_ROOM_STATE_RESPONSE,
 	LEAVE_ROOM_RESPONSE,
+	LEAVE_GAME_RESPONSE,
+	GET_QUESTION_RESPONSE,
+	SUBMIT_ANSWER_RESPONSE,
+	GET_GAME_RESULTS_RESPONSE,
 
 	//requests
 	SIGNUP_REQUEST = 100,
@@ -217,5 +264,9 @@ enum CODES
 	CLOSE_ROOM_REQUEST,
 	START_GAME_REQUEST,
 	GET_ROOM_STATE_REQUEST,
-	LEAVE_ROOM_REQUEST
+	LEAVE_ROOM_REQUEST,
+	LEAVE_GAME_REQUEST,
+	GET_QUESTION_REQUEST,
+	SUBMIT_ANSWER_REQUEST,
+	GET_GAME_RESULTS_REQUEST
 };
