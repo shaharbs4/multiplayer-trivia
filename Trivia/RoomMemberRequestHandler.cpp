@@ -1,8 +1,8 @@
 #include "RoomMemberRequestHandler.h"
 #include "RoomAdminRequestHandler.h"
 
-RoomMemberRequestHandler::RoomMemberRequestHandler(const RoomData& roomData, const LoggedUser& user, RoomManager& roomManager, RequestHandlerFactory& handlerFactory) :
-	m_room(roomData), m_user(user), m_roomManager(roomManager), m_handlerFactory(handlerFactory)
+RoomMemberRequestHandler::RoomMemberRequestHandler(unsigned int roomId, const LoggedUser& user, RoomManager& roomManager, RequestHandlerFactory& handlerFactory) :
+	m_roomId(roomId), m_user(user), m_roomManager(roomManager), m_handlerFactory(handlerFactory)
 {
 }
 
@@ -31,7 +31,7 @@ RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& request
 RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& requestInfo)
 {
 	RequestResult res;
-	m_handlerFactory.getRoomManager().getRoom(m_room.getData().id).removeUser(m_user);//remove the user from the room
+	m_handlerFactory.getRoomManager().getRoom(m_roomId).removeUser(m_user);//remove the user from the room
 	LeaveRoomResponse response = { Status::SUCCESS };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response, LEAVE_ROOM_RESPONSE);
 	res.newHandler = m_handlerFactory.createMenuRequestHandler(m_user);//return menu handler
@@ -45,7 +45,7 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestI
 	RequestResult res;
 	try
 	{
-		Room& room = m_roomManager.getRoom(m_room.getData().id);
+		Room& room = m_roomManager.getRoom(m_roomId);
 		RoomData roomData = room.getData();
 		std::vector<std::string> players = room.getAllUsers();
 		GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };

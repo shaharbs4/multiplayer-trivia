@@ -1,8 +1,8 @@
 #include "RoomAdminRequestHandler.h"
 #include <iostream>
 
-RoomAdminRequestHandler::RoomAdminRequestHandler(const RoomData& roomData, const LoggedUser& user, RoomManager& roomManager, RequestHandlerFactory& handlerFactory)
-	: m_room(roomData), m_user(user), m_roomManager(roomManager), m_handlerFactory(handlerFactory)
+RoomAdminRequestHandler::RoomAdminRequestHandler(unsigned int roomId, const LoggedUser& user, RoomManager& roomManager, RequestHandlerFactory& handlerFactory)
+	: m_roomId(roomId), m_user(user), m_roomManager(roomManager), m_handlerFactory(handlerFactory)
 {
 }
 
@@ -34,7 +34,7 @@ RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& requestI
 RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& requestInfo)
 {
 	RequestResult res;
-	m_roomManager.deleteRoom(m_room.getData().id);
+	m_roomManager.deleteRoom(m_roomId);
 	CloseRoomResponse response = { Status::SUCCESS };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response, CLOSE_ROOM_RESPONSE);
 	res.newHandler = m_handlerFactory.createMenuRequestHandler(m_user);
@@ -44,9 +44,9 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& requestInfo)
 RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& requestInfo)
 {
 	RequestResult res;
-	RoomData roomData = m_roomManager.getRoom(m_room.getData().id).getData();
+	RoomData roomData = m_roomManager.getRoom(m_roomId).getData();
 	roomData.status = Status::SUCCESS; // active
-	m_roomManager.getRoom(m_room.getData().id).setData(roomData);
+	m_roomManager.getRoom(m_roomId).setData(roomData);
 	StartGameResponse response = { Status::SUCCESS };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response, START_GAME_RESPONSE);
 	res.newHandler = this; // will change later to handler of in game
@@ -58,7 +58,7 @@ RequestResult RoomAdminRequestHandler::getRoomState(const RequestInfo& requestIn
 	RequestResult res;
 	try
 	{
-		Room& room = m_roomManager.getRoom(m_room.getData().id);
+		Room& room = m_roomManager.getRoom(m_roomId);
 		RoomData roomData = room.getData();
 		std::vector<std::string> players = room.getAllUsers();
 		GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };

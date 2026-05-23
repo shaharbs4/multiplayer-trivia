@@ -97,7 +97,7 @@ namespace TriviaClient.ViewModels
             {
                 EmptyRequest emptyRequest = new EmptyRequest();
                 GetRoomStateResponse getRoomStateResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomStateResponse>(CODES.GET_ROOM_STATE_REQUEST, emptyRequest);
-                Application.Current.Dispatcher.Invoke(() =>
+                Application.Current.Dispatcher.Invoke(() => //protect UI thread
                 {
                     if (getRoomStateResponse.Players != null)
                     {
@@ -126,6 +126,7 @@ namespace TriviaClient.ViewModels
                     {
                         _running = false;
                         _main.ShowMainMenu();//back to main menu, room is closed
+                        System.Windows.MessageBox.Show("Room closed by admin!");//show message that room is closed
                     });
                 }
                 else if (getRoomStateResponse.HasGameBegun)//game started
@@ -134,6 +135,7 @@ namespace TriviaClient.ViewModels
                     {
                         _running = false;
                         _main.ShowMainMenu();//game screen
+                        System.Windows.MessageBox.Show("Game Started!");//show message that game has started
                     });
                 }
                 Thread.Sleep(3000);//check every 3 seconds

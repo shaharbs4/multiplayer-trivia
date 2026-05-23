@@ -25,8 +25,8 @@ public:
 	StatisticsManager& getStatisticsManager();
 	RoomManager& getRoomManager();
 
-	RoomMemberRequestHandler* createRoomMemberRequestHandler(const RoomData& roomData, const LoggedUser& user);
-	RoomAdminRequestHandler* createRoomAdminRequestHandler(const RoomData& roomData, const LoggedUser& user);
+	RoomMemberRequestHandler* createRoomMemberRequestHandler(unsigned int roomId, const LoggedUser& user);
+	RoomAdminRequestHandler* createRoomAdminRequestHandler(unsigned int roomId, const LoggedUser& user);
 
 private:
 	IDatabase& m_database;
