@@ -186,6 +186,14 @@ struct Question
 	std::string incorrectAnswer3;
 };
 
+struct GameData
+{
+	Question currentQuestion;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int averageAnswerTime;
+};
+
 enum CODES
 {
 	//responses
