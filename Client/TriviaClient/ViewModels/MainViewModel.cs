@@ -49,9 +49,9 @@ namespace TriviaClient.ViewModels
             CurrentView = new JoinRoomViewModel(this);
         }
 
-        public void ShowRoomLobby(uint selectedRoomID)
+        public void ShowRoomLobby(uint selectedRoomID, bool isAdmin)
         {
-            CurrentView = new RoomLobbyViewModel(this, selectedRoomID);
+            CurrentView = new RoomLobbyViewModel(this, selectedRoomID, isAdmin);
         }
 
         public void ShowPersonalStatistics()

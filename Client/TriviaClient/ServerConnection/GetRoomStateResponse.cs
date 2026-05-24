@@ -11,7 +11,7 @@ namespace TriviaClient.ServerConnection
     {
         public uint Status {  get; set; }
         public bool HasGameBegun { get; set; }
-        public Vector<string> Players { get; set; } = new Vector<string>();
+        public List<string> Players { get; set; } = new List<string>();
         public uint QuestionCount { get; set; }
         public uint AnswerTimeout { get; set; }
     }

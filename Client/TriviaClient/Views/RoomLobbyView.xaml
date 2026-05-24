@@ -6,6 +6,9 @@
              xmlns:local="clr-namespace:TriviaClient"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </UserControl.Resources>
     <Grid Background="#1E1E2E">
         <Border Width="840"
                 Height="560"
@@ -27,7 +30,7 @@
                                    Foreground="White"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Center"/>
-                    <Button Content="Back"
+                    <Button Content="Leave"
                             Height="55"
                             Width="90"
                             FontSize="16"
@@ -37,7 +40,7 @@
                             BorderThickness="0"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
-                            Command="{Binding BackCommand}"/>
+                            Command="{Binding LeaveCommand}"/>
                     <Button Content="Refresh"
                             Height="55"
                             Width="90"
@@ -55,7 +58,7 @@
                     <StackPanel HorizontalAlignment="Center">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
                             <TextBlock Text="Admin: "    FontSize="30"    FontWeight="Bold" Foreground="White"/>
-                            <TextBlock Text="{Binding admin}"  FontSize="30" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="{Binding Admin}"  FontSize="30" FontWeight="Bold" Foreground="White"/>
                         </StackPanel>
                         <TextBlock Text="Connected Players:"
                                    FontSize="28"
@@ -65,7 +68,7 @@
                                    Margin="0,0,0,20"/>
                         <ListBox ItemsSource="{Binding ConnectedPlayers}"
                                  Width="420"
-                                 Height="230"
+                                 Height="150"
                                  Background="#1E1E2E">
                             <ListBox.ItemContainerStyle>
                                 <Style TargetType="ListBoxItem">
@@ -82,6 +85,19 @@
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
+                        <Button Content="Start"
+                                Height="55"
+                                Width="90"
+                                FontSize="16"
+                                FontWeight="Bold"
+                                Background="#00C896"
+                                Foreground="White"
+                                BorderThickness="0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                Margin="0,20,0,0"
+                                Command="{Binding StartCommand}"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibilityConverter}}"/>
                     </StackPanel>
                 </Grid>
             </Grid>
