@@ -41,17 +41,7 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
                             Command="{Binding LeaveCommand}"/>
-                    <Button Content="Refresh"
-                            Height="55"
-                            Width="90"
-                            FontSize="16"
-                            FontWeight="Bold"
-                            Background="#6C63FF"
-                            Foreground="White"
-                            BorderThickness="0"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Top"
-                            Command="{Binding RefreshCommand}"/>
+
                 </Grid>
 
                 <Grid Grid.Row="1">

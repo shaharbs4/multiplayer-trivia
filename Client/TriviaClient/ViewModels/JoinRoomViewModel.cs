@@ -15,7 +15,6 @@ namespace TriviaClient.ViewModels
     {
         private MainViewModel _main;
         public ICommand BackCommand { get; }
-        public ICommand RefreshCommand { get; }
         public ICommand JoinSelectedRoomCommand { get; }
 
         private RoomData? _selectedRoom;
@@ -31,7 +30,6 @@ namespace TriviaClient.ViewModels
         {
             _main = main;
             BackCommand = new Command(() => { _main.ShowMainMenu(); _running = false; }); // back command turns of running so that the upddating thread stops working
-            RefreshCommand = new Command(() => _main.ShowJoinRoom());
             JoinSelectedRoomCommand = new Command(JoinRoom);
 
             Thread updateGetRoomsThread = new Thread(UpdateGetRoooms);

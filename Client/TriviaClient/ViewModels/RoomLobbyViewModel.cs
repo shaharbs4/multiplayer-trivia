@@ -17,7 +17,6 @@ namespace TriviaClient.ViewModels
         private MainViewModel _main;
         public ICommand LeaveCommand { get; }
         public ICommand StartCommand { get; }
-        public ICommand RefreshCommand { get; }
         private string _admin = "";
         public string Admin
         {
@@ -41,7 +40,6 @@ namespace TriviaClient.ViewModels
             LeaveCommand = new Command(LeaveRoom);
             StartCommand = new Command(StartGame);
 
-            RefreshCommand = new Command(() => _main.ShowRoomLobby(selectedRoomID, isAdmin)); // TODO: refresh opens it up anew which will get updated data on the playes in the room from the server
             
             Thread updateRoomStatusThread = new Thread(UpdateRoomStatus);
             updateRoomStatusThread.IsBackground = true; // this is so that if the program wants ot exit the thread will be terminated instead of waiting for it

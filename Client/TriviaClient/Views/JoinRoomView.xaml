@@ -120,26 +120,11 @@
                 </Grid>
 
                 <Grid Grid.Row="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Button Grid.Column="0"
-                            Content="Refresh"
-                            Height="50"
-                            Margin="0,0,20,0"
-                            FontSize="16"
-                            FontWeight="Bold"
-                            Background="#3A3A55"
-                            Foreground="White"
-                            BorderThickness="0"
-                            Command="{Binding RefreshCommand}"/>
 
                     <Button Grid.Column="1"
                             Content="Join Selected Room"
                             Height="50"
-                            Margin="20,0,0,0"
+                            Margin="150,0,150,0"
                             FontSize="16"
                             FontWeight="Bold"
                             Background="#6C63FF"
