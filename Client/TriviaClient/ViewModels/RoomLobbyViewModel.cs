@@ -49,7 +49,7 @@ namespace TriviaClient.ViewModels
         }
 
         private bool _running = true;//keep the thread running or not
-        private void LeaveRoom()
+        public void LeaveRoom()
         {
             _running = false;
 
