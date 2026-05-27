@@ -64,6 +64,7 @@ namespace TriviaClient.ViewModels
             if (SelectedRoom != null) // only if he actually selected
             {
                 // first he has to join the room
+                
                 JoinRoomRequest joinRoomRequest = new JoinRoomRequest();
                 joinRoomRequest.RoomId = SelectedRoom.Id;
                 StatusResponse joinRoomResponse = _main.Communicator.SendRequest<JoinRoomRequest, StatusResponse>(CODES.JOIN_ROOM_REQUEST, joinRoomRequest);
@@ -73,6 +74,7 @@ namespace TriviaClient.ViewModels
                 }
                 else
                 {
+                    _running = false; // updating thread will stop
                     _main.ShowRoomLobby(SelectedRoom.Id, false);
                 }
             }
