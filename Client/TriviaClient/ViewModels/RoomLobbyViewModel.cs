@@ -44,6 +44,7 @@ namespace TriviaClient.ViewModels
             RefreshCommand = new Command(() => _main.ShowRoomLobby(selectedRoomID, isAdmin)); // TODO: refresh opens it up anew which will get updated data on the playes in the room from the server
             
             Thread updateRoomStatusThread = new Thread(UpdateRoomStatus);
+            updateRoomStatusThread.IsBackground = true; // this is so that if the program wants ot exit the thread will be terminated instead of waiting for it
             updateRoomStatusThread.Start();
         }
 

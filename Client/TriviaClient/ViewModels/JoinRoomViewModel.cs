@@ -24,15 +24,17 @@ namespace TriviaClient.ViewModels
             set => UpdateProperty(ref _selectedRoom, value);
         }
 
-        public ObservableCollection<RoomData> Rooms { get; }
+        public ObservableCollection<RoomData> Rooms { get; } = new ObservableCollection<RoomData>();
         public JoinRoomViewModel(MainViewModel main)
         {
             _main = main;
             BackCommand = new Command(() => _main.ShowMainMenu());
-            RefreshCommand = new Command(Refresh);
+            RefreshCommand = new Command(() => _main.ShowJoinRoom());
             JoinSelectedRoomCommand = new Command(JoinRoom);
 
-            Rooms = new ObservableCollection<RoomData>();
+            Thread updateGetRoomsThread = new Thread(UpdateGetRoooms);
+            updateGetRoomsThread.IsBackground = true;
+            updateGetRoomsThread.Start();
             GetRoomsResponse getRoomsResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomsResponse>(CODES.GET_ROOMS_REQUEST, new EmptyRequest());
             foreach (RoomData roomData in getRoomsResponse.Rooms)
             {
@@ -44,12 +46,10 @@ namespace TriviaClient.ViewModels
             }
         }
 
-        public void Refresh()
+        public void UpdateGetRoooms()
         {
-            _main.ShowJoinRoom();
-            //System.Windows.MessageBox.Show("refresh not implemented yet!");// will be replaced with refresh implementation
-        }
 
+        }
         public void JoinRoom()
         {
             if (SelectedRoom != null) // only if he actually selected
