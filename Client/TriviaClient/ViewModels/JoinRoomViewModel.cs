@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using TriviaClient.Utils;
 using TriviaClient.ServerConnection;
+using System.Windows;
 
 namespace TriviaClient.ViewModels
 {
@@ -23,32 +24,40 @@ namespace TriviaClient.ViewModels
             get => _selectedRoom;
             set => UpdateProperty(ref _selectedRoom, value);
         }
+        private bool _running = true;
 
         public ObservableCollection<RoomData> Rooms { get; } = new ObservableCollection<RoomData>();
         public JoinRoomViewModel(MainViewModel main)
         {
             _main = main;
-            BackCommand = new Command(() => _main.ShowMainMenu());
+            BackCommand = new Command(() => { _main.ShowMainMenu(); _running = false; }); // back command turns of running so that the upddating thread stops working
             RefreshCommand = new Command(() => _main.ShowJoinRoom());
             JoinSelectedRoomCommand = new Command(JoinRoom);
 
             Thread updateGetRoomsThread = new Thread(UpdateGetRoooms);
             updateGetRoomsThread.IsBackground = true;
             updateGetRoomsThread.Start();
-            GetRoomsResponse getRoomsResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomsResponse>(CODES.GET_ROOMS_REQUEST, new EmptyRequest());
-            foreach (RoomData roomData in getRoomsResponse.Rooms)
-            {
-                if (roomData.Status == Constants.FAIL) // only if the room in inactive he can join
-                {
-                    Rooms.Add(roomData);
-                }
-                
-            }
         }
 
         public void UpdateGetRoooms()
         {
+            while (_running)
+            {
+                GetRoomsResponse getRoomsResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomsResponse>(CODES.GET_ROOMS_REQUEST, new EmptyRequest());
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    Rooms.Clear();
+                    foreach (RoomData roomData in getRoomsResponse.Rooms)
+                    {
+                        if (roomData.Status == Constants.FAIL) // only if the room in inactive he can join
+                        {
+                            Rooms.Add(roomData);
+                        }
+                    }
+                });
 
+                Thread.Sleep(3000); // updates every 3 seconds
+            }
         }
         public void JoinRoom()
         {
