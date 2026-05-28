@@ -103,7 +103,8 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& requestInfo)
     bool isFull = m_handlerFactory.getRoomManager().getRoom(joinRoomRequest.roomId).addUser(m_user);//add the user to the room
     JoinRoomResponse response = { (isFull) ? Status::SUCCESS : Status::FAIL };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response, JOIN_ROOM_RESPONSE);
-    res.newHandler = this;
+	//if the room is full, return menu handler, else return room member handler
+    res.newHandler = (response.status == Status::SUCCESS) ? m_handlerFactory.createRoomMemberRequestHandler(joinRoomRequest.roomId, m_user) : static_cast<IRequestHandler*>(this);
     return res;
 }
 
@@ -116,7 +117,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& requestInfo)
     m_handlerFactory.getRoomManager().createRoom(roomData, m_user);//create the room and add the user to it
     CreateRoomResponse response = { Status::SUCCESS, roomId};
     res.response = JsonResponsePacketSerializer::serializeResponse(response, CREATE_ROOM_RESPONSE);
-    res.newHandler = this;
+    res.newHandler = m_handlerFactory.createRoomAdminRequestHandler(roomId, m_user);
     std::cout << "roomcreated";
     return res;
 }

@@ -8,7 +8,7 @@
         Background="#1E1E2E">
     
     <Grid Background="#1E1E2E">
-
+        
         <Border Width="900"
             Height="600"
             Background="#2A2A40"

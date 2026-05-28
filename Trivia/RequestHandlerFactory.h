@@ -5,8 +5,12 @@
 #include "MenuRequestHandler.h"
 #include "RoomManager.h"
 #include "StatisticsManager.h"
+#include "RoomMemberRequestHandler.h"
+#include "RoomAdminRequestHandler.h"
 
 class MenuRequestHandler;
+class RoomMemberRequestHandler;
+class RoomAdminRequestHandler;
 
 class RequestHandlerFactory
 {
@@ -20,6 +24,9 @@ public:
 	MenuRequestHandler* createMenuRequestHandler(const LoggedUser& user);
 	StatisticsManager& getStatisticsManager();
 	RoomManager& getRoomManager();
+
+	RoomMemberRequestHandler* createRoomMemberRequestHandler(unsigned int roomId, const LoggedUser& user);
+	RoomAdminRequestHandler* createRoomAdminRequestHandler(unsigned int roomId, const LoggedUser& user);
 
 private:
 	IDatabase& m_database;

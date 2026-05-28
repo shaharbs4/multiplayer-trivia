@@ -23,6 +23,13 @@ namespace TriviaClient.ViewModels
             CurrentView = new LoginViewModel(this);
             Communicator = new Communicator("127.0.0.1", Constants.PORT);
         }
+        public void OnWindowClosing()
+        {
+            if (CurrentView is RoomLobbyViewModel roomLobbyViewModel)
+            {
+                roomLobbyViewModel.LeaveRoom();
+            }
+        }
 
         public void ShowSignup()
         {
@@ -49,9 +56,9 @@ namespace TriviaClient.ViewModels
             CurrentView = new JoinRoomViewModel(this);
         }
 
-        public void ShowRoomLobby(uint selectedRoomID)
+        public void ShowRoomLobby(uint selectedRoomID, bool isAdmin)
         {
-            CurrentView = new RoomLobbyViewModel(this, selectedRoomID);
+            CurrentView = new RoomLobbyViewModel(this, selectedRoomID, isAdmin);
         }
 
         public void ShowPersonalStatistics()
