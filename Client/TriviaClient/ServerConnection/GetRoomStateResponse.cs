@@ -9,7 +9,7 @@ namespace TriviaClient.ServerConnection
 {
     internal class GetRoomStateResponse
     {
-        public uint Status {  get; set; }
+        public uint Status { get; set; }
         public bool HasGameBegun { get; set; }
         public List<string> Players { get; set; } = new List<string>();
         public uint QuestionCount { get; set; }
