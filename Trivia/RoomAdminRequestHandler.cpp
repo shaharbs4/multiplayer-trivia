@@ -28,7 +28,7 @@ RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& requestI
 	default:
 		break;
 	}
-	return res;;
+	return res;
 }
 
 RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& requestInfo)
