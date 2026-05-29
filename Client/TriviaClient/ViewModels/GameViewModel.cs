@@ -61,7 +61,16 @@ namespace TriviaClient.ViewModels
             set => UpdateProperty(ref _answer4, value);
         }
 
-        public Command AnswerCommand { get; }
+        private int _selectedAnswer;
+        public int SelectedAnswer
+        {
+            get => _selectedAnswer;
+            set => UpdateProperty(ref _selectedAnswer, value);
+        }
+        public Command Answer1Command { get; }
+        public Command Answer2Command { get; }
+        public Command Answer3Command { get; }
+        public Command Answer4Command { get; }
 
         public GameViewModel(MainViewModel mainViewModel)
         {
@@ -77,14 +86,27 @@ namespace TriviaClient.ViewModels
             Answer3 = "Paris";
             Answer4 = "Rome";
 
-            AnswerCommand = new Command(SendAnswer);
+            SelectedAnswer = -1; // init to nothing selected
+
+            Answer1Command = new Command(() => SelectAnswer(1));
+            Answer2Command = new Command(() => SelectAnswer(2));
+            Answer3Command = new Command(() => SelectAnswer(3));
+            Answer4Command = new Command(() => SelectAnswer(4));
         }
 
-        private void SendAnswer(/*object parameter*/)
+        private void SelectAnswer(int answerNumber)
         {
-            //string answerNumberText = parameter.ToString();
 
-            //int answerNumber = int.Parse(answerNumberText);
+        }
+        private void SendSelectedAnswer() // called when timer ends
+        {
+            if (SelectedAnswer == -1)
+            {
+                // no answer was selected.
+                return;
+            }
+
+            // else i send the server the answer
         }
     }
 }
