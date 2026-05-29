@@ -63,12 +63,15 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <TextBlock Grid.Column="0"
+                    <Border Grid.Column="0"
+                            Style="{StaticResource GameStatusBadgeStyle}">
+                        <TextBlock                                
                                Text="TRIVIA ARENA"
                                Foreground="#00E5FF"
                                FontSize="22"
                                FontWeight="Bold"
                                VerticalAlignment="Center"/>
+                    </Border>
 
                     <Border Grid.Column="2"
                             Style="{StaticResource GameStatusBadgeStyle}">
@@ -82,7 +85,7 @@
                             Style="{StaticResource GameStatusBadgeStyle}">
                         <TextBlock Text="{Binding TimerText}"
                                    Foreground="#FF4DA6"
-                                   FontSize="15"
+                                   FontSize="30"
                                    FontWeight="Bold"/>
                     </Border>
 
