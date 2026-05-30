@@ -1,8 +1,9 @@
 #include "Game.h"
+#include "SqliteDatabase.h"
 
 static unsigned int nextGameId = 1;//Game id
 
-Game::Game(std::vector<const LoggedUser&> players):
+Game::Game(const std::vector<std::string>& players):
 	m_gameId(nextGameId++)
 {
 	GameData defaultGameData {};
@@ -12,17 +13,16 @@ Game::Game(std::vector<const LoggedUser&> players):
 	}
 }
 
-Question Game::getQuestionForUser(const LoggedUser& user)
+Question Game::getQuestionForUser()
 {
-	std::lock_guard<std::mutex> lock(m_lockGame);
-	return m_players.at(user).currentQuestion;
+	
 }
 
 void Game::submitAnswer()
 {
 }
 
-void Game::removePlayer(const LoggedUser& user)
+void Game::removePlayer(const std::string& user)
 {
 	std::lock_guard<std::mutex> lock(m_lockGame);
 	auto it = std::find(m_players.begin(), m_players.end(), user);
@@ -30,4 +30,9 @@ void Game::removePlayer(const LoggedUser& user)
 	{
 		m_players.erase(it);
 	}
+}
+
+unsigned int Game::getGameId() const
+{
+	return m_gameId;
 }

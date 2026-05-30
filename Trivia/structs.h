@@ -226,6 +226,18 @@ struct GameData
 	unsigned int averageAnswerTime;
 };
 
+struct Question
+{
+	std::string difficulty;
+	std::string category;
+	std::string question;
+	std::string correctAnswer;
+	std::string incorrectAnswer1;
+	std::string incorrectAnswer2;
+	std::string incorrectAnswer3;
+};
+
+
 enum CODES
 {
 	//responses

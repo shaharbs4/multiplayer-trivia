@@ -8,16 +8,18 @@
 class Game
 {
 public:
-	Game(std::vector<const LoggedUser&> players);
+	Game(const std::vector<std::string>& players);
 	~Game() = default;
 
-	Question getQuestionForUser(const LoggedUser& user);
+	Question getQuestionForUser();
 	void submitAnswer();
-	void removePlayer(const LoggedUser& user);
+	void removePlayer(const std::string& user);
+	unsigned int getGameId() const;
+	const std::map<std::string, GameData>& getPlayersData() const;
 
 private:
 	std::vector<Question> m_questions;
-	std::map<LoggedUser, GameData> m_players;
+	std::map<std::string, GameData> m_players;
 	unsigned int m_gameId;
 	std::mutex m_lockGame;//to protect the game data when multiple players are playing and submitting answers at the same time
 
