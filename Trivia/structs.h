@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include "json.hpp"
+#include "Question.h"
 
 class IRequestHandler;
 
@@ -216,18 +217,6 @@ struct GetGameResultsResponse
 	std::vector<PlayerResults> results;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetGameResultsResponse, status, results)// this automatically generates to_json and from_json functions for custom types
-
-
-struct Question
-{
-	std::string difficulty;
-	std::string category;
-	std::string question;
-	std::string correctAnswer;
-	std::string incorrectAnswer1;
-	std::string incorrectAnswer2;
-	std::string incorrectAnswer3;
-};
 
 struct GameData
 {

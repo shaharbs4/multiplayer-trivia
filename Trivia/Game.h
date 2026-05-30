@@ -3,6 +3,7 @@
 #include "LoggedUser.h"
 #include "SqliteDatabase.h"
 #include <mutex>
+#include "Question.h"
 
 class Game
 {
@@ -12,7 +13,7 @@ public:
 
 	Question getQuestionForUser(const LoggedUser& user);
 	void submitAnswer();
-	void removePlayer();
+	void removePlayer(const LoggedUser& user);
 
 private:
 	std::vector<Question> m_questions;

@@ -12,3 +12,22 @@ Game::Game(std::vector<const LoggedUser&> players):
 	}
 }
 
+Question Game::getQuestionForUser(const LoggedUser& user)
+{
+	std::lock_guard<std::mutex> lock(m_lockGame);
+	return m_players.at(user).currentQuestion;
+}
+
+void Game::submitAnswer()
+{
+}
+
+void Game::removePlayer(const LoggedUser& user)
+{
+	std::lock_guard<std::mutex> lock(m_lockGame);
+	auto it = std::find(m_players.begin(), m_players.end(), user);
+	if (it != m_players.end())
+	{
+		m_players.erase(it);
+	}
+}

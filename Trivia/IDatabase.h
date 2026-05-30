@@ -3,6 +3,7 @@
 #include <vector>
 #include <list>
 #include "structs.h"
+#include "Question.h"
 
 class IDatabase
 {
@@ -20,4 +21,6 @@ public:
 	virtual int getNumOfTotalAnswers(const std::string& username) = 0;
 	virtual int getNumOfPlayerGames(const std::string& username) = 0;
 	virtual std::vector<std::pair<std::string, double>> getHighScores() = 0;
+	//v4 methods
+	virtual void submitGameStatistics(const std::string& username, const GameData& gameData) = 0;
 };
