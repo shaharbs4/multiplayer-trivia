@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using TriviaClient.Utils;
 using TriviaClient.ServerConnection;
+using System.Windows;
 
 namespace TriviaClient.ViewModels
 {
@@ -14,7 +15,6 @@ namespace TriviaClient.ViewModels
     {
         private MainViewModel _main;
         public ICommand BackCommand { get; }
-        public ICommand RefreshCommand { get; }
         public ICommand JoinSelectedRoomCommand { get; }
 
         private RoomData? _selectedRoom;
@@ -23,38 +23,46 @@ namespace TriviaClient.ViewModels
             get => _selectedRoom;
             set => UpdateProperty(ref _selectedRoom, value);
         }
+        private bool _running = true;
 
-        public ObservableCollection<RoomData> Rooms { get; }
+        public ObservableCollection<RoomData> Rooms { get; } = new ObservableCollection<RoomData>();
         public JoinRoomViewModel(MainViewModel main)
         {
             _main = main;
-            BackCommand = new Command(() => _main.ShowMainMenu());
-            RefreshCommand = new Command(Refresh);
+            BackCommand = new Command(() => { _main.ShowMainMenu(); _running = false; }); // back command turns of running so that the upddating thread stops working
             JoinSelectedRoomCommand = new Command(JoinRoom);
 
-            Rooms = new ObservableCollection<RoomData>();
-            GetRoomsResponse getRoomsResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomsResponse>(CODES.GET_ROOMS_REQUEST, new EmptyRequest());
-            foreach (RoomData roomData in getRoomsResponse.Rooms)
+            Thread updateGetRoomsThread = new Thread(UpdateGetRoooms);
+            updateGetRoomsThread.IsBackground = true;
+            updateGetRoomsThread.Start();
+        }
+
+        public void UpdateGetRoooms()
+        {
+            while (_running)
             {
-                if (roomData.Status == Constants.FAIL) // only if the room in inactive he can join
+                GetRoomsResponse getRoomsResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomsResponse>(CODES.GET_ROOMS_REQUEST, new EmptyRequest());
+                Application.Current.Dispatcher.Invoke(() =>
                 {
-                    Rooms.Add(roomData);
-                }
-                
+                    Rooms.Clear();
+                    foreach (RoomData roomData in getRoomsResponse.Rooms)
+                    {
+                        if (roomData.Status == Constants.FAIL) // only if the room in inactive he can join
+                        {
+                            Rooms.Add(roomData);
+                        }
+                    }
+                });
+
+                Thread.Sleep(3000); // updates every 3 seconds
             }
         }
-
-        public void Refresh()
-        {
-            _main.ShowJoinRoom();
-            //System.Windows.MessageBox.Show("refresh not implemented yet!");// will be replaced with refresh implementation
-        }
-
         public void JoinRoom()
         {
             if (SelectedRoom != null) // only if he actually selected
             {
                 // first he has to join the room
+                
                 JoinRoomRequest joinRoomRequest = new JoinRoomRequest();
                 joinRoomRequest.RoomId = SelectedRoom.Id;
                 StatusResponse joinRoomResponse = _main.Communicator.SendRequest<JoinRoomRequest, StatusResponse>(CODES.JOIN_ROOM_REQUEST, joinRoomRequest);
@@ -64,6 +72,7 @@ namespace TriviaClient.ViewModels
                 }
                 else
                 {
+                    _running = false; // updating thread will stop
                     _main.ShowRoomLobby(SelectedRoom.Id, false);
                 }
             }
