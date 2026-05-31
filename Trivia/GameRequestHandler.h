@@ -15,8 +15,15 @@ public:
 
 
 private:
-	Game m_game;
+	unsigned int m_gameID;
 	std::string m_user;
 	GameManager& m_gameManager;
 	RequestHandlerFactory& m_handlerFactory;
+
+	RequestResult getQuestion(const RequestInfo& requestInfo);
+	RequestResult submitAnswer(const RequestInfo& requestInfo);
+	RequestResult getGameResults(const RequestInfo& requestInfo);
+	RequestResult leaveGame(const RequestInfo& requestInfo);
+
+
 };
