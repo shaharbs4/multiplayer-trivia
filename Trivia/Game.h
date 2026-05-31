@@ -15,7 +15,7 @@ public:
 	int submitAnswer(const std::string& username);
 	void removePlayer(const std::string& user);
 	unsigned int getGameId() const;
-	const std::vector<GameData>& getPlayersData();
+	std::vector<GameData> getPlayersData();
 
 private:
 	std::vector<Question> m_questions;

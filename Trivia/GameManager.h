@@ -9,14 +9,14 @@ class GameManager
 public:
 	GameManager(IDatabase& database);
 	~GameManager() = default;
-	void createGame(const RoomData& roomData);
+	void createGame(const Room& room);
 	void deleteGame(unsigned int gameId);
 	Question getQuestionForUser(const std::string& username, Game& game);
 	Game& getGame(unsigned int gameId);
 
 private:
 	IDatabase& m_database;
-	std::vector<Game> m_games;
+	std::vector<std::unique_ptr<Game>> m_games;
 	std::mutex m_lockGames;
 
 	void submitGameStatsToDB(Game& game);

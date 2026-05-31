@@ -5,22 +5,22 @@ GameManager::GameManager(IDatabase& database):
 {
 }
 
-void GameManager::createGame(const RoomData& roomData)
+void GameManager::createGame(const Room& room)
 {
-	Room room(roomData);
 	std::vector<std::string> players = room.getAllUsers();
-	Game game(players);
+
 	std::lock_guard<std::mutex> lock(m_lockGames);
-	m_games.push_back(game);
+
+	m_games.push_back(std::make_unique<Game>(players));
 }
 
 void GameManager::deleteGame(unsigned int gameId)
 {
 	std::lock_guard<std::mutex> lock(m_lockGames);
-	auto it = std::find_if(m_games.begin(), m_games.end(), [gameId](const Game& game) { return game.getGameId() == gameId; });//find the game with the given id
+	auto it = std::find_if(m_games.begin(), m_games.end(), [gameId](const std::unique_ptr<Game>& game) { return game->getGameId() == gameId; });//find the game with the given id
 	if (it != m_games.end())
 	{
-		submitGameStatsToDB(*it);//submit the game statistics to the database before deleting the game
+		submitGameStatsToDB(**it);//submit the game statistics to the database before deleting the game
 		m_games.erase(it);
 	}
 }
@@ -35,11 +35,11 @@ Question GameManager::getQuestionForUser(const std::string& username, Game& game
 Game& GameManager::getGame(unsigned int gameId)
 {
 	std::lock_guard<std::mutex> lock(m_lockGames);
-	auto it = std::find_if(m_games.begin(), m_games.end(), [gameId](const Game& game) { return game.getGameId() == gameId; });
+	auto it = std::find_if(m_games.begin(), m_games.end(), [gameId](const std::unique_ptr<Game>& game) { return game->getGameId() == gameId; });
 	if (it == m_games.end())
 		throw std::runtime_error("Game not found");
 
-	return *it;
+	return **it;
 }
 
 void GameManager::submitGameStatsToDB(Game& game)
