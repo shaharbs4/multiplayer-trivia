@@ -220,21 +220,11 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetGameResultsResponse, status, results)// th
 
 struct GameData
 {
+	std::string username;
 	Question currentQuestion;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
 	unsigned int averageAnswerTime;
-};
-
-struct Question
-{
-	std::string difficulty;
-	std::string category;
-	std::string question;
-	std::string correctAnswer;
-	std::string incorrectAnswer1;
-	std::string incorrectAnswer2;
-	std::string incorrectAnswer3;
 };
 
 

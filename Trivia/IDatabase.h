@@ -22,5 +22,5 @@ public:
 	virtual int getNumOfPlayerGames(const std::string& username) = 0;
 	virtual std::vector<std::pair<std::string, double>> getHighScores() = 0;
 	//v4 methods
-	virtual void submitGameStatistics(const std::string& username, const GameData& gameData) = 0;
+	virtual void submitGameStatistics(const GameData& gameData) = 0;
 };
