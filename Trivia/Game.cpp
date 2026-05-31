@@ -24,10 +24,19 @@ void Game::setQuestionForUser(const std::string& username, Question question)
 	m_questions.push_back(question);
 }
 
-int Game::submitAnswer(const std::string& username)
+int Game::submitAnswer(const std::string& username, const SubmitAnswerRequest& submitAnswerRequest)
 {
 	std::lock_guard<std::mutex> lock(m_lockGame);
-	return m_players.at(username).currentQuestion.getCorrectAnswerID();
+	unsigned int oldQuestionCount = m_players.at(username).correctAnswerCount + m_players.at(username).wrongAnswerCount;
+	m_players.at(username).averageAnswerTime = (m_players.at(username).averageAnswerTime * oldQuestionCount + submitAnswerRequest.answerTime) / (oldQuestionCount + 1);
+
+	unsigned int correctId = m_players.at(username).currentQuestion.getCorrectAnswerID();
+	if (submitAnswerRequest.answerId == correctId)
+		m_players.at(username).correctAnswerCount++;
+	else
+		m_players.at(username).wrongAnswerCount++;
+
+	return correctId;
 }
 
 void Game::removePlayer(const std::string& user)
