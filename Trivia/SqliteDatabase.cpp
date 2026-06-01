@@ -1,5 +1,7 @@
 #include "SqliteDatabase.h"
 #include <iostream>
+#include <algorithm>
+#include <random>
 
 int callback(void* data, int argc, char** argv, char**)
 {
@@ -176,25 +178,36 @@ bool SqliteDatabase::addNewUser(const std::string& userName, const std::string& 
     return true;
 }
 
+
 std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
 {
     std::list<Question> output;
 
-    std::string sqlStatemet = "SELECT DIFFICULTY, CATEGORY, QUESTION, CORRECT_ANSWER, INCORRECT_ANSWER1, INCORRECT_ANSWER2, INCORRECT_ANSWER3 FROM QUESTIONS ORDER BY RANDOM() LIMIT " + std::to_string(count) + ";"; // ORDER BY RANDOM() means it gives random questions
+    std::string sqlStatemet = "SELECT QUESTION, CORRECT_ANSWER, INCORRECT_ANSWER1, INCORRECT_ANSWER2, INCORRECT_ANSWER3 FROM QUESTIONS ORDER BY RANDOM() LIMIT " + std::to_string(count) + ";";
     Table questions = sqlGet(sqlStatemet.c_str());
-    for (const auto& question : questions)
+
+    std::random_device rd;
+    std::mt19937 gen(rd());
+
+    for (const auto& row : questions)
     {
-        output.push_back(
-            Question{
-                question[0],
-                question[1],
-                question[2],
-                question[3],
-                question[4],
-                question[5],
-                question[6],
-            }
-            );
+        std::string questionText = row[0];
+        std::string correctAnswer = row[1];
+
+        std::vector<std::string> answers =
+        {
+            row[1],
+            row[2],
+            row[3],
+            row[4]
+        };
+
+        std::shuffle(answers.begin(), answers.end(), gen);//shuffle the answers
+
+        int correctAnswerId = std::find(answers.begin(), answers.end(), correctAnswer) - answers.begin();//find the correct answer id
+
+        Question question(questionText, answers, correctAnswerId);
+        output.push_back(question);
     }
     return output;
 }
@@ -280,5 +293,18 @@ std::vector<std::pair<std::string, double>> SqliteDatabase::getHighScores()
     }
 
     return result;
+}
+
+void SqliteDatabase::submitGameStatistics(const GameData& gameData)
+{
+    std::string sqlStatement = 
+        "UPDATE STATISTICS"
+		"SET TOTAL_ANSWERED = TOTAL_ANSWERED + " + std::to_string(gameData.correctAnswerCount + gameData.wrongAnswerCount) + ", "
+		"CORRECTLY_ANSWERED = CORRECTLY_ANSWERED + " + std::to_string(gameData.correctAnswerCount) + ", "
+		"AVG_ANSWER_TIME = (AVG_ANSWER_TIME * GAMES_COUNT + " + std::to_string(gameData.averageAnswerTime) + ") / (GAMES_COUNT + 1), "
+		"GAMES_COUNT = GAMES_COUNT + 1 "
+        "WHERE USERNAME = '" + gameData.username + "';";
+
+	sqlSet(sqlStatement.c_str());
 }
 
