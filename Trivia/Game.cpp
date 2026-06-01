@@ -56,6 +56,11 @@ void Game::removePlayer(const std::string& user)
 	}
 }
 
+bool Game::isRoomEmpty() const
+{
+	return m_players.empty();
+}
+
 unsigned int Game::getGameId() const
 {
 	return m_gameId;

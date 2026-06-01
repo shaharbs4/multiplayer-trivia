@@ -86,7 +86,11 @@ RequestResult GameRequestHandler::leaveGame(const RequestInfo& requestInfo)
 	LeaveGameResponse leaveGameResponse;
 	m_gameManager.getGame(m_gameID).removePlayer(m_user);
 	m_handlerFactory.getRoomManager().getRoom(m_gameID).removeUser(m_user);
+	if (m_gameManager.getGame(m_gameID).isRoomEmpty())//if the game is empty after the user left- delete the game
+	{
+		m_gameManager.deleteGame(m_gameID); // this will also submit the game statistics to the database
+	}
 	res.response = JsonResponsePacketSerializer::serializeResponse(leaveGameResponse, LEAVE_GAME_RESPONSE);
-	res.newHandler = m_handlerFactory.createMenuRequestHandler(m_user);
+	res.newHandler = m_handlerFactory.createMenuRequestHandler(m_user); // after leaving the game the user goes back to the menu
 	return res;
 }
