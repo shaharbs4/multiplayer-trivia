@@ -53,13 +53,13 @@ RequestResult GameRequestHandler::getQuestion(const RequestInfo& requestInfo)
 
 RequestResult GameRequestHandler::submitAnswer(const RequestInfo& requestInfo)
 {
-	//RequestResult res;
-	//SubmitAnswerRequest submitAnswerRequest = JsonRequestPacketDeserializer::deserializeRequest<SubmitAnswerRequest>(requestInfo.buffer);
-	//SubmitAnswerResponse submitAnswerResponse = { Status::SUCCESS, m_gameManager.getGame(m_gameID).submitAnswer(m_user, submitAnswerRequest) };
+	RequestResult res;
+	SubmitAnswerRequest submitAnswerRequest = JsonRequestPacketDeserializer::deserializeRequest<SubmitAnswerRequest>(requestInfo.buffer);
+	SubmitAnswerResponse submitAnswerResponse = { Status::SUCCESS, m_gameManager.getGame(m_gameID).submitAnswer(m_user, submitAnswerRequest) };
 
-	//res.response = JsonResponsePacketSerializer::serializeResponse(submitAnswerResponse, SUBMIT_ANSWER_RESPONSE);
-	//res.newHandler = this;
-	//return res;
+	res.response = JsonResponsePacketSerializer::serializeResponse(submitAnswerResponse, SUBMIT_ANSWER_RESPONSE);
+	res.newHandler = this;
+	return res;
 }
 
 RequestResult GameRequestHandler::getGameResults(const RequestInfo& requestInfo)
