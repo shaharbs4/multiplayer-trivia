@@ -27,8 +27,10 @@ RequestResult GameRequestHandler::handleRequest(const RequestInfo& requestInfo)
 		case LEAVE_GAME_REQUEST:
 			res = leaveGame(requestInfo);
 			break;
-		default: // already checked in isRequestRelevant
+		default:
+			break;// already checked in isRequestRelevant
 	}
+	return res;
 }
 
 RequestResult GameRequestHandler::getQuestion(const RequestInfo& requestInfo)
@@ -44,7 +46,7 @@ RequestResult GameRequestHandler::getQuestion(const RequestInfo& requestInfo)
 	{
 		answersmap.insert({ index, *it });
 	}
-	GetQuestionResponse getQuestionResponse = { Status::SUCCESS, currentQuestion.getQuestion(), answersmap };
+	getQuestionResponse = { Status::SUCCESS, currentQuestion.getQuestion(), answersmap };
 
 	res.response = JsonResponsePacketSerializer::serializeResponse(getQuestionResponse, GET_QUESTION_RESPONSE);
 	res.newHandler = this;
@@ -64,8 +66,19 @@ RequestResult GameRequestHandler::submitAnswer(const RequestInfo& requestInfo)
 
 RequestResult GameRequestHandler::getGameResults(const RequestInfo& requestInfo)
 {
-	return RequestResult();
-}
+	RequestResult res;
+	GetGameResultsResponse getGameResultsResponse;
+	getGameResultsResponse.status == Status::SUCCESS;
+	std::vector<PlayerResults> playerResults;
+	for (const GameData& gamedata : m_gameManager.getGame(m_gameID).getPlayersData())
+	{
+		playerResults.push_back({ gamedata.username, gamedata.correctAnswerCount, gamedata.wrongAnswerCount, gamedata.averageAnswerTime });
+	}
+	getGameResultsResponse.results = playerResults;
+	res.response = JsonResponsePacketSerializer::serializeResponse(getGameResultsResponse, GET_GAME_RESULTS_RESPONSE);
+	res.newHandler = this;
+	return res;
+}    
 
 RequestResult GameRequestHandler::leaveGame(const RequestInfo& requestInfo)
 {
