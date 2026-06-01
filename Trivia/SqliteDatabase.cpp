@@ -178,14 +178,6 @@ bool SqliteDatabase::addNewUser(const std::string& userName, const std::string& 
     return true;
 }
 
-// Pseudocode plan:
-// 1. The error is caused by calling Question(questions[0], answers, 1) where questions[0] is a vector<string>,
-//    but the Question constructor expects (const std::string&, const std::vector<std::string>&, int).
-// 2. In the getQuestions method, for each question row, extract the question text and answers from the row.
-// 3. Construct the answers vector: correct answer and incorrect answers.
-// 4. Call the Question constructor with the question text, answers vector, and correct answer index (always 0 if correct answer is first).
-// 5. Push the constructed Question to the output list.
-
 std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
 {
     std::list<Question> output;
