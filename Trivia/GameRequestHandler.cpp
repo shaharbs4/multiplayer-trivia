@@ -33,12 +33,33 @@ RequestResult GameRequestHandler::handleRequest(const RequestInfo& requestInfo)
 
 RequestResult GameRequestHandler::getQuestion(const RequestInfo& requestInfo)
 {
-	return RequestResult();
+	RequestResult res;
+	GetQuestionResponse getQuestionResponse;
+
+	Question currentQuestion = m_gameManager.getQuestionForUser(m_user, m_gameManager.getGame(m_gameID));
+	std::vector<std::string> answersVec = currentQuestion.getPossibleAnswers();
+	std::map<unsigned int, std::string> answersmap;
+	int index = 1;
+	for (auto it = answersVec.begin(); it != answersVec.end(); it++, index++)
+	{
+		answersmap.insert({ index, *it });
+	}
+	GetQuestionResponse getQuestionResponse = { Status::SUCCESS, currentQuestion.getQuestion(), answersmap };
+
+	res.response = JsonResponsePacketSerializer::serializeResponse(getQuestionResponse, GET_QUESTION_RESPONSE);
+	res.newHandler = this;
+	return res;
 }
 
 RequestResult GameRequestHandler::submitAnswer(const RequestInfo& requestInfo)
 {
-	return RequestResult();
+	//RequestResult res;
+	//SubmitAnswerRequest submitAnswerRequest = JsonRequestPacketDeserializer::deserializeRequest<SubmitAnswerRequest>(requestInfo.buffer);
+	//SubmitAnswerResponse submitAnswerResponse = { Status::SUCCESS, m_gameManager.getGame(m_gameID).submitAnswer(m_user, submitAnswerRequest) };
+
+	//res.response = JsonResponsePacketSerializer::serializeResponse(submitAnswerResponse, SUBMIT_ANSWER_RESPONSE);
+	//res.newHandler = this;
+	//return res;
 }
 
 RequestResult GameRequestHandler::getGameResults(const RequestInfo& requestInfo)
