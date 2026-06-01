@@ -69,7 +69,6 @@ struct SubmitAnswerRequest
 	unsigned int answerTime;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerRequest, answerId, answerTime) // this automatically generates to_json and from_json functions for custom types
-
 struct LoginResponse
 {
 	Status status;
