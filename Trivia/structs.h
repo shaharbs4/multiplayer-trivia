@@ -66,9 +66,9 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomRequest, roomName, maxUsers, questi
 struct SubmitAnswerRequest
 {
 	unsigned int answerId;
+	unsigned int answerTime;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerRequest, answerId) // this automatically generates to_json and from_json functions for custom types
-
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerRequest, answerId, answerTime) // this automatically generates to_json and from_json functions for custom types
 struct LoginResponse
 {
 	Status status;

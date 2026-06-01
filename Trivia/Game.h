@@ -12,7 +12,7 @@ public:
 	~Game() = default;
 
 	void setQuestionForUser(const std::string& username, Question question);
-	int submitAnswer(const std::string& username);
+	int submitAnswer(const std::string& username, const SubmitAnswerRequest& submitAnswerRequest);
 	void removePlayer(const std::string& user);
 	unsigned int getGameId() const;
 	std::vector<GameData> getPlayersData();
