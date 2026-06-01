@@ -7,7 +7,7 @@ GameManager::GameManager(IDatabase& database):
 
 void GameManager::createGame(const Room& room)
 {
-	std::vector<std::string> players = room.getAllUsers();
+	std::vector<std::string> players = room.getAllUsers();	
 
 	std::lock_guard<std::mutex> lock(m_lockGames);
 

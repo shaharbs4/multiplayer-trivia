@@ -13,6 +13,11 @@ Game::Game(const std::vector<std::string>& players):
 	}
 }
 
+unsigned int Game::getNextGameId()
+{
+	return Game::nextGameId;
+}
+
 void Game::setQuestionForUser(const std::string& username, Question question)
 {
 	std::lock_guard<std::mutex> lock(m_lockGame);
@@ -51,6 +56,11 @@ void Game::removePlayer(const std::string& user)
 	}
 }
 
+bool Game::isRoomEmpty() const
+{
+	return m_players.empty();
+}
+
 unsigned int Game::getGameId() const
 {
 	return m_gameId;
@@ -68,3 +78,5 @@ std::vector<GameData> Game::getPlayersData()
 	}
 	return data;
 }
+
+

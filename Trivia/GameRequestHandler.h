@@ -8,7 +8,7 @@
 class GameRequestHandler : public IRequestHandler
 {
 public:
-	GameRequestHandler(const Game& game, const std::string& user, GameManager& gameManager, RequestHandlerFactory& handlerFactory);
+	GameRequestHandler(unsigned int gameID, const std::string& user, GameManager& gameManager, RequestHandlerFactory& handlerFactory);
 	~GameRequestHandler() override = default;
 	bool isRequestRelevant(const RequestInfo& requestInfo) override;
 	RequestResult handleRequest(const RequestInfo& requestInfo) override;

@@ -49,7 +49,7 @@ RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& requestInfo)
 	m_roomManager.getRoom(m_roomId).setData(roomData);
 	StartGameResponse response = { Status::SUCCESS };
 	res.response = JsonResponsePacketSerializer::serializeResponse(response, START_GAME_RESPONSE);
-	res.newHandler = this; // will change later to handler of in game
+	res.newHandler = m_handlerFactory.createGameRequestHandler(LoggedUser(m_user));
 	return res;
 }
 

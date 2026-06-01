@@ -178,7 +178,6 @@ bool SqliteDatabase::addNewUser(const std::string& userName, const std::string& 
     return true;
 }
 
-
 std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
 {
     std::list<Question> output;
