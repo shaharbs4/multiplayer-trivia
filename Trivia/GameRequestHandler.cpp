@@ -82,5 +82,11 @@ RequestResult GameRequestHandler::getGameResults(const RequestInfo& requestInfo)
 
 RequestResult GameRequestHandler::leaveGame(const RequestInfo& requestInfo)
 {
-	return RequestResult();
+	RequestResult res;
+	LeaveGameResponse leaveGameResponse;
+	m_gameManager.getGame(m_gameID).removePlayer(m_user);
+	m_handlerFactory.getRoomManager().getRoom(m_gameID).removeUser(m_user);
+	res.response = JsonResponsePacketSerializer::serializeResponse(leaveGameResponse, LEAVE_GAME_RESPONSE);
+	res.newHandler = m_handlerFactory.createMenuRequestHandler(m_user);
+	return res;
 }
