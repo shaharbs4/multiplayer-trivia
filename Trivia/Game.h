@@ -16,7 +16,7 @@ public:
 	void removePlayer(const std::string& user);
 	unsigned int getGameId() const;
 	std::vector<GameData> getPlayersData();
-
+	static unsigned int getNextGameId();
 private:
 	std::vector<Question> m_questions;
 	std::map<std::string, GameData> m_players;
