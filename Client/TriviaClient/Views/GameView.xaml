@@ -75,7 +75,7 @@
 
                     <Border Grid.Column="2"
                             Style="{StaticResource GameStatusBadgeStyle}">
-                        <TextBlock Text="{Binding QuestionProgressText}"
+                        <TextBlock Text="{Binding QuestionProgress}"
                                    Foreground="#F5F5F5"
                                    FontSize="15"
                                    FontWeight="SemiBold"/>
@@ -83,7 +83,7 @@
 
                     <Border Grid.Column="1"
                             Style="{StaticResource GameStatusBadgeStyle}">
-                        <TextBlock Text="{Binding TimerText}"
+                        <TextBlock Text="{Binding TimeLeft, StringFormat={}{0}s}"
                                    Foreground="#FF4DA6"
                                    FontSize="30"
                                    FontWeight="Bold"/>

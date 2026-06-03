@@ -5,6 +5,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using TriviaClient.Utils;
+using System.Timers;
+using System.Threading;
 
 namespace TriviaClient.ViewModels
 {
@@ -12,18 +14,18 @@ namespace TriviaClient.ViewModels
     {
         private MainViewModel _mainViewModel;
 
-        private string _questionProgressText;
-        public string QuestionProgressText
+        private string _questionProgress;
+        public string QuestionProgress
         {
-            get => _questionProgressText;
-            set => UpdateProperty(ref _questionProgressText, value);
+            get => _questionProgress;
+            set => UpdateProperty(ref _questionProgress, value);
         }
 
-        private string _timerText;
-        public string TimerText
+        private int _timeLeft;
+        public int TimeLeft
         {
-            get => _timerText;
-            set => UpdateProperty(ref _timerText, value);
+            get => _timeLeft;
+            set => UpdateProperty(ref _timeLeft, value);
         }
 
         private string _questionText;
@@ -67,17 +69,31 @@ namespace TriviaClient.ViewModels
             get => _selectedAnswer;
             set => UpdateProperty(ref _selectedAnswer, value);
         }
+        private uint _currentQuestionNumber;
+        public uint CurrentQuestionNumber
+        {
+            get => _currentQuestionNumber;
+            set => UpdateProperty(ref _currentQuestionNumber, value);
+        }
+        private uint _questionsCount;
+        public uint QuestionsCount
+        {
+            get => _questionsCount;
+            set => UpdateProperty(ref _questionsCount, value);
+        }
         public Command Answer1Command { get; }
         public Command Answer2Command { get; }
         public Command Answer3Command { get; }
         public Command Answer4Command { get; }
 
-        public GameViewModel(MainViewModel mainViewModel)
+        private System.Timers.Timer aTimer;
+        public GameViewModel(MainViewModel mainViewModel, uint timePerQuestion, uint numOfQuestion)
         {
             _mainViewModel = mainViewModel;
-
-            QuestionProgressText = "Question 4 / 10";
-            TimerText = "12s";
+            CurrentQuestionNumber = 1;
+            QuestionsCount = numOfQuestion; // max questions
+            UpdateQuestionProgress();
+            TimeLeft = 10;
 
             QuestionText = "What is the capital city of France?";
 
@@ -92,13 +108,47 @@ namespace TriviaClient.ViewModels
             Answer2Command = new Command(() => SelectAnswer(2));
             Answer3Command = new Command(() => SelectAnswer(3));
             Answer4Command = new Command(() => SelectAnswer(4));
+
+            // 1. Initialize the timer with a 2-second interval (2000 milliseconds)
+            aTimer = new System.Timers.Timer(1000);
+            // 2. Hook up the Elapsed event for the timer
+            aTimer.Elapsed += UpdateTimer;
+
+            // 3. Set to true for repeating, false for a one-time event
+            aTimer.AutoReset = true;
+
+            // 4. Start the timer
+            aTimer.Start();
+            
+        }
+        private void UpdateQuestionProgress()
+        {
+            QuestionProgress = $"Question {CurrentQuestionNumber} / {QuestionsCount}";
         }
 
         private void SelectAnswer(int answerNumber)
         {
-
+            SelectedAnswer = answerNumber;
         }
-        private void SendSelectedAnswer() // called when timer ends
+        private void UpdateTimer(object sender, ElapsedEventArgs e)
+        {
+            //System.Windows.MessageBox.Show("func called");
+            TimeLeft--;
+            if (TimeLeft == 0)
+            {
+                Console.WriteLine("Timer ended");
+                aTimer.Stop();
+                aTimer.Dispose();
+                SendSelectedAnswer();
+
+                ////later: load next question here
+                //TimeLeft = 10;
+                //SelectedAnswer = -1;
+
+                //aTimer.Start();
+            }
+        }
+        private void SendSelectedAnswer() 
         {
             if (SelectedAnswer == -1)
             {

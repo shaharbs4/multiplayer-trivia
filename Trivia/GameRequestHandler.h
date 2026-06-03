@@ -5,6 +5,8 @@
 #include "JsonResponsePacketSerializer.h"
 #include "GameManager.h"
 
+class RequestHandlerFactory;
+
 class GameRequestHandler : public IRequestHandler
 {
 public:
