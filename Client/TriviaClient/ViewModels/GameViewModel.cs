@@ -21,8 +21,8 @@ namespace TriviaClient.ViewModels
             set => UpdateProperty(ref _questionProgress, value);
         }
 
-        private int _timeLeft;
-        public int TimeLeft
+        private uint _timeLeft;
+        public uint TimeLeft
         {
             get => _timeLeft;
             set => UpdateProperty(ref _timeLeft, value);
@@ -93,7 +93,7 @@ namespace TriviaClient.ViewModels
             CurrentQuestionNumber = 1;
             QuestionsCount = numOfQuestion; // max questions
             UpdateQuestionProgress();
-            TimeLeft = 10;
+            TimeLeft = timePerQuestion;
 
             QuestionText = "What is the capital city of France?";
 

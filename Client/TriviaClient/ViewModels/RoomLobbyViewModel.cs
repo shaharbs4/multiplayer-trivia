@@ -77,6 +77,7 @@ namespace TriviaClient.ViewModels
             _running = false;
 
             EmptyRequest emptyRequest = new EmptyRequest();
+            GetRoomStateResponse getRoomStateResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomStateResponse>(CODES.GET_ROOM_STATE_REQUEST, emptyRequest);
             StatusResponse startGameResponse = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.START_GAME_REQUEST, emptyRequest);
             if (startGameResponse.Status == Constants.FAIL)
             {
@@ -84,7 +85,6 @@ namespace TriviaClient.ViewModels
             }
             else
             {
-                GetRoomStateResponse getRoomStateResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomStateResponse>(CODES.GET_ROOM_STATE_REQUEST, emptyRequest);
                 _main.ShowGame(getRoomStateResponse.AnswerTimeout, getRoomStateResponse.QuestionCount);//game screen
             }
         }
@@ -133,7 +133,6 @@ namespace TriviaClient.ViewModels
                     {
                         _running = false;
                         _main.ShowGame(getRoomStateResponse.AnswerTimeout, getRoomStateResponse.QuestionCount);//game screen
-                        System.Windows.MessageBox.Show("Game Started!");//show message that game has started
                     });
                 }
                 Thread.Sleep(3000);//check every 3 seconds
