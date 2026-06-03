@@ -8,11 +8,13 @@
 #include "RoomMemberRequestHandler.h"
 #include "RoomAdminRequestHandler.h"
 #include "GameRequestHandler.h"
+#include "GameManager.h"
 
 class MenuRequestHandler;
 class RoomMemberRequestHandler;
 class RoomAdminRequestHandler;
 class GameRequestHandler;
+
 
 class RequestHandlerFactory
 {
