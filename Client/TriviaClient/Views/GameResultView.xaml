@@ -9,7 +9,7 @@
     <Grid Background="#1E1E2E">
 
         <Border Width="550"
-            Height="400"
+            Height="450"
             Background="#2A2A40"
             CornerRadius="20"
             HorizontalAlignment="Center"
@@ -26,11 +26,11 @@
                         BorderThickness="0"
                         Margin="400,10,10,0"
                         Command="{Binding BackCommand}"/>
-                
+
                 <TextBlock Text="GAME RESULT"
-                       FontSize="28"
+                       FontSize="38"
                        FontWeight="Bold"
-                       Foreground="White"
+                       Foreground="#F54242"
                        HorizontalAlignment="Center"
                        Margin="0,10,0,30"/>
 
@@ -40,6 +40,12 @@
                          Foreground="White"
                          BorderBrush="White"
                          BorderThickness="1">
+                    
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="IsHitTestVisible" Value="False"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
 
                     <ListBox.ItemTemplate>
                         <DataTemplate>
@@ -53,28 +59,28 @@
                                 <TextBlock Text="{Binding Username}"
                                            FontSize="20"
                                            FontWeight="Bold"
-                                           Foreground="White"/>
+                                           Foreground="#822222"/>
 
                                 <StackPanel Orientation="Horizontal"
                                             Margin="0,5,0,0">
 
-                                    <TextBlock Foreground="#CFCFEA"
+                                    <TextBlock Foreground="#cc8a27"
                                                FontSize="14"
                                                Text="{Binding CorrectAnswersCount, StringFormat='Correct answers: {0}'}"/>   
 
                                     <TextBlock Text=" | "
-                                               Foreground="#CFCFEA"
+                                               Foreground="#cc8a27"
                                                FontSize="14"/>
 
-                                    <TextBlock Foreground="#CFCFEA"
+                                    <TextBlock Foreground="#cc8a27"
                                                 FontSize="14"
                                                 Text="{Binding AverageAnswerTime, StringFormat='average answer time: {0}'}"/>
 
                                     <TextBlock Text=" | "
-                                               Foreground="#CFCFEA"
+                                               Foreground="#cc8a27"
                                                FontSize="14"/>
 
-                                    <TextBlock Foreground="#CFCFEA"
+                                    <TextBlock Foreground="#cc8a27"
                                                 FontSize="14"
                                                 Text="{Binding Score, StringFormat='score: {0}'}"/>
 
