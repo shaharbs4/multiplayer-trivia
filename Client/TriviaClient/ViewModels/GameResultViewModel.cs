@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -27,8 +28,15 @@ namespace TriviaClient.ViewModels
             _main = main;
             BackCommand = new Command(() => _main.ShowMainMenu());
 
-            foreach (PlayerResults playerResult in playerResults)
+            
+            foreach (PlayerResults playerResult in playerResults.OrderByDescending(p => p.Score))
+            {
                 Results.Add(playerResult);
+            }
+            for (int i = 0; i < Results.Count; i++)
+            {
+                Results[i].Rank = i + 1;
+            }
         }
     }
 }

@@ -36,6 +36,13 @@ namespace TriviaClient.ViewModels
                 WrongAnswersCount = 8,
                 AverageAnswerTime = 2
             });
+            Results.Add(new PlayerResults
+            {
+                Username = "aaaa",
+                CorrectAnswersCount = 20,
+                WrongAnswersCount = 7,
+                AverageAnswerTime = 5
+            });
             CurrentView = new GameResultViewModel(this, Results);
             //CurrentView = new LoginViewModel(this);
             Communicator = new Communicator("127.0.0.1", Constants.PORT);

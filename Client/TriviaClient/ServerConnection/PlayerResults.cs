@@ -27,5 +27,6 @@ namespace TriviaClient.ServerConnection
                 return (int)(accuracy * 800 + timeScore);
             }
         }
+        public int Rank { get; set; }
     }
 }
