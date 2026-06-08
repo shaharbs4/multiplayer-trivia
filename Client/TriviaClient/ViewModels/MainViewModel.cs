@@ -20,31 +20,7 @@ namespace TriviaClient.ViewModels
 
         public MainViewModel()
         {
-            List<PlayerResults> Results = new List<PlayerResults>();
-            Results.Add(new PlayerResults
-            {
-                Username = "Shahar",
-                CorrectAnswersCount = 6,
-                WrongAnswersCount = 6,
-                AverageAnswerTime = 3
-            });
-
-            Results.Add(new PlayerResults
-            {
-                Username = "Daniel",
-                CorrectAnswersCount = 8,
-                WrongAnswersCount = 8,
-                AverageAnswerTime = 2
-            });
-            Results.Add(new PlayerResults
-            {
-                Username = "aaaa",
-                CorrectAnswersCount = 20,
-                WrongAnswersCount = 7,
-                AverageAnswerTime = 5
-            });
-            CurrentView = new GameResultViewModel(this, Results);
-            //CurrentView = new LoginViewModel(this);
+            CurrentView = new LoginViewModel(this);
             Communicator = new Communicator("127.0.0.1", Constants.PORT);
         }
         public void OnWindowClosing()
