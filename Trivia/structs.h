@@ -222,9 +222,10 @@ struct GameData
 {
 	std::string username;
 	Question currentQuestion;
-	unsigned int correctAnswerCount;
-	unsigned int wrongAnswerCount;
-	unsigned int averageAnswerTime;
+	unsigned int questionNum = 0;
+	unsigned int correctAnswerCount = 0;
+	unsigned int wrongAnswerCount = 0;
+	unsigned int averageAnswerTime = 0;
 };
 
 
