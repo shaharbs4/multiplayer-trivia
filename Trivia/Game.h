@@ -11,13 +11,14 @@ public:
 	Game(const std::vector<std::string>& players);
 	~Game() = default;
 
-	void setQuestionForUser(const std::string& username, Question question);
+	Question getQuestionForUser(const std::string& username);
 	int submitAnswer(const std::string& username, const SubmitAnswerRequest& submitAnswerRequest);
 	void removePlayer(const std::string& user);
 	bool isRoomEmpty() const;
 	unsigned int getGameId() const;
 	std::vector<GameData> getPlayersData();
 	static unsigned int getNextGameId();
+	void setQuestions(const std::list<Question>& questions);
 
 private:
 	std::vector<Question> m_questions;

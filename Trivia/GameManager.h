@@ -11,7 +11,6 @@ public:
 	~GameManager() = default;
 	void createGame(const Room& room);
 	void deleteGame(unsigned int gameId);
-	Question getQuestionForUser(const std::string& username, Game& game);
 	Game& getGame(unsigned int gameId);
 
 private:
