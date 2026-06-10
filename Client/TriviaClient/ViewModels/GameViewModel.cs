@@ -124,7 +124,18 @@ namespace TriviaClient.ViewModels
             secTimer.Start();
             // 5. start the stopwatch
             stopwatch = Stopwatch.StartNew();
-            // TODO: GET QUESTION
+
+            // loading question
+            EmptyRequest emptyRequest = new EmptyRequest();
+            GetQuestionResponse question = _mainViewModel.Communicator.SendRequest<EmptyRequest, GetQuestionResponse>(CODES.GET_QUESTION_REQUEST, emptyRequest);
+            if (question.Status == Constants.SUCCESS)
+            {
+                QuestionText = question.Question;
+                Answer1 = question.Answers.ContainsKey(1) ? question.Answers[1] : "";
+                Answer2 = question.Answers.ContainsKey(2) ? question.Answers[2] : "";
+                Answer3 = question.Answers.ContainsKey(3) ? question.Answers[3] : "";
+                Answer4 = question.Answers.ContainsKey(4) ? question.Answers[4] : "";
+            }
         }
         private void UpdateQuestionProgress()
         {
@@ -141,24 +152,33 @@ namespace TriviaClient.ViewModels
             TimeLeft--;
             if (TimeLeft == 0)
             {
-                Console.WriteLine("Timer ended");
                 secTimer.Stop();
-                secTimer.Dispose();
+                stopwatch.Stop();
                 SendSelectedAnswer();
 
-                ////later: load next question here
-                //TimeLeft = 10;
-                //QuestionCunt++;
-                //UpdateQuestionProgress();
-                // GetQuestion
-                //SelectedAnswer = -1;
+                //load next question
+                EmptyRequest emptyRequest = new EmptyRequest();
+                GetQuestionResponse question = _mainViewModel.Communicator.SendRequest<EmptyRequest, GetQuestionResponse>(CODES.GET_QUESTION_REQUEST, emptyRequest);
+                if (question.Status == Constants.SUCCESS)
+                {
+                    QuestionText = question.Question;
+                    Answer1 = question.Answers.ContainsKey(1) ? question.Answers[1] : "";
+                    Answer2 = question.Answers.ContainsKey(2) ? question.Answers[2] : "";
+                    Answer3 = question.Answers.ContainsKey(3) ? question.Answers[3] : "";
+                    Answer4 = question.Answers.ContainsKey(4) ? question.Answers[4] : "";
+                }
+                TimeLeft = TimePerQuestion;
+                CurrentQuestionNumber++;
+                UpdateQuestionProgress();
+                SelectedAnswer = 67;
 
-                //aTimer.Start();
+                secTimer.Start();
+                stopwatch.Restart();
             }
         }
         private void SendSelectedAnswer() 
         {
-            stopwatch.Stop();
+
             SubmitAnswerRequest request = new SubmitAnswerRequest();
             request.AnswerId = SelectedAnswer;
             request.AnswerTime = stopwatch.ElapsedMilliseconds / 1000;
