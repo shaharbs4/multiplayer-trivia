@@ -9,14 +9,14 @@
 
     <UserControl.Resources>
 
-        
+
         <Style x:Key="GameStatusBadgeStyle" TargetType="Border">
             <Setter Property="Background" Value="#1E1E2E"/>
             <Setter Property="Padding" Value="14,6"/>
             <Setter Property="Margin" Value="8,0,0,0"/>
         </Style>
 
-        
+
         <Style x:Key="GameAnswerButtonStyle" TargetType="Button">
             <Setter Property="FontSize" Value="30"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -33,7 +33,7 @@
 
     <Grid Background="#1E1E2E">
 
-        
+
         <Grid Width="900"
               Height="600"
               Background="#2A203F"
@@ -43,6 +43,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="1.5*"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="4*"/>
             </Grid.RowDefinitions>
 
@@ -101,11 +102,11 @@
                     BorderThickness="2"
                     Padding="16"
                     Margin="0,10,0,10">
-                
+
                 <Viewbox Stretch="Uniform"
                     StretchDirection="DownOnly"
                     Margin="20">
-                    
+
                     <TextBlock Text="{Binding QuestionText}"
                                Foreground="#F5F5F5"
                                Width="760"
@@ -114,15 +115,20 @@
                                TextAlignment="Center"
                                TextWrapping="Wrap"
                                VerticalAlignment="Center"
-                               HorizontalAlignment="Center"/>                    
+                               HorizontalAlignment="Center"/>
                 </Viewbox>
 
 
             </Border>
 
+            <Button Grid.Row="2"
+                    Content="Submit"
+                    Command="{Binding SubmitCommand}"
+                    Style="{StaticResource GameAnswerButtonStyle}"/>
+
 
             <!-- answer butons -->
-            <UniformGrid Grid.Row="2"
+            <UniformGrid Grid.Row="3"
                          Rows="2"
                          Columns="2"
                          Margin="0,10,0,0">

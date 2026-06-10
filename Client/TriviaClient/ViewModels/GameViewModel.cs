@@ -83,6 +83,7 @@ namespace TriviaClient.ViewModels
             get => _questionsCount;
             set => UpdateProperty(ref _questionsCount, value);
         }
+        public Command SubmitCommand { get; }
         public Command Answer1Command { get; }
         public Command Answer2Command { get; }
         public Command Answer3Command { get; }
@@ -113,6 +114,7 @@ namespace TriviaClient.ViewModels
             Answer2Command = new Command(() => SelectAnswer(2));
             Answer3Command = new Command(() => SelectAnswer(3));
             Answer4Command = new Command(() => SelectAnswer(4));
+            SubmitCommand = new Command(SubmitAnswer);
 
             // 1. Initialize the timers
             secTimer = new System.Timers.Timer(1000);
@@ -151,10 +153,10 @@ namespace TriviaClient.ViewModels
             TimeLeft--;
             if (TimeLeft == 0)
             {
-                submitAnswer();
+                SubmitAnswer();
             }
         }
-        private void submitAnswer()
+        private void SubmitAnswer()
         {
                 secTimer.Stop();
                 stopwatch.Stop();
@@ -174,8 +176,7 @@ namespace TriviaClient.ViewModels
                 TimeLeft = TimePerQuestion;
                 CurrentQuestionNumber++;
                 UpdateQuestionProgress();
-                SelectedAnswer = 67;
-
+                SelectedAnswer = 67; // unselect all answers
                 secTimer.Start();
                 stopwatch.Restart();            
         }
