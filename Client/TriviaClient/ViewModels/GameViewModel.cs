@@ -148,10 +148,14 @@ namespace TriviaClient.ViewModels
         }
         private void UpdateTimer(object sender, ElapsedEventArgs e)
         {
-            //System.Windows.MessageBox.Show("func called");
             TimeLeft--;
             if (TimeLeft == 0)
             {
+                submitAnswer();
+            }
+        }
+        private void submitAnswer()
+        {
                 secTimer.Stop();
                 stopwatch.Stop();
                 SendSelectedAnswer();
@@ -173,8 +177,7 @@ namespace TriviaClient.ViewModels
                 SelectedAnswer = 67;
 
                 secTimer.Start();
-                stopwatch.Restart();
-            }
+                stopwatch.Restart();            
         }
         private void SendSelectedAnswer() 
         {
