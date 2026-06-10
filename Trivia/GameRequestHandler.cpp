@@ -37,17 +37,23 @@ RequestResult GameRequestHandler::getQuestion(const RequestInfo& requestInfo)
 {
 	RequestResult res;
 	GetQuestionResponse getQuestionResponse;
-
-	Question currentQuestion = m_gameManager.getGame(m_gameID).getQuestionForUser(m_user);
-	std::vector<std::string> answersVec = currentQuestion.getPossibleAnswers();
-	std::map<unsigned int, std::string> answersmap;
-	int index = 1;
-	for (auto it = answersVec.begin(); it != answersVec.end(); it++, index++)
+	try
 	{
-		answersmap.insert({ index, *it });
-	}
-	getQuestionResponse = { Status::SUCCESS, currentQuestion.getQuestion(), answersmap };
+		Question currentQuestion = m_gameManager.getGame(m_gameID).getQuestionForUser(m_user);
+		std::vector<std::string> answersVec = currentQuestion.getPossibleAnswers();
+		std::map<unsigned int, std::string> answersmap;
+		int index = 1;
+		for (auto it = answersVec.begin(); it != answersVec.end(); it++, index++)
+		{
+			answersmap.insert({ index, *it });
+		}
+		getQuestionResponse = { Status::SUCCESS, currentQuestion.getQuestion(), answersmap };
 
+	}
+	catch (const std::exception& e)
+	{
+		getQuestionResponse = { Status::FAIL, "", {} };
+	}
 	res.response = JsonResponsePacketSerializer::serializeResponse(getQuestionResponse, GET_QUESTION_RESPONSE);
 	res.newHandler = this;
 	return res;

@@ -29,6 +29,9 @@ void Game::setQuestions(const std::list<Question>& questions)
 Question Game::getQuestionForUser(const std::string& username)
 {
 	std::lock_guard<std::mutex> lock(m_lockGame);
+	if (m_players.at(username).questionNum >= m_questions.size())
+		throw std::runtime_error("No more questions available for user '" + username + "'");
+
 	m_players.at(username).currentQuestion = m_questions[m_players.at(username).questionNum++];// user next question
 	return m_players.at(username).currentQuestion;
 }
