@@ -37,6 +37,10 @@ namespace TriviaClient.ViewModels
             {
                 Results[i].Rank = i + 1;
             }
+
+            // leaving game to reset handler and server
+            EmptyRequest empty = new EmptyRequest();
+            StatusResponse leaveGame = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.LEAVE_GAME_REQUEST, empty);
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace TriviaClient.ServerConnection
 {
-    internal class PlayerResults
+    public class PlayerResults
     {
         public string Username { get; set; } = "";
         public uint CorrectAnswersCount { get; set; }

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace TriviaClient.ServerConnection
 {
@@ -15,6 +16,6 @@ namespace TriviaClient.ServerConnection
         [JsonProperty("question")]
         public string Question { get; set; } = "";
         [JsonProperty("answers")] 
-        public Dictionary<uint, string> Answers { get; set; } = new Dictionary<uint, string>();
+        public List<JArray> Answers { get; set; } = new List<JArray>();
     }
 }

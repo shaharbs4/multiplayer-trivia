@@ -9,6 +9,7 @@ using System.Timers;
 using System.Diagnostics;
 using System.Threading;
 using TriviaClient.ServerConnection;
+using Newtonsoft.Json.Linq;
 
 namespace TriviaClient.ViewModels
 {
@@ -121,6 +122,7 @@ namespace TriviaClient.ViewModels
 
         private System.Timers.Timer secTimer;
         private Stopwatch stopwatch;
+
         public GameViewModel(MainViewModel mainViewModel, uint timePerQuestion, uint numOfQuestion)
         {
             _mainViewModel = mainViewModel;
@@ -156,10 +158,10 @@ namespace TriviaClient.ViewModels
             if (question.Status == Constants.SUCCESS)
             {
                 QuestionText = question.Question;
-                Answer1 = question.Answers.ContainsKey(1) ? question.Answers[1] : "";
-                Answer2 = question.Answers.ContainsKey(2) ? question.Answers[2] : "";
-                Answer3 = question.Answers.ContainsKey(3) ? question.Answers[3] : "";
-                Answer4 = question.Answers.ContainsKey(4) ? question.Answers[4] : "";
+                Answer1 = question.Answers[0][1].ToString();
+                Answer2 = question.Answers[1][1].ToString();
+                Answer3 = question.Answers[2][1].ToString();
+                Answer4 = question.Answers[3][1].ToString();
             }
         }
         private void UpdateQuestionProgress()
@@ -193,14 +195,20 @@ namespace TriviaClient.ViewModels
                 if (question.Status == Constants.SUCCESS)
                 {
                     QuestionText = question.Question;
-                    Answer1 = question.Answers.ContainsKey(1) ? question.Answers[1] : "";
-                    Answer2 = question.Answers.ContainsKey(2) ? question.Answers[2] : "";
-                    Answer3 = question.Answers.ContainsKey(3) ? question.Answers[3] : "";
-                    Answer4 = question.Answers.ContainsKey(4) ? question.Answers[4] : "";
-                }
+                    Answer1 = question.Answers[0][1].ToString();
+                    Answer2 = question.Answers[1][1].ToString();
+                    Answer3 = question.Answers[2][1].ToString();
+                    Answer4 = question.Answers[3][1].ToString();
+            }
                 // lots of resseting
                 TimeLeft = TimePerQuestion;
                 CurrentQuestionNumber++;
+                if (CurrentQuestionNumber > QuestionsCount) // game over!!!!
+                {
+                    EmptyRequest empty = new EmptyRequest();
+                    GetGameResultsResponse gameResultsResponse = _mainViewModel.Communicator.SendRequest<EmptyRequest, GetGameResultsResponse>(CODES.GET_GAME_RESULTS_REQUEST, empty);
+                    _mainViewModel.ShowGameResult(gameResultsResponse.Results);
+                }
                 UpdateQuestionProgress();
                 SelectedAnswer = 67; // unselect all answers
                 ResetAnswerColors();
