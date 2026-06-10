@@ -14,7 +14,7 @@ namespace TriviaClient.ServerConnection
         public uint Status { get; set; }
         [JsonProperty("question")]
         public string Question { get; set; } = "";
-        [JsonProperty("answers")]
+        [JsonProperty("answers")] 
         public Dictionary<uint, string> Answers { get; set; } = new Dictionary<uint, string>();
     }
 }
