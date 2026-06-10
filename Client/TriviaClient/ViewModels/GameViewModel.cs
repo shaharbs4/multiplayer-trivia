@@ -65,6 +65,34 @@ namespace TriviaClient.ViewModels
             set => UpdateProperty(ref _answer4, value);
         }
 
+        private string _answer1Color;
+        public string Answer1Color
+        {
+            get => _answer1Color;
+            set => UpdateProperty(ref _answer1Color, value);
+        }
+
+        private string _answer2Color;
+        public string Answer2Color
+        {
+            get => _answer2Color;
+            set => UpdateProperty(ref _answer2Color, value);
+        }
+
+        private string _answer3Color;
+        public string Answer3Color
+        {
+            get => _answer3Color;
+            set => UpdateProperty(ref _answer3Color, value);
+        }
+
+        private string _answer4Color;
+        public string Answer4Color
+        {
+            get => _answer4Color;
+            set => UpdateProperty(ref _answer4Color, value);
+        }
+
         private uint _selectedAnswer;
         public uint SelectedAnswer
         {
@@ -83,6 +111,7 @@ namespace TriviaClient.ViewModels
             get => _questionsCount;
             set => UpdateProperty(ref _questionsCount, value);
         }
+
         public Command SubmitCommand { get; }
         public Command Answer1Command { get; }
         public Command Answer2Command { get; }
@@ -100,15 +129,9 @@ namespace TriviaClient.ViewModels
             UpdateQuestionProgress();
             TimePerQuestion = timePerQuestion;
             TimeLeft = TimePerQuestion;
-
-            QuestionText = "What is the capital city of France?";
-
-            Answer1 = "Berlin";
-            Answer2 = "Madrid";
-            Answer3 = "Paris";
-            Answer4 = "Rome";
-
             SelectedAnswer = 67; // init to nothing selected
+
+            ResetAnswerColors();
 
             Answer1Command = new Command(() => SelectAnswer(1));
             Answer2Command = new Command(() => SelectAnswer(2));
@@ -156,14 +179,16 @@ namespace TriviaClient.ViewModels
                 SubmitAnswer();
             }
         }
-        private void SubmitAnswer()
+        private async void SubmitAnswer()
         {
-                secTimer.Stop();
-                stopwatch.Stop();
-                SendSelectedAnswer();
 
-                //load next question
-                EmptyRequest emptyRequest = new EmptyRequest();
+            secTimer.Stop();
+            stopwatch.Stop();
+            SendSelectedAnswer();
+                
+            await Task.Delay(2000); // wait 2 seconds before loading next question to show the correct answer colors
+            //load next question
+            EmptyRequest emptyRequest = new EmptyRequest();
                 GetQuestionResponse question = _mainViewModel.Communicator.SendRequest<EmptyRequest, GetQuestionResponse>(CODES.GET_QUESTION_REQUEST, emptyRequest);
                 if (question.Status == Constants.SUCCESS)
                 {
@@ -173,10 +198,12 @@ namespace TriviaClient.ViewModels
                     Answer3 = question.Answers.ContainsKey(3) ? question.Answers[3] : "";
                     Answer4 = question.Answers.ContainsKey(4) ? question.Answers[4] : "";
                 }
+                // lots of resseting
                 TimeLeft = TimePerQuestion;
                 CurrentQuestionNumber++;
                 UpdateQuestionProgress();
                 SelectedAnswer = 67; // unselect all answers
+                ResetAnswerColors();
                 secTimer.Start();
                 stopwatch.Restart();            
         }
@@ -187,7 +214,23 @@ namespace TriviaClient.ViewModels
             request.AnswerId = SelectedAnswer;
             request.AnswerTime = stopwatch.ElapsedMilliseconds / 1000;
             SubmitAnswerResponse response = _mainViewModel.Communicator.SendRequest<SubmitAnswerRequest, SubmitAnswerResponse>(CODES.SUBMIT_ANSWER_REQUEST, request);
-            // TODO show if answer is correct
+            ShowAnswerColors(response.CorrectAnswerId);
+        }
+
+        private void ResetAnswerColors()
+        {
+            Answer1Color = "#1E1E2E";
+            Answer2Color = "#1E1E2E";
+            Answer3Color = "#1E1E2E";
+            Answer4Color = "#1E1E2E";
+        }
+
+        private void ShowAnswerColors(uint correctAnswerId)
+        {
+            Answer1Color = correctAnswerId == 1 ? "#00C853" : "#D50000";
+            Answer2Color = correctAnswerId == 2 ? "#00C853" : "#D50000";
+            Answer3Color = correctAnswerId == 3 ? "#00C853" : "#D50000";
+            Answer4Color = correctAnswerId == 4 ? "#00C853" : "#D50000";
         }
     }
 }

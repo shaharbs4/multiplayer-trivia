@@ -135,18 +135,22 @@
 
                 <Button Content="{Binding Answer1}"
                 Command="{Binding Answer1Command}"
+                Background="{Binding Answer1Color}"
                 Style="{StaticResource GameAnswerButtonStyle}"/>
 
                 <Button Content="{Binding Answer2}"
                 Command="{Binding Answer2Command}"
+                Background="{Binding Answer2Color}"
                 Style="{StaticResource GameAnswerButtonStyle}"/>
 
                 <Button Content="{Binding Answer3}"
                 Command="{Binding Answer3Command}"
+                Background="{Binding Answer3Color}"
                 Style="{StaticResource GameAnswerButtonStyle}"/>
 
                 <Button Content="{Binding Answer4}"
                 Command="{Binding Answer4Command}"
+                Background="{Binding Answer4Color}"
                 Style="{StaticResource GameAnswerButtonStyle}"/>
 
             </UniformGrid>
