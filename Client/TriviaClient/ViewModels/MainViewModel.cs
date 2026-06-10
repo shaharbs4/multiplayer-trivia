@@ -71,5 +71,9 @@ namespace TriviaClient.ViewModels
             CurrentView = new HighScoresViewModel(this);
         }
 
+        public void ShowGame()
+        {
+            CurrentView = new GameViewModel(this);
+        }
     }
 }

@@ -86,7 +86,7 @@ namespace TriviaClient.ViewModels
             }
             else
             {
-                _main.ShowMainMenu();//game screen
+                _main.ShowGame();//game screen
             }
         }
 
@@ -133,7 +133,7 @@ namespace TriviaClient.ViewModels
                     Application.Current.Dispatcher.Invoke(() =>
                     {
                         _running = false;
-                        _main.ShowMainMenu();//game screen
+                        _main.ShowGame();//game screen
                         System.Windows.MessageBox.Show("Game Started!");//show message that game has started
                     });
                 }

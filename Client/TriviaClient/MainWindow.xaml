@@ -42,8 +42,8 @@
             <views:HighScoresView />
         </DataTemplate>
 
-        <DataTemplate DataType="{x:Type vm:GameResultViewModel}">
-            <views:GameResultView />
+        <DataTemplate DataType="{x:Type vm:GameViewModel}">
+            <views:GameView/>
         </DataTemplate>
 
     </Window.Resources>
