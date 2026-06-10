@@ -12,6 +12,9 @@ void GameManager::createGame(const Room& room)
 	std::lock_guard<std::mutex> lock(m_lockGames);
 
 	m_games.push_back(std::make_unique<Game>(players));
+
+	std::list<Question> questions = m_database.getQuestions(room.getData().numOfQuestionsInGame);
+	m_games.back()->setQuestions(questions);
 }
 
 void GameManager::deleteGame(unsigned int gameId)
@@ -23,13 +26,6 @@ void GameManager::deleteGame(unsigned int gameId)
 		submitGameStatsToDB(**it);//submit the game statistics to the database before deleting the game
 		m_games.erase(it);
 	}
-}
-
-Question GameManager::getQuestionForUser(const std::string& username, Game& game)
-{
-	std::list<Question> questions = m_database.getQuestions(1);
-	game.setQuestionForUser(username, questions.front());
-	return questions.front();
 }
 
 Game& GameManager::getGame(unsigned int gameId)

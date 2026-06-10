@@ -18,15 +18,19 @@ unsigned int Game::getNextGameId()
 	return Game::nextGameId;
 }
 
-void Game::setQuestionForUser(const std::string& username, Question question)
+void Game::setQuestions(const std::list<Question>& questions)
+{
+	for (const auto& question : questions)
+	{
+		m_questions.push_back(question);
+	}
+}
+
+Question Game::getQuestionForUser(const std::string& username)
 {
 	std::lock_guard<std::mutex> lock(m_lockGame);
-	auto it = m_players.find(username);
-	if (it != m_players.end())
-	{
-		it->second.currentQuestion = question;
-	}
-	m_questions.push_back(question);
+	m_players.at(username).currentQuestion = m_questions[m_players.at(username).questionNum++];// user next question
+	return m_players.at(username).currentQuestion;
 }
 
 int Game::submitAnswer(const std::string& username, const SubmitAnswerRequest& submitAnswerRequest)

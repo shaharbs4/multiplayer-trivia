@@ -38,7 +38,7 @@ RequestResult GameRequestHandler::getQuestion(const RequestInfo& requestInfo)
 	RequestResult res;
 	GetQuestionResponse getQuestionResponse;
 
-	Question currentQuestion = m_gameManager.getQuestionForUser(m_user, m_gameManager.getGame(m_gameID));
+	Question currentQuestion = m_gameManager.getGame(m_gameID).getQuestionForUser(m_user);
 	std::vector<std::string> answersVec = currentQuestion.getPossibleAnswers();
 	std::map<unsigned int, std::string> answersmap;
 	int index = 1;
