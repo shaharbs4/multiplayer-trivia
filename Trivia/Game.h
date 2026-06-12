@@ -8,7 +8,7 @@
 class Game
 {
 public:
-	Game(const std::vector<std::string>& players);
+	Game(const std::vector<std::string>& players, unsigned int id);
 	~Game() = default;
 
 	Question getQuestionForUser(const std::string& username);
@@ -17,7 +17,6 @@ public:
 	bool isRoomEmpty() const;
 	unsigned int getGameId() const;
 	std::vector<GameData> getPlayersData();
-	static unsigned int getNextGameId();
 	void setQuestions(const std::list<Question>& questions);
 
 private:
@@ -25,6 +24,4 @@ private:
 	std::map<std::string, GameData> m_players;
 	unsigned int m_gameId;
 	std::mutex m_lockGame;//to protect the game data when multiple players are playing and submitting answers at the same time
-
-	static unsigned int nextGameId;
 };

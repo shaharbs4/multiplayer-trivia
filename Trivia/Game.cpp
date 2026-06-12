@@ -1,10 +1,8 @@
 #include "Game.h"
 #include "SqliteDatabase.h"
 
-unsigned int Game::nextGameId = 1;//games id starts from 1 and increases by 1 for each new game
-
-Game::Game(const std::vector<std::string>& players):
-	m_gameId(nextGameId++)
+Game::Game(const std::vector<std::string>& players, unsigned int id):
+	m_gameId(id)
 {
 	std::cout << m_gameId << " GAME ID" << std::endl;
 	GameData defaultGameData {};
@@ -12,11 +10,6 @@ Game::Game(const std::vector<std::string>& players):
 	{
 		m_players.insert({ player, defaultGameData });
 	}
-}
-
-unsigned int Game::getNextGameId()
-{
-	return Game::nextGameId;
 }
 
 void Game::setQuestions(const std::list<Question>& questions)

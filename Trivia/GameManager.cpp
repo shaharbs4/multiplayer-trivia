@@ -11,7 +11,7 @@ void GameManager::createGame(const Room& room)
 
 	std::lock_guard<std::mutex> lock(m_lockGames);
 
-	m_games.push_back(std::make_unique<Game>(players));
+	m_games.push_back(std::make_unique<Game>(players, room.getData().id));
 
 	std::list<Question> questions = m_database.getQuestions(room.getData().numOfQuestionsInGame);
 	m_games.back()->setQuestions(questions);

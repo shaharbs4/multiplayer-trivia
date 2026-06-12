@@ -52,7 +52,7 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestI
 		res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
 		if (room.getData().status == Status::SUCCESS) // if the game has already begun then we need to update the handler to the game handler
 		{
-			res.newHandler = m_handlerFactory.createGameRequestHandler(LoggedUser(m_user));
+			res.newHandler = m_handlerFactory.createGameRequestHandler(LoggedUser(m_user), m_roomId);
 		}
 		else
 		{
