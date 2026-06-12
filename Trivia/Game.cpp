@@ -6,6 +6,7 @@ unsigned int Game::nextGameId = 1;//games id starts from 1 and increases by 1 fo
 Game::Game(const std::vector<std::string>& players):
 	m_gameId(nextGameId++)
 {
+	std::cout << m_gameId << " GAME ID" << std::endl;
 	GameData defaultGameData {};
 	for (const auto& player : players)
 	{

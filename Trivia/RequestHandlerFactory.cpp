@@ -52,6 +52,7 @@ RoomAdminRequestHandler* RequestHandlerFactory::createRoomAdminRequestHandler(un
 GameRequestHandler* RequestHandlerFactory::createGameRequestHandler(const LoggedUser& user)
 {
 	GameRequestHandler* handler = new GameRequestHandler(Game::getNextGameId(), user.getUsername(), m_gameManager, *this);
+	std::cout << Game::getNextGameId() << "next game id" << std::endl;
 	return handler;
 }
 
