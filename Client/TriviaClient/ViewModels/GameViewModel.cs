@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 using TriviaClient.Utils;
 using System.Timers;
@@ -172,10 +173,22 @@ namespace TriviaClient.ViewModels
         private void SelectAnswer(uint answerNumber)
         {
             SelectedAnswer = answerNumber;
+            ResetAnswerColors();
+
+            switch (answerNumber)
+            {
+                case 1: Answer1Color = "#7A2CF3"; break;
+                case 2: Answer2Color = "#7A2CF3"; break;
+                case 3: Answer3Color = "#7A2CF3"; break;
+                case 4: Answer4Color = "#7A2CF3"; break;
+            }
         }
         private void UpdateTimer(object sender, ElapsedEventArgs e)
         {
-            TimeLeft--;
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                TimeLeft--;
+            });
             if (TimeLeft == 0)
             {
                 SubmitAnswer();
@@ -199,11 +212,11 @@ namespace TriviaClient.ViewModels
                     Answer2 = question.Answers[1][1].ToString();
                     Answer3 = question.Answers[2][1].ToString();
                     Answer4 = question.Answers[3][1].ToString();
-            }
-                // lots of resseting
+                }
+                // lots of resetting
                 TimeLeft = TimePerQuestion;
                 CurrentQuestionNumber++;
-                if (CurrentQuestionNumber > QuestionsCount) // game over!!!!
+                if (CurrentQuestionNumber > QuestionsCount || question.Status == Constants.FAIL) // game over!!!!
                 {
                     EmptyRequest empty = new EmptyRequest();
                     GetGameResultsResponse gameResultsResponse = _mainViewModel.Communicator.SendRequest<EmptyRequest, GetGameResultsResponse>(CODES.GET_GAME_RESULTS_REQUEST, empty);
@@ -240,5 +253,7 @@ namespace TriviaClient.ViewModels
             Answer3Color = correctAnswerId == 3 ? "#00C853" : "#D50000";
             Answer4Color = correctAnswerId == 4 ? "#00C853" : "#D50000";
         }
+
+
     }
 }

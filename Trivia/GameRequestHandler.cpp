@@ -1,3 +1,5 @@
+#include <iostream>
+#include "structs.h"
 #include "GameRequestHandler.h"
 
 GameRequestHandler::GameRequestHandler(unsigned int gameID, const std::string& user, GameManager& gameManager, RequestHandlerFactory& handlerFactory)
@@ -7,6 +9,8 @@ GameRequestHandler::GameRequestHandler(unsigned int gameID, const std::string& u
 
 bool GameRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 {
+	std::cout << "GameRequestHandler got request "
+		<< (int)requestInfo.id << std::endl;
 	return requestInfo.id == LEAVE_GAME_REQUEST || requestInfo.id == SUBMIT_ANSWER_REQUEST || requestInfo.id == GET_QUESTION_REQUEST || requestInfo.id == GET_GAME_RESULTS_REQUEST;
 }
 
@@ -74,7 +78,7 @@ RequestResult GameRequestHandler::getGameResults(const RequestInfo& requestInfo)
 {
 	RequestResult res;
 	GetGameResultsResponse getGameResultsResponse;
-	getGameResultsResponse.status == Status::SUCCESS;
+	getGameResultsResponse.status = Status::SUCCESS;
 	std::vector<PlayerResults> playerResults;
 	for (const GameData& gamedata : m_gameManager.getGame(m_gameID).getPlayersData())
 	{
@@ -89,7 +93,7 @@ RequestResult GameRequestHandler::getGameResults(const RequestInfo& requestInfo)
 RequestResult GameRequestHandler::leaveGame(const RequestInfo& requestInfo)
 {
 	RequestResult res;
-	LeaveGameResponse leaveGameResponse;
+	LeaveGameResponse leaveGameResponse{ Status::SUCCESS };
 	m_gameManager.getGame(m_gameID).removePlayer(m_user);
 	m_handlerFactory.getRoomManager().getRoom(m_gameID).removeUser(m_user);
 	if (m_gameManager.getGame(m_gameID).isRoomEmpty())//if the game is empty after the user left- delete the game
