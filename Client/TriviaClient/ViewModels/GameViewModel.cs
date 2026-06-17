@@ -120,6 +120,7 @@ namespace TriviaClient.ViewModels
         public Command Answer3Command { get; }
         public Command Answer4Command { get; }
         public uint TimePerQuestion { get; set; }
+        private uint _correctAnswer;
 
         private System.Timers.Timer secTimer;
         private Stopwatch stopwatch;
@@ -235,6 +236,7 @@ namespace TriviaClient.ViewModels
             request.AnswerId = SelectedAnswer;
             request.AnswerTime = stopwatch.ElapsedMilliseconds / 1000;
             SubmitAnswerResponse response = _mainViewModel.Communicator.SendRequest<SubmitAnswerRequest, SubmitAnswerResponse>(CODES.SUBMIT_ANSWER_REQUEST, request);
+            _correctAnswer = response.CorrectAnswerId;
             ShowAnswerColors(response.CorrectAnswerId);
         }
 
@@ -248,12 +250,21 @@ namespace TriviaClient.ViewModels
 
         private void ShowAnswerColors(uint correctAnswerId)
         {
-            Answer1Color = correctAnswerId == 1 ? "#00C853" : "#D50000";
-            Answer2Color = correctAnswerId == 2 ? "#00C853" : "#D50000";
-            Answer3Color = correctAnswerId == 3 ? "#00C853" : "#D50000";
-            Answer4Color = correctAnswerId == 4 ? "#00C853" : "#D50000";
+            Answer1Color = GetColor(1, correctAnswerId);
+            Answer2Color = GetColor(2, correctAnswerId);
+            Answer3Color = GetColor(3, correctAnswerId);
+            Answer4Color = GetColor(4, correctAnswerId);
         }
 
+        private string GetColor(uint option, uint correct)
+        {
+            if (option == correct)
+                return "#00C853"; // green
 
+            if (option == SelectedAnswer)
+                return "#D50000"; // user wrong answer
+
+            return "#1E1E2E"; // default
+        }
     }
 }

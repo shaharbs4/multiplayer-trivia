@@ -9,8 +9,6 @@ GameRequestHandler::GameRequestHandler(unsigned int gameID, const std::string& u
 
 bool GameRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 {
-	std::cout << "GameRequestHandler got request "
-		<< (int)requestInfo.id << std::endl;
 	return requestInfo.id == LEAVE_GAME_REQUEST || requestInfo.id == SUBMIT_ANSWER_REQUEST || requestInfo.id == GET_QUESTION_REQUEST || requestInfo.id == GET_GAME_RESULTS_REQUEST;
 }
 

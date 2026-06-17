@@ -7,6 +7,13 @@
 
 class IRequestHandler;
 
+
+struct AnswerOption
+{
+	std::string text;
+	bool isCorrect;
+};
+
 enum class Status
 {
 	FAIL = 0,//inactive room

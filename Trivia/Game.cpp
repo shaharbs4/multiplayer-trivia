@@ -38,7 +38,10 @@ int Game::submitAnswer(const std::string& username, const SubmitAnswerRequest& s
 
 	unsigned int correctId = m_players.at(username).currentQuestion.getCorrectAnswerID();
 	if (submitAnswerRequest.answerId == correctId)
+	{
+		std::cout << "Correct answer submitted by user '" << username << "' for question '" << m_players.at(username).currentQuestion.getQuestion() << "'" << std::endl;
 		m_players.at(username).correctAnswerCount++;
+	}
 	else
 		m_players.at(username).wrongAnswerCount++;
 
