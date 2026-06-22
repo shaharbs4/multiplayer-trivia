@@ -5,10 +5,11 @@ Game::Game(const std::vector<std::string>& players, unsigned int id):
 	m_gameId(id)
 {
 	std::cout << m_gameId << " GAME ID" << std::endl;
-	GameData defaultGameData {};
 	for (const auto& player : players)
 	{
-		m_players.insert({ player, defaultGameData });
+		GameData playerData{};
+		playerData.username = player;
+		m_players.insert({ player, playerData });
 	}
 }
 
