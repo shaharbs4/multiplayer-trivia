@@ -13,12 +13,13 @@ public:
 	void createGame(const Room& room);
 	void deleteGame(unsigned int gameId);
 	Game& getGame(unsigned int gameId);
+	void submitGameStatsToDB(Game& game);
 
 private:
 	IDatabase& m_database;
 	std::vector<std::unique_ptr<Game>> m_games;
 	std::mutex m_lockGames;
 
-	void submitGameStatsToDB(Game& game);
+	
 };
 

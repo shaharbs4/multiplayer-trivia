@@ -75,5 +75,10 @@ namespace TriviaClient.ViewModels
         {
             CurrentView = new GameViewModel(this, timePerQuestion, numOfQuestion);
         }
+
+        public void ShowGameResult(List<PlayerResults> playerResults)
+        {
+            CurrentView = new GameResultViewModel(this, playerResults);
+        }
     }
 }

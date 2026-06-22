@@ -46,6 +46,10 @@
             <views:GameView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:GameResultViewModel}">
+            <views:GameResultView/>
+        </DataTemplate>
+
     </Window.Resources>
 
     <Grid>

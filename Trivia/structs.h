@@ -7,6 +7,13 @@
 
 class IRequestHandler;
 
+
+struct AnswerOption
+{
+	std::string text;
+	bool isCorrect;
+};
+
 enum class Status
 {
 	FAIL = 0,//inactive room
@@ -66,7 +73,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomRequest, roomName, maxUsers, questi
 struct SubmitAnswerRequest
 {
 	unsigned int answerId;
-	unsigned int answerTime;
+	float answerTime;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerRequest, answerId, answerTime) // this automatically generates to_json and from_json functions for custom types
 struct LoginResponse
@@ -207,7 +214,7 @@ struct PlayerResults
 	std::string username;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
-	unsigned int averageAnswerTime;
+	float averageAnswerTime;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(PlayerResults, username, correctAnswerCount, wrongAnswerCount, averageAnswerTime)// this automatically generates to_json and from_json functions for custom types
 
@@ -221,11 +228,12 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetGameResultsResponse, status, results)// th
 struct GameData
 {
 	std::string username;
+	bool isActive = true;
 	Question currentQuestion;
 	unsigned int questionNum = 0;
 	unsigned int correctAnswerCount = 0;
 	unsigned int wrongAnswerCount = 0;
-	unsigned int averageAnswerTime = 0;
+	float averageAnswerTime = 0;
 };
 
 

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <algorithm>
 #include <random>
+#include <iostream>
 
 int callback(void* data, int argc, char** argv, char**)
 {
@@ -203,8 +204,8 @@ std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
 
         std::shuffle(answers.begin(), answers.end(), gen);//shuffle the answers
 
-        int correctAnswerId = std::find(answers.begin(), answers.end(), correctAnswer) - answers.begin();//find the correct answer id
-
+        int correctAnswerId = std::find(answers.begin(), answers.end(), correctAnswer) - answers.begin() + 1;//find the correct answer id
+		// added +1 because we saved index 0-3 and he send answer1-4 so we need to add 1 to match the answer id that he send
         Question question(questionText, answers, correctAnswerId);
         output.push_back(question);
     }
@@ -270,8 +271,8 @@ std::vector<std::pair<std::string, double>> SqliteDatabase::getHighScores()
         "SELECT USERNAME, "
         "COALESCE("
         "("
-        "(CAST(CORRECTLY_ANSWERED AS REAL) / NULLIF(TOTAL_ANSWERED, 0)) * 800 + "
-        "(1.5 / NULLIF(AVG_ANSWER_TIME, 0)) * 200"
+        "(CAST(CORRECTLY_ANSWERED AS REAL) / NULLIF(TOTAL_ANSWERED, 0)) * (800 + "
+        "(1.5 / NULLIF(AVG_ANSWER_TIME, 0)) * 300)"
         "), 0) AS SCORE "
         "FROM STATISTICS "
         "ORDER BY SCORE DESC "
@@ -296,8 +297,9 @@ std::vector<std::pair<std::string, double>> SqliteDatabase::getHighScores()
 
 void SqliteDatabase::submitGameStatistics(const GameData& gameData)
 {
+    std::cout << "[STATS] SQLITDATABASE Submitting game statistics for user '" << gameData.username << "': correct=" << gameData.correctAnswerCount;
     std::string sqlStatement = 
-        "UPDATE STATISTICS"
+        "UPDATE STATISTICS "
 		"SET TOTAL_ANSWERED = TOTAL_ANSWERED + " + std::to_string(gameData.correctAnswerCount + gameData.wrongAnswerCount) + ", "
 		"CORRECTLY_ANSWERED = CORRECTLY_ANSWERED + " + std::to_string(gameData.correctAnswerCount) + ", "
 		"AVG_ANSWER_TIME = (AVG_ANSWER_TIME * GAMES_COUNT + " + std::to_string(gameData.averageAnswerTime) + ") / (GAMES_COUNT + 1), "

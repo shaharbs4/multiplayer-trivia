@@ -32,7 +32,7 @@ public:
 	RoomMemberRequestHandler* createRoomMemberRequestHandler(unsigned int roomId, const LoggedUser& user);
 	RoomAdminRequestHandler* createRoomAdminRequestHandler(unsigned int roomId, const LoggedUser& user);
 
-	GameRequestHandler* createGameRequestHandler(const LoggedUser& user);
+	GameRequestHandler* createGameRequestHandler(const LoggedUser& user, unsigned int id);
 	GameManager& getGameManager();
 
 private:

@@ -3,14 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace TriviaClient.ServerConnection
 {
-    internal class PlayerResults
+    public class PlayerResults
     {
+        [JsonProperty("username")]
         public string Username { get; set; } = "";
+        [JsonProperty("correctAnswerCount")]
         public uint CorrectAnswersCount { get; set; }
+        [JsonProperty("wrongAnswerCount")]
         public uint WrongAnswersCount { get; set; }
+        [JsonProperty("averageAnswerTime")]
         public uint AverageAnswerTime { get; set; }
 
         public int Score
@@ -23,8 +28,8 @@ namespace TriviaClient.ServerConnection
                     return 0;
 
                 double accuracy = (double)CorrectAnswersCount / totalAnswers;
-                double timeScore = 1.5 / AverageAnswerTime * 200;
-                return (int)(accuracy * 800 + timeScore);
+                double timeScore = 1.5 / AverageAnswerTime * 300;
+                return (int)(accuracy * (800 + timeScore));
             }
         }
         public int Rank { get; set; }

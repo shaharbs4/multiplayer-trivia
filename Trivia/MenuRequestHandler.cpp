@@ -1,6 +1,9 @@
 #include "MenuRequestHandler.h"
 #include "RoomManager.h"
 #include <iostream>
+
+static int nextRoomId = 1;
+
 MenuRequestHandler::MenuRequestHandler(LoggedUser user, RequestHandlerFactory& handlerFactory):
 	m_user(user), m_handlerFactory(handlerFactory)
 {
@@ -112,7 +115,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& requestInfo)
 {
     RequestResult res;
     CreateRoomRequest createRoomRequest = JsonRequestPacketDeserializer::deserializeRequest<CreateRoomRequest>(requestInfo.buffer);
-    int roomId = m_handlerFactory.getRoomManager().getRooms().size() + 1;
+    int roomId = nextRoomId++;
     RoomData roomData = { roomId, createRoomRequest.roomName, createRoomRequest.maxUsers, createRoomRequest.questionCount, createRoomRequest.answerTimeout, Status::FAIL };
     m_handlerFactory.getRoomManager().createRoom(roomData, m_user);//create the room and add the user to it
     CreateRoomResponse response = { Status::SUCCESS, roomId};
