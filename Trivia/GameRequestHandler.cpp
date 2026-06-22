@@ -100,10 +100,15 @@ RequestResult GameRequestHandler::leaveGame(const RequestInfo& requestInfo)
 {
 	RequestResult res;
 	LeaveGameResponse leaveGameResponse{ Status::SUCCESS };
+
+	m_gameManager.submitGameStatsToDB(m_gameManager.getGame(m_gameID));
+
+	std::cout << "[INFO] User '" << m_user << "' is leaving game " << m_gameID << std::endl;
 	m_gameManager.getGame(m_gameID).removePlayer(m_user);
 	m_handlerFactory.getRoomManager().getRoom(m_gameID).removeUser(m_user);
 	if (m_gameManager.getGame(m_gameID).isRoomEmpty())//if the game is empty after the user left- delete the game
 	{
+		std::cout << "[INFO] Game " << m_gameID << " is empty after user '" << m_user << "' left. Deleting game." << std::endl;
 		m_gameManager.deleteGame(m_gameID); // this will also submit the game statistics to the database
 	}
 	res.response = JsonResponsePacketSerializer::serializeResponse(leaveGameResponse, LEAVE_GAME_RESPONSE);

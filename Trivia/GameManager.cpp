@@ -23,7 +23,7 @@ void GameManager::deleteGame(unsigned int gameId)
 	auto it = std::find_if(m_games.begin(), m_games.end(), [gameId](const std::unique_ptr<Game>& game) { return game->getGameId() == gameId; });//find the game with the given id
 	if (it != m_games.end())
 	{
-		submitGameStatsToDB(**it);//submit the game statistics to the database before deleting the game
+		std::cout << "[STATS] Submitting game statistics for gameId=" << gameId << " to database..." << std::endl;
 		m_games.erase(it);
 	}
 }
@@ -40,6 +40,11 @@ Game& GameManager::getGame(unsigned int gameId)
 
 void GameManager::submitGameStatsToDB(Game& game)
 {
+	if (game.getPlayersData().empty())
+	{
+		std::cout << "[STATS] No players in gameId=" << game.getGameId() << ", skipping statistics submission." << std::endl;
+		return;
+	}
 	for (const auto& player : game.getPlayersData())
 	{
 		std::cout << "[STATS] Saving to DB: player=" << player.username

@@ -297,8 +297,9 @@ std::vector<std::pair<std::string, double>> SqliteDatabase::getHighScores()
 
 void SqliteDatabase::submitGameStatistics(const GameData& gameData)
 {
+    std::cout << "[STATS] SQLITDATABASE Submitting game statistics for user '" << gameData.username << "': correct=" << gameData.correctAnswerCount;
     std::string sqlStatement = 
-        "UPDATE STATISTICS"
+        "UPDATE STATISTICS "
 		"SET TOTAL_ANSWERED = TOTAL_ANSWERED + " + std::to_string(gameData.correctAnswerCount + gameData.wrongAnswerCount) + ", "
 		"CORRECTLY_ANSWERED = CORRECTLY_ANSWERED + " + std::to_string(gameData.correctAnswerCount) + ", "
 		"AVG_ANSWER_TIME = (AVG_ANSWER_TIME * GAMES_COUNT + " + std::to_string(gameData.averageAnswerTime) + ") / (GAMES_COUNT + 1), "
