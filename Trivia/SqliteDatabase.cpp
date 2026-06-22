@@ -2,6 +2,7 @@
 #include <iostream>
 #include <algorithm>
 #include <random>
+#include <iostream>
 
 int callback(void* data, int argc, char** argv, char**)
 {
@@ -203,8 +204,8 @@ std::list<Question> SqliteDatabase::getQuestions(const unsigned int count)
 
         std::shuffle(answers.begin(), answers.end(), gen);//shuffle the answers
 
-        int correctAnswerId = std::find(answers.begin(), answers.end(), correctAnswer) - answers.begin();//find the correct answer id
-
+        int correctAnswerId = std::find(answers.begin(), answers.end(), correctAnswer) - answers.begin() + 1;//find the correct answer id
+		// added +1 because we saved index 0-3 and he send answer1-4 so we need to add 1 to match the answer id that he send
         Question question(questionText, answers, correctAnswerId);
         output.push_back(question);
     }
