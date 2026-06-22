@@ -228,6 +228,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetGameResultsResponse, status, results)// th
 struct GameData
 {
 	std::string username;
+	bool isActive = true;
 	Question currentQuestion;
 	unsigned int questionNum = 0;
 	unsigned int correctAnswerCount = 0;

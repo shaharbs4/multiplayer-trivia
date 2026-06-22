@@ -28,8 +28,8 @@ namespace TriviaClient.ServerConnection
                     return 0;
 
                 double accuracy = (double)CorrectAnswersCount / totalAnswers;
-                double timeScore = 1.5 / AverageAnswerTime * 200;
-                return (int)(accuracy * 800 + timeScore);
+                double timeScore = 1.5 / AverageAnswerTime * 300;
+                return (int)(accuracy * (800 + timeScore));
             }
         }
         public int Rank { get; set; }

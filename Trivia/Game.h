@@ -18,6 +18,7 @@ public:
 	unsigned int getGameId() const;
 	std::vector<GameData> getPlayersData();
 	void setQuestions(const std::list<Question>& questions);
+	bool isGameOverForUser(const std::string& username);
 
 private:
 	std::vector<Question> m_questions;

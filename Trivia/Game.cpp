@@ -21,6 +21,19 @@ void Game::setQuestions(const std::list<Question>& questions)
 	}
 }
 
+bool Game::isGameOverForUser(const std::string& username)
+{
+	std::lock_guard<std::mutex> lock(m_lockGame);
+
+	auto it = m_players.find(username);
+
+	if (it != m_players.end())
+	{
+		return it->second.isActive;
+	}
+	return false;
+}
+
 Question Game::getQuestionForUser(const std::string& username)
 {
 	std::lock_guard<std::mutex> lock(m_lockGame);
@@ -62,13 +75,18 @@ void Game::removePlayer(const std::string& user)
 
 	if (it != m_players.end())
 	{
-		m_players.erase(it);
+		it->second.isActive = false;
 	}
 }
 
 bool Game::isRoomEmpty() const
 {
-	return m_players.empty();
+	for (const auto& player : m_players)
+	{
+		if (player.second.isActive)
+			return false;
+	}
+	return true;
 }
 
 unsigned int Game::getGameId() const
