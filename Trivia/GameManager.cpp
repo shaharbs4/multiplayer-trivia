@@ -42,6 +42,10 @@ void GameManager::submitGameStatsToDB(Game& game)
 {
 	for (const auto& player : game.getPlayersData())
 	{
+		std::cout << "[STATS] Saving to DB: player=" << player.username
+			<< " correct=" << player.correctAnswerCount
+			<< " wrong=" << player.wrongAnswerCount
+			<< " avgTime=" << player.averageAnswerTime << std::endl;
 		m_database.submitGameStatistics(player);
 	}
 }

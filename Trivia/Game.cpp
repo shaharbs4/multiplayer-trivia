@@ -37,14 +37,19 @@ int Game::submitAnswer(const std::string& username, const SubmitAnswerRequest& s
 	m_players.at(username).averageAnswerTime = (m_players.at(username).averageAnswerTime * oldQuestionCount + submitAnswerRequest.answerTime) / (oldQuestionCount + 1);
 
 	unsigned int correctId = m_players.at(username).currentQuestion.getCorrectAnswerID();
+	std::cout << "[STATS] User '" << username << "' submitted answerId=" << submitAnswerRequest.answerId
+		<< ", correctId=" << correctId
+		<< " -> " << (submitAnswerRequest.answerId == correctId ? "CORRECT" : "WRONG") << std::endl;
 	if (submitAnswerRequest.answerId == correctId)
 	{
-		std::cout << "Correct answer submitted by user '" << username << "' for question '" << m_players.at(username).currentQuestion.getQuestion() << "'" << std::endl;
 		m_players.at(username).correctAnswerCount++;
 	}
 	else
 		m_players.at(username).wrongAnswerCount++;
-
+	std::cout << "[STATS] Running totals for '" << username << "': correct="
+		<< m_players.at(username).correctAnswerCount
+		<< ", wrong=" << m_players.at(username).wrongAnswerCount
+		<< ", avgTime=" << m_players.at(username).averageAnswerTime << std::endl;
 	return correctId;
 }
 

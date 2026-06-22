@@ -213,16 +213,21 @@ namespace TriviaClient.ViewModels
                     Answer2 = question.Answers[1][1].ToString();
                     Answer3 = question.Answers[2][1].ToString();
                     Answer4 = question.Answers[3][1].ToString();
-                }
+                    Debug.WriteLine($"[STATS] Question loaded. Answer IDs from server: " +
+                    $"A1={question.Answers[0][0]}, A2={question.Answers[1][0]}, " +
+                    $"A3={question.Answers[2][0]}, A4={question.Answers[3][0]}");
+            }
                 // lots of resetting
                 TimeLeft = TimePerQuestion;
                 CurrentQuestionNumber++;
                 if (CurrentQuestionNumber > QuestionsCount || question.Status == Constants.FAIL) // game over!!!!
                 {
+                    Debug.WriteLine("[STATS] Game over - about to request results");  // ← add this
                     EmptyRequest empty = new EmptyRequest();
                     GetGameResultsResponse gameResultsResponse = _mainViewModel.Communicator.SendRequest<EmptyRequest, GetGameResultsResponse>(CODES.GET_GAME_RESULTS_REQUEST, empty);
                     _mainViewModel.ShowGameResult(gameResultsResponse.Results);
-                }
+                    return; // so that timer and everything else doesn't reset for a non existing next question
+            }
                 UpdateQuestionProgress();
                 SelectedAnswer = 67; // unselect all answers
                 ResetAnswerColors();

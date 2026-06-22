@@ -83,6 +83,14 @@ RequestResult GameRequestHandler::getGameResults(const RequestInfo& requestInfo)
 		playerResults.push_back({ gamedata.username, gamedata.correctAnswerCount, gamedata.wrongAnswerCount, gamedata.averageAnswerTime });
 	}
 	getGameResultsResponse.results = playerResults;
+	std::cout << "[STATS] Sending results to client:" << std::endl;
+	for (const auto& r : playerResults)
+	{
+		std::cout << "  Player=" << r.username
+			<< " correct=" << r.correctAnswerCount
+			<< " wrong=" << r.wrongAnswerCount
+			<< " avgTime=" << r.averageAnswerTime << std::endl;
+	}
 	res.response = JsonResponsePacketSerializer::serializeResponse(getGameResultsResponse, GET_GAME_RESULTS_RESPONSE);
 	res.newHandler = this;
 	return res;
