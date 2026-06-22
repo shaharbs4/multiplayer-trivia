@@ -201,8 +201,9 @@ namespace TriviaClient.ViewModels
             secTimer.Stop();
             stopwatch.Stop();
             SendSelectedAnswer();
-                
-            await Task.Delay(2000); // wait 2 seconds before loading next question to show the correct answer colors
+
+            long remainingMs = (long)((TimePerQuestion + 0.5) * 1000) - stopwatch.ElapsedMilliseconds;
+            await Task.Delay((int)remainingMs); // wait until the total time for question is up (+0.5 sec) before loading the next question, so that user has time to see the correct answer colors
             //load next question
             EmptyRequest emptyRequest = new EmptyRequest();
                 GetQuestionResponse question = _mainViewModel.Communicator.SendRequest<EmptyRequest, GetQuestionResponse>(CODES.GET_QUESTION_REQUEST, emptyRequest);
