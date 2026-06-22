@@ -8,9 +8,6 @@
         Width="1000"
         Closing="Window_Closing">
 
-
-
-
     <Window.Resources>
 
         <DataTemplate DataType="{x:Type vm:LoginViewModel}">
@@ -44,7 +41,15 @@
         <DataTemplate DataType="{x:Type vm:HighScoresViewModel}">
             <views:HighScoresView />
         </DataTemplate>
-        
+
+        <DataTemplate DataType="{x:Type vm:GameViewModel}">
+            <views:GameView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:GameResultViewModel}">
+            <views:GameResultView/>
+        </DataTemplate>
+
     </Window.Resources>
 
     <Grid>

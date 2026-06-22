@@ -50,7 +50,14 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& requestI
 		std::vector<std::string> players = room.getAllUsers();
 		GetRoomStateResponse response = { Status::SUCCESS, static_cast<bool>(roomData.status), players, roomData.numOfQuestionsInGame, roomData.timePerQuestion };
 		res.response = JsonResponsePacketSerializer::serializeResponse(response, GET_ROOM_STATE_RESPONSE);
-		res.newHandler = this;
+		if (room.getData().status == Status::SUCCESS) // if the game has already begun then we need to update the handler to the game handler
+		{
+			res.newHandler = m_handlerFactory.createGameRequestHandler(LoggedUser(m_user), m_roomId);
+		}
+		else
+		{
+			res.newHandler = this; // game has not begun -> stay in the roommemberhandler
+		}
 	}
 	catch (const std::exception&) // will happen when the admin already closed the room so the room is deleted and the getRoom function throws an exception
 	{

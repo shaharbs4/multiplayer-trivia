@@ -22,10 +22,10 @@ namespace TriviaClient.ViewModels
             CreateCommand = new Command(CreateRoom);
         }
 
-        private string _roomName = "";
-        private uint _maxPlayers;
-        private uint _numberOfQuestions;
-        private uint _timePerQuestion;
+        private string _roomName = "Room_Name";
+        private uint _maxPlayers=2;
+        private uint _numberOfQuestions=10;
+        private uint _timePerQuestion=5;
 
         public string RoomName
         {

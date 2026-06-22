@@ -3,8 +3,16 @@
 #include <vector>
 #include <string>
 #include "json.hpp"
+#include "Question.h"
 
 class IRequestHandler;
+
+
+struct AnswerOption
+{
+	std::string text;
+	bool isCorrect;
+};
 
 enum class Status
 {
@@ -65,9 +73,9 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CreateRoomRequest, roomName, maxUsers, questi
 struct SubmitAnswerRequest
 {
 	unsigned int answerId;
+	float answerTime;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerRequest, answerId) // this automatically generates to_json and from_json functions for custom types
-
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerRequest, answerId, answerTime) // this automatically generates to_json and from_json functions for custom types
 struct LoginResponse
 {
 	Status status;
@@ -206,7 +214,7 @@ struct PlayerResults
 	std::string username;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
-	unsigned int averageAnswerTime;
+	float averageAnswerTime;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(PlayerResults, username, correctAnswerCount, wrongAnswerCount, averageAnswerTime)// this automatically generates to_json and from_json functions for custom types
 
@@ -217,17 +225,17 @@ struct GetGameResultsResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetGameResultsResponse, status, results)// this automatically generates to_json and from_json functions for custom types
 
-
-struct Question
+struct GameData
 {
-	std::string difficulty;
-	std::string category;
-	std::string question;
-	std::string correctAnswer;
-	std::string incorrectAnswer1;
-	std::string incorrectAnswer2;
-	std::string incorrectAnswer3;
+	std::string username;
+	bool isActive = true;
+	Question currentQuestion;
+	unsigned int questionNum = 0;
+	unsigned int correctAnswerCount = 0;
+	unsigned int wrongAnswerCount = 0;
+	float averageAnswerTime = 0;
 };
+
 
 enum CODES
 {

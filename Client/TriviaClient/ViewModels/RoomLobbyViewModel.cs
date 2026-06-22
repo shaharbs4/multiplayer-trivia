@@ -30,13 +30,11 @@ namespace TriviaClient.ViewModels
             get => _isAdmin;
             set => UpdateProperty(ref _isAdmin, value);
         }
-
         public ObservableCollection<string> ConnectedPlayers { get; } = new ObservableCollection<string>();
         public RoomLobbyViewModel(MainViewModel main, uint selectedRoomID, bool isAdmin) 
         {
             _main = main;
             IsAdmin = isAdmin;
-
             LeaveCommand = new Command(LeaveRoom);
             StartCommand = new Command(StartGame);
 
@@ -79,6 +77,7 @@ namespace TriviaClient.ViewModels
             _running = false;
 
             EmptyRequest emptyRequest = new EmptyRequest();
+            GetRoomStateResponse getRoomStateResponse = _main.Communicator.SendRequest<EmptyRequest, GetRoomStateResponse>(CODES.GET_ROOM_STATE_REQUEST, emptyRequest);
             StatusResponse startGameResponse = _main.Communicator.SendRequest<EmptyRequest, StatusResponse>(CODES.START_GAME_REQUEST, emptyRequest);
             if (startGameResponse.Status == Constants.FAIL)
             {
@@ -86,7 +85,7 @@ namespace TriviaClient.ViewModels
             }
             else
             {
-                _main.ShowMainMenu();//game screen
+                _main.ShowGame(getRoomStateResponse.AnswerTimeout, getRoomStateResponse.QuestionCount);//game screen
             }
         }
 
@@ -133,8 +132,7 @@ namespace TriviaClient.ViewModels
                     Application.Current.Dispatcher.Invoke(() =>
                     {
                         _running = false;
-                        _main.ShowMainMenu();//game screen
-                        System.Windows.MessageBox.Show("Game Started!");//show message that game has started
+                        _main.ShowGame(getRoomStateResponse.AnswerTimeout, getRoomStateResponse.QuestionCount);//game screen
                     });
                 }
                 Thread.Sleep(3000);//check every 3 seconds

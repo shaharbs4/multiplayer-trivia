@@ -1,7 +1,7 @@
 #include "RequestHandlerFactory.h"
 
 RequestHandlerFactory::RequestHandlerFactory(IDatabase& database)
-	: m_loginManager(database), m_database(database), m_roomManager(), m_statisticsManager(database)
+	: m_loginManager(database), m_database(database), m_roomManager(), m_statisticsManager(database), m_gameManager(database)
 {
 }
 
@@ -32,6 +32,11 @@ RoomManager& RequestHandlerFactory::getRoomManager()
 	return m_roomManager;
 }
 
+GameManager& RequestHandlerFactory::getGameManager()
+{
+	return m_gameManager;
+}
+
 RoomMemberRequestHandler* RequestHandlerFactory::createRoomMemberRequestHandler(unsigned int roomId, const LoggedUser& user)
 {
 	RoomMemberRequestHandler* handler = new RoomMemberRequestHandler(roomId, user, m_roomManager, *this);
@@ -43,3 +48,10 @@ RoomAdminRequestHandler* RequestHandlerFactory::createRoomAdminRequestHandler(un
 	RoomAdminRequestHandler* handler = new RoomAdminRequestHandler(roomId, user, m_roomManager, *this);
 	return handler;
 }
+
+GameRequestHandler* RequestHandlerFactory::createGameRequestHandler(const LoggedUser& user, unsigned int id)
+{
+	GameRequestHandler* handler = new GameRequestHandler(id, user.getUsername(), m_gameManager, * this);
+	return handler;
+}
+
