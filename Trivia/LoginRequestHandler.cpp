@@ -39,7 +39,8 @@ RequestResult LoginRequestHandler::login(const RequestInfo& requestInfo)
 
     LoginRequest loginRequest = JsonRequestPacketDeserializer::deserializeRequest<LoginRequest>(requestInfo.buffer);
 
-    Status loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
+	std::string passwordHash = hashPassword(loginRequest.password, loginRequest.username); // use username as salt
+    Status loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, passwordHash) };
 
     LoginResponse response = { loginStatus };
     //create a new handler for the user
@@ -56,7 +57,8 @@ RequestResult LoginRequestHandler::signup(const RequestInfo& requestInfo)
 
     SignupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeRequest<SignupRequest>(requestInfo.buffer);
 
-    Status signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
+	std::string passwordHash = hashPassword(signUpRequest.password, signUpRequest.username); // use username as salt
+    Status signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, passwordHash, signUpRequest.email) };
 
     SignupResponse response = { signUpStatus };
     //create a new handler for the user
