@@ -73,7 +73,6 @@ namespace TriviaClient.ServerConnection
             {
                 string text = JsonResponseDeserializer.DeserializeResponse<ErrorResponse>(jsonBytes).Message;
                 System.Windows.MessageBox.Show(text);
-                throw new IOException(text);
             }
             return JsonResponseDeserializer.DeserializeResponse<Tres>(jsonBytes);
         }
