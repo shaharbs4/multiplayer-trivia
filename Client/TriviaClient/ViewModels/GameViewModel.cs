@@ -18,7 +18,7 @@ namespace TriviaClient.ViewModels
     {
         private MainViewModel _mainViewModel;
 
-        private string _questionProgress;
+        private string _questionProgress = "";
         public string QuestionProgress
         {
             get => _questionProgress;
@@ -32,63 +32,63 @@ namespace TriviaClient.ViewModels
             set => UpdateProperty(ref _timeLeft, value);
         }
 
-        private string _questionText;
+        private string _questionText = "";
         public string QuestionText
         {
             get => _questionText;
             set => UpdateProperty(ref _questionText, value);
         }
 
-        private string _answer1;
+        private string _answer1 = "";
         public string Answer1
         {
             get => _answer1;
             set => UpdateProperty(ref _answer1, value);
         }
 
-        private string _answer2;
+        private string _answer2 = "";
         public string Answer2
         {
             get => _answer2;
             set => UpdateProperty(ref _answer2, value);
         }
 
-        private string _answer3;
+        private string _answer3 = "";
         public string Answer3
         {
             get => _answer3;
             set => UpdateProperty(ref _answer3, value);
         }
 
-        private string _answer4;
+        private string _answer4 = "";
         public string Answer4
         {
             get => _answer4;
             set => UpdateProperty(ref _answer4, value);
         }
 
-        private string _answer1Color;
+        private string _answer1Color = "";
         public string Answer1Color
         {
             get => _answer1Color;
             set => UpdateProperty(ref _answer1Color, value);
         }
 
-        private string _answer2Color;
+        private string _answer2Color = "";
         public string Answer2Color
         {
             get => _answer2Color;
             set => UpdateProperty(ref _answer2Color, value);
         }
 
-        private string _answer3Color;
+        private string _answer3Color = "";
         public string Answer3Color
         {
             get => _answer3Color;
             set => UpdateProperty(ref _answer3Color, value);
         }
 
-        private string _answer4Color;
+        private string _answer4Color = "";
         public string Answer4Color
         {
             get => _answer4Color;

@@ -28,6 +28,7 @@ public:
 	int getNumOfPlayerGames(const std::string& username) override;
 	std::vector<std::pair<std::string, double>> getHighScores() override;
 	void submitGameStatistics(const GameData& gameData) override;
+	void addQuestion(const Question& question) override;
 
 private:
 	sqlite3* m_db;

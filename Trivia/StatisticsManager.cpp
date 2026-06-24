@@ -39,3 +39,8 @@ std::vector<std::string> StatisticsManager::getUserStatistics(const std::string&
 
     return stats;
 }
+
+void StatisticsManager::addQuestion(const Question& question)
+{
+    m_database.addQuestion(question);
+}

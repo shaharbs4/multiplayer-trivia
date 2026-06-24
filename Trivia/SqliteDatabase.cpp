@@ -309,3 +309,18 @@ void SqliteDatabase::submitGameStatistics(const GameData& gameData)
 	sqlSet(sqlStatement.c_str());
 }
 
+void SqliteDatabase::addQuestion(const Question& question)
+{
+    std::string sqlStatement =
+        "INSERT INTO QUESTIONS (DIFFICULTY, CATEGORY, QUESTION, CORRECT_ANSWER, INCORRECT_ANSWER1, INCORRECT_ANSWER2, INCORRECT_ANSWER3) VALUES ('"
+        + std::string("medium") + "', '" // Assuming a default difficulty for now
+        + std::string("general") + "', '" // Assuming a default category for now
+        + question.getQuestion() + "', '"
+        + question.getPossibleAnswers()[0] + "', '"
+        + question.getPossibleAnswers()[1] + "', '"
+        + question.getPossibleAnswers()[2] + "', '"
+        + question.getPossibleAnswers()[3] + "');";
+
+	sqlSet(sqlStatement.c_str());
+}
+

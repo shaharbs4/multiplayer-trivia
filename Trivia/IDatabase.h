@@ -23,4 +23,6 @@ public:
 	virtual std::vector<std::pair<std::string, double>> getHighScores() = 0;
 	//v4 methods
 	virtual void submitGameStatistics(const GameData& gameData) = 0;
+	//bonus methods
+	virtual void addQuestion(const Question& question) = 0;
 };

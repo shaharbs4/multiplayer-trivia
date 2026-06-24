@@ -27,6 +27,7 @@ namespace TriviaClient.ServerConnection
         GET_QUESTION_RESPONSE,
         SUBMIT_ANSWER_RESPONSE,
         GET_GAME_RESULTS_RESPONSE,
+        ADD_QUESTION_RESPONSE,
 
         //requests
         SIGNUP_REQUEST = 100,
@@ -45,7 +46,8 @@ namespace TriviaClient.ServerConnection
         LEAVE_GAME_REQUEST,
         GET_QUESTION_REQUEST,
         SUBMIT_ANSWER_REQUEST,
-        GET_GAME_RESULTS_REQUEST
+        GET_GAME_RESULTS_REQUEST,
+        ADD_QUESTION_REQUEST
     }
 
     internal class Constants
