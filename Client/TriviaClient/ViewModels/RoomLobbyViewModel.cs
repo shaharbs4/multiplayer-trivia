@@ -135,7 +135,7 @@ namespace TriviaClient.ViewModels
                         _main.ShowGame(getRoomStateResponse.AnswerTimeout, getRoomStateResponse.QuestionCount);//game screen
                     });
                 }
-                Thread.Sleep(1000);//check every 1 second
+                Thread.Sleep(500);//check every 0.5 seconds
             }
         }
     }
