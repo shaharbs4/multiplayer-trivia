@@ -6,6 +6,7 @@
         Title="Trivia Game"
         Height="700"
         Width="1000"
+        WindowStartupLocation="CenterScreen"
         Closing="Window_Closing">
 
     <Window.Resources>
@@ -48,6 +49,10 @@
 
         <DataTemplate DataType="{x:Type vm:GameResultViewModel}">
             <views:GameResultView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:AddQuestionViewModel}">
+            <views:AddQuestionView/>
         </DataTemplate>
 
     </Window.Resources>

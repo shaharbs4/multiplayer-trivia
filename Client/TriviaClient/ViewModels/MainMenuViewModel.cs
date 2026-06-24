@@ -21,6 +21,7 @@ namespace TriviaClient.ViewModels
             MyStatusCommand = new Command(() => _main.ShowPersonalStatistics());
             BestScoresCommand = new Command(() => _main.ShowHighScores());
             LogoutCommand = new Command(Logout);
+            AddQuestionCommand = new Command(() => _main.ShowAddQuestion());
         }
 
         public ICommand JoinRoomCommand { get; }
@@ -28,6 +29,7 @@ namespace TriviaClient.ViewModels
         public ICommand MyStatusCommand { get; }
         public ICommand BestScoresCommand { get; }
         public ICommand LogoutCommand { get; }
+        public ICommand AddQuestionCommand { get; }
 
         private void Logout()
         {

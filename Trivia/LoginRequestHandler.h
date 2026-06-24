@@ -3,6 +3,7 @@
 #include "LoginManager.h"
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
+#include <string>
 
 class RequestHandlerFactory;
 
@@ -18,4 +19,5 @@ private:
 	RequestHandlerFactory& m_handlerfactory;
 	RequestResult login(const RequestInfo& requestInfo);
 	RequestResult signup(const RequestInfo& requestInfo);
+	std::string hashPassword(const std::string& password, const std::string& salt);
 };

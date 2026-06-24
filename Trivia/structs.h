@@ -76,6 +76,15 @@ struct SubmitAnswerRequest
 	float answerTime;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(SubmitAnswerRequest, answerId, answerTime) // this automatically generates to_json and from_json functions for custom types
+
+struct AddQuestionRequest
+{
+	std::string question;
+	std::vector<std::string> answers;
+	int correctAnswerId;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(AddQuestionRequest, question, answers, correctAnswerId) // this automatically generates to_json and from_json functions for custom types
+
 struct LoginResponse
 {
 	Status status;
@@ -225,6 +234,12 @@ struct GetGameResultsResponse
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GetGameResultsResponse, status, results)// this automatically generates to_json and from_json functions for custom types
 
+struct AddQuestionResponse
+{
+	Status status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(AddQuestionResponse, status)// this automatically generates to_json and from_json functions for custom types
+
 struct GameData
 {
 	std::string username;
@@ -258,6 +273,7 @@ enum CODES
 	GET_QUESTION_RESPONSE,
 	SUBMIT_ANSWER_RESPONSE,
 	GET_GAME_RESULTS_RESPONSE,
+	ADD_QUESTION_RESPONSE,
 
 	//requests
 	SIGNUP_REQUEST = 100,
@@ -276,5 +292,6 @@ enum CODES
 	LEAVE_GAME_REQUEST,
 	GET_QUESTION_REQUEST,
 	SUBMIT_ANSWER_REQUEST,
-	GET_GAME_RESULTS_REQUEST
+	GET_GAME_RESULTS_REQUEST,
+	ADD_QUESTION_REQUEST
 };

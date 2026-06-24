@@ -1,8 +1,12 @@
 #include "LoginRequestHandler.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "RequestHandlerFactory.h"
-
 #include <iostream>
+// for hashing bonus
+#include <cryptopp/sha.h> 
+#include <cryptopp/pwdbased.h>
+#include <cryptopp/hex.h>
+
 LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& handlerfactory)
     : m_handlerfactory(handlerfactory)
 {
@@ -35,7 +39,8 @@ RequestResult LoginRequestHandler::login(const RequestInfo& requestInfo)
 
     LoginRequest loginRequest = JsonRequestPacketDeserializer::deserializeRequest<LoginRequest>(requestInfo.buffer);
 
-    Status loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, loginRequest.password) };
+	std::string passwordHash = hashPassword(loginRequest.password, loginRequest.username); // use username as salt
+    Status loginStatus = { m_handlerfactory.getLoginManager().login(loginRequest.username, passwordHash) };
 
     LoginResponse response = { loginStatus };
     //create a new handler for the user
@@ -52,7 +57,8 @@ RequestResult LoginRequestHandler::signup(const RequestInfo& requestInfo)
 
     SignupRequest signUpRequest = JsonRequestPacketDeserializer::deserializeRequest<SignupRequest>(requestInfo.buffer);
 
-    Status signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, signUpRequest.password, signUpRequest.email) };
+	std::string passwordHash = hashPassword(signUpRequest.password, signUpRequest.username); // use username as salt
+    Status signUpStatus = { m_handlerfactory.getLoginManager().signup(signUpRequest.username, passwordHash, signUpRequest.email) };
 
     SignupResponse response = { signUpStatus };
     //create a new handler for the user
@@ -60,4 +66,27 @@ RequestResult LoginRequestHandler::signup(const RequestInfo& requestInfo)
     out.newHandler = (signUpStatus == Status::SUCCESS) ? m_handlerfactory.createMenuRequestHandler(user) : static_cast<IRequestHandler*>(this);
     out.response = JsonResponsePacketSerializer::serializeResponse(response, SIGNUP_RESPONSE);
     return out;
+}
+
+std::string LoginRequestHandler::hashPassword(const std::string& password, const std::string& salt)
+{
+
+    byte derived[32]; // 256 bits
+
+    CryptoPP::PKCS5_PBKDF2_HMAC<CryptoPP::SHA256> pbkdf;
+    pbkdf.DeriveKey(
+        derived, sizeof(derived),
+        0,
+        (const byte*)password.data(), password.size(),
+        (const byte*)salt.data(), salt.size(), // salt adds security
+        100000  // iterations
+    );
+
+    // convert raw bytes to hex string for DB storage
+    std::string hex;
+    CryptoPP::HexEncoder encoder(new CryptoPP::StringSink(hex));
+    encoder.Put(derived, sizeof(derived));
+    encoder.MessageEnd();
+
+    return hex; // 64-character hex string, safe to store as TEXT in SQLite
 }
