@@ -1,7 +1,7 @@
 #include "LoginRequestHandler.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "RequestHandlerFactory.h"
-
+#include <cryptopp/sha.h> // for hashing bonus
 #include <iostream>
 LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& handlerfactory)
     : m_handlerfactory(handlerfactory)
