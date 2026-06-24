@@ -13,7 +13,7 @@ MenuRequestHandler::MenuRequestHandler(LoggedUser user, RequestHandlerFactory& h
 bool MenuRequestHandler::isRequestRelevant(const RequestInfo& requestInfo)
 {
     return requestInfo.id == LOGOUT_REQUEST || requestInfo.id == HIGH_SCORE_REQUEST || requestInfo.id == GET_ROOMS_REQUEST 
-        || requestInfo.id == GET_PLAYERS_IN_ROOM_REQUEST || requestInfo.id == GET_PERSONAL_STATS_REQUEST || requestInfo.id == JOIN_ROOM_REQUEST || requestInfo.id == CREATE_ROOM_REQUEST;
+        || requestInfo.id == GET_PLAYERS_IN_ROOM_REQUEST || requestInfo.id == GET_PERSONAL_STATS_REQUEST || requestInfo.id == JOIN_ROOM_REQUEST || requestInfo.id == CREATE_ROOM_REQUEST || requestInfo.id == ADD_QUESTION_REQUEST;
 }
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo& requestInfo)
@@ -41,6 +41,9 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& requestInfo)
         break;
     case CREATE_ROOM_REQUEST:
         res = createRoom(requestInfo);
+        break;
+    case ADD_QUESTION_REQUEST:
+		res = addQuestion(requestInfo);
         break;
     default:
         break;
@@ -123,4 +126,16 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& requestInfo)
     res.newHandler = m_handlerFactory.createRoomAdminRequestHandler(roomId, m_user);
     std::cout << "roomcreated";
     return res;
+}
+
+RequestResult MenuRequestHandler::addQuestion(const RequestInfo& requestInfo)
+{
+    RequestResult res;
+    AddQuestionRequest addQuestionRequest = JsonRequestPacketDeserializer::deserializeRequest<AddQuestionRequest>(requestInfo.buffer);
+	Question question = { addQuestionRequest.question, addQuestionRequest.answers, addQuestionRequest.correctAnswerId };
+    m_handlerFactory.getStatisticsManager().addQuestion(question);
+    AddQuestionResponse response = { Status::SUCCESS };
+    res.response = JsonResponsePacketSerializer::serializeResponse(response, ADD_QUESTION_RESPONSE);
+    res.newHandler = this;
+	return res;
 }
