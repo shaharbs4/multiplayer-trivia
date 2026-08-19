@@ -1,91 +1,131 @@
-# Trivia Project
+# Multiplayer Trivia Game
 
-A multiplayer trivia game built in C++ and C#.
+A team-developed multiplayer trivia application built as part of the **Magshimim Cyber Program**.
 
-### Versions video demos
+The project implements a client-server architecture with multiplayer game management, database integration, graphical user interfaces, and communication between clients and the server.
 
-https://drive.google.com/drive/u/0/folders/1wjf_WNApqSNEEok3EfqYY7P5xsdJ4BQE
+## Technologies
 
-# bonus
+* **C++** – Server-side development and core game logic
+* **C#** – Client-side development
+* **WPF / MVVM** – Graphical user interface
+* **SQLite** – Database management
+* **JSON / nlohmann::json** – Data serialization and deserialization
+* **Git** – Version control and collaborative development
+* **Networking / Sockets** – Client-server communication
+* **Crypto++** – Password hashing and cryptographic functionality
 
- - client add question to DB
- - Hashing passwords in DB
- 
+## Project Overview
 
+The system consists of a server and multiple clients that communicate over the network.
 
+Users can register and log in, create or join multiplayer rooms, participate in trivia games, and view game results and statistics.
 
- # Crypto++ Installation Guide for Visual Studio (x64 Debug)
+The project was developed collaboratively using Git, including branches, merges, pull requests, and incremental feature development.
 
-## Prerequisites
-- Visual Studio installed
-- A C++ project open in Visual Studio
+## Main Features
 
----
+* User registration and authentication
+* Multiplayer room creation and joining
+* Client-server communication
+* Multiplayer trivia games
+* Question and answer management
+* Game state management
+* Player statistics
+* Personal statistics and high scores
+* Graphical user interface using WPF
+* Database integration using SQLite
+* JSON serialization and deserialization
 
-## Step 1 — Install via NuGet
+## Architecture
 
-1. In Visual Studio, go to **Project → Manage NuGet Packages**
-2. Click the **Browse** tab
-3. Search for `cryptopp`
-4. Select **`cryptopp`** by smasherprog (the one with ~178K downloads)
-5. Click **Install** and accept any prompts
-6. Wait for it to finish
+The project is divided into several main components:
 
----
+### Server
 
-## Step 2 — Add the library path to the linker
+The server manages the central application logic, including:
 
-The NuGet package does **not** wire up the linker automatically. You need to do this manually.
+* User management
+* Room management
+* Game management
+* Client requests and responses
+* Database access
+* Player statistics
+* Communication with connected clients
 
-### 2a — Find the .lib file on disk
+### Client
 
-1. Open File Explorer and navigate to your solution folder (where the `.sln` file is)
-2. Open the `packages` folder
-3. Open `cryptopp.v140.5.6.5.2`
-4. Open `lib → native → v140 → windesktop → msvcstl → x64 → Debug → md`
-5. You should see `cryptopp.lib` inside — **copy the folder path** from the address bar (not the file itself)
+The client provides the graphical interface through which users can:
 
-The full path will look like:
-```
-C:\...\YourSolution\Trivia\packages\cryptopp.v140.5.6.5.2\lib\native\v140\windesktop\msvcstl\x64\Debug\md
-```
+* Register and log in
+* Create and join rooms
+* View connected players
+* Participate in games
+* View results and statistics
 
-### 2b — Tell Visual Studio where to find the .lib file
+The client was developed using **C# and WPF with the MVVM pattern**.
 
-1. Right-click your project in Solution Explorer → **Properties**
-2. Make sure **Configuration** is set to `Active(Debug)` and **Platform** to `Active(x64)` at the top
-3. Go to **Linker → General → Additional Library Directories**
-4. Click the dropdown → **Edit**
-5. Click the empty line at the top of the text area
-6. Paste the folder path you copied (no quotes)
-7. Click **OK**
+### Database
 
-### 2c — Tell the linker which .lib file to use
+The application uses **SQLite** to store and manage persistent data such as users, questions, and statistics.
 
-1. Still in Project Properties, go to **Linker → Input → Additional Dependencies**
-2. Click the dropdown → **Edit**
-3. Add `cryptopp.lib` on a new line at the top
-4. Click **OK → OK**
+## Additional Features
 
----
+The project also includes bonus functionality, including:
 
-## Step 3 — Verify it works
+* Adding questions to the database from the client
+* Password hashing in the database
 
-Add this to any `.cpp` file and build:
+## Demo
 
-```cpp
-#include <cryptopp/sha.h>
-```
+Video demonstrations of different versions of the project:
 
-If it compiles with no errors, Crypto++ is fully installed and ready to use.
+[View Demo Videos](https://drive.google.com/drive/u/0/folders/1wjf_WNApqSNEEok3EfqYY7P5xsdJ4BQE)
 
----
+## Project Context
 
-## Troubleshooting
+This project was developed as part of the **Magshimim Cyber Program** during a multi-week team development project.
 
-| Error | Cause | Fix |
-|---|---|---|
-| `cannot open file 'cryptopp.lib'` | Library path not set | Redo Step 2b |
-| `unresolved external symbol` (many errors) | `.lib` not added to linker input | Redo Step 2c |
-| Include errors (`no such file`) | NuGet didn't install correctly | Redo Step 1 |
-| Wrong architecture | Using Win32 path for x64 project | Make sure path contains `x64` not `Win32` |
+The development process included collaborative Git workflows, incremental versioning, debugging, database integration, networking, and GUI development.
+
+## Setup
+
+### Prerequisites
+
+* Visual Studio
+* C++ development tools
+* C# / .NET development environment
+* SQLite
+* Crypto++ for the cryptographic bonus functionality
+
+### Crypto++ Installation
+
+The project currently uses Crypto++ for its cryptographic functionality.
+
+#### Install via NuGet
+
+1. Open the project in Visual Studio.
+2. Go to **Project → Manage NuGet Packages**.
+3. Open the **Browse** tab.
+4. Search for `cryptopp`.
+5. Install the required Crypto++ package.
+
+#### Configure the Linker
+
+For the current Visual Studio configuration, the Crypto++ library path may need to be added manually:
+
+**Project Properties → Linker → General → Additional Library Directories**
+
+Add the directory containing `cryptopp.lib`.
+
+Then add:
+
+`cryptopp.lib`
+
+under:
+
+**Project Properties → Linker → Input → Additional Dependencies**
+
+## Notes
+
+The repository contains the project's development history, including multiple development branches and version milestones from the development process.
